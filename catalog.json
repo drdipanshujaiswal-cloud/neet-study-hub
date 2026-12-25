@@ -1,0 +1,230 @@
+[
+  {
+    "id": "01_jeev_jagat",
+    "num": "01",
+    "title_hi": "जीव जगत",
+    "title_en": "The Living World",
+    "unit": "इकाई 1 • जीव जगत में विविधता",
+    "tools": [
+      {
+        "file": "cbt_flow.html",
+        "path": "./Chapters/01_jeev_jagat/cbt_flow.html",
+        "flow": "CBT_FLOW",
+        "label": "ExamArena • Full CBT",
+        "page_title": "जीव जगत — NEET UG 2027 CBT — Master (सभी 124 प्रश्न)",
+        "size_kb": 221
+      },
+      {
+        "file": "pyq_vault.html",
+        "path": "./Chapters/01_jeev_jagat/pyq_vault.html",
+        "flow": "CBT_FLOW",
+        "label": "PYQ Vault • Previous Years",
+        "page_title": "जीव जगत - Batch 1 | NEET UG 2027 CBT_FLOW",
+        "size_kb": 62
+      },
+      {
+        "file": "bio_hack_flow.html",
+        "path": "./Chapters/01_jeev_jagat/bio_hack_flow.html",
+        "flow": "BIO_HACK_FLOW",
+        "label": "BioCode • Active Recall",
+        "page_title": "अध्याय 1: जीव जगत — BIO_HACK_FLOW (Master)",
+        "size_kb": 87
+      },
+      {
+        "file": "ncert_flow.html",
+        "path": "./Chapters/01_jeev_jagat/ncert_flow.html",
+        "flow": "NCERT_FLOW",
+        "label": "LineLens • Line Master",
+        "page_title": "NCERT_FLOW — अध्याय 1: जीव जगत (LINE Master)",
+        "size_kb": 56
+      },
+      {
+        "file": "memokey_flow.html",
+        "path": "./Chapters/01_jeev_jagat/memokey_flow.html",
+        "flow": "NCERT_FLOW",
+        "label": "MemoKey • Mnemonic Master",
+        "page_title": "NCERT_FLOW — अध्याय 1: जीव जगत (MNEMONIC Master)",
+        "size_kb": 55
+      },
+      {
+        "file": "chapter_sonic_book.html",
+        "path": "./Chapters/01_jeev_jagat/chapter_sonic_book.html",
+        "flow": "BOOK_FLOW",
+        "label": "Sonic Book • Audio NCERT",
+        "page_title": "अध्याय 1: जीव जगत — Master Batch (NCERT Line-by-Line)",
+        "size_kb": 96
+      }
+    ]
+  },
+  {
+    "id": "02_jeev_jagat_ka_vargikaran",
+    "num": "02",
+    "title_hi": "जीव जगत का वर्गीकरण",
+    "title_en": "Biological Classification",
+    "unit": "इकाई 1 • जीव जगत में विविधता",
+    "tools": [
+      {
+        "file": "cbt_flow.html",
+        "path": "./Chapters/02_jeev_jagat_ka_vargikaran/cbt_flow.html",
+        "flow": "CBT_FLOW",
+        "label": "ExamArena • Full CBT",
+        "page_title": "जीव जगत का वर्गीकरण — Master (CBT_FLOW)",
+        "size_kb": 292
+      },
+      {
+        "file": "pyq_vault.html",
+        "path": "./Chapters/02_jeev_jagat_ka_vargikaran/pyq_vault.html",
+        "flow": "CBT_FLOW",
+        "label": "PYQ Vault • Previous Years",
+        "page_title": "जीव जगत का वर्गीकरण — Master (Q1–Q141) • NEET UG 2027 CBT",
+        "size_kb": 185
+      },
+      {
+        "file": "bio_hack_flow.html",
+        "path": "./Chapters/02_jeev_jagat_ka_vargikaran/bio_hack_flow.html",
+        "flow": "BIO_HACK_FLOW",
+        "label": "BioCode • Active Recall",
+        "page_title": "जीव जगत का वर्गीकरण — Master (BIO_HACK_FLOW)",
+        "size_kb": 302
+      },
+      {
+        "file": "ncert_flow.html",
+        "path": "./Chapters/02_jeev_jagat_ka_vargikaran/ncert_flow.html",
+        "flow": "NCERT_FLOW",
+        "label": "LineLens • Line Master",
+        "page_title": "अध्याय 2: जीव जगत का वर्गीकरण — LINE Master",
+        "size_kb": 95
+      },
+      {
+        "file": "memokey_flow.html",
+        "path": "./Chapters/02_jeev_jagat_ka_vargikaran/memokey_flow.html",
+        "flow": "NCERT_FLOW",
+        "label": "MemoKey • Mnemonic Master",
+        "page_title": "अध्याय 2: जीव जगत का वर्गीकरण — MNEMONIC Master",
+        "size_kb": 92
+      },
+      {
+        "file": "chapter_sonic_book.html",
+        "path": "./Chapters/02_jeev_jagat_ka_vargikaran/chapter_sonic_book.html",
+        "flow": "BOOK_FLOW",
+        "label": "Sonic Book • Audio NCERT",
+        "page_title": "अध्याय 2: जीव जगत का वर्गीकरण — MASTER BATCH (100% Complete)",
+        "size_kb": 140
+      }
+    ]
+  },
+  {
+    "id": "03_vanaspati_jagat",
+    "num": "03",
+    "title_hi": "वनस्पति जगत",
+    "title_en": "Plant Kingdom",
+    "unit": "इकाई 1 • जीव जगत में विविधता",
+    "tools": [
+      {
+        "file": "cbt_flow.html",
+        "path": "./Chapters/03_vanaspati_jagat/cbt_flow.html",
+        "flow": "CBT_FLOW",
+        "label": "ExamArena • Full CBT",
+        "page_title": "वनस्पति जगत — Master CBT (सभी 201 प्रश्न • NEET UG 2027)",
+        "size_kb": 278
+      },
+      {
+        "file": "pyq_vault.html",
+        "path": "./Chapters/03_vanaspati_jagat/pyq_vault.html",
+        "flow": "CBT_FLOW",
+        "label": "PYQ Vault • Previous Years",
+        "page_title": "वनस्पति जगत — Master (Q1–Q98) | NEET UG 2027 CBT",
+        "size_kb": 150
+      },
+      {
+        "file": "bio_hack_flow.html",
+        "path": "./Chapters/03_vanaspati_jagat/bio_hack_flow.html",
+        "flow": "BIO_HACK_FLOW",
+        "label": "BioCode • Active Recall",
+        "page_title": "Control Room • अध्याय 3: वनस्पति जगत (Master Deck)",
+        "size_kb": 273
+      },
+      {
+        "file": "ncert_flow.html",
+        "path": "./Chapters/03_vanaspati_jagat/ncert_flow.html",
+        "flow": "NCERT_FLOW",
+        "label": "LineLens • Line Master",
+        "page_title": "अध्याय 3: वनस्पति जगत — LINE_Master",
+        "size_kb": 86
+      },
+      {
+        "file": "memokey_flow.html",
+        "path": "./Chapters/03_vanaspati_jagat/memokey_flow.html",
+        "flow": "NCERT_FLOW",
+        "label": "MemoKey • Mnemonic Master",
+        "page_title": "अध्याय 3: वनस्पति जगत — MNEMONIC_Master",
+        "size_kb": 63
+      },
+      {
+        "file": "chapter_sonic_book.html",
+        "path": "./Chapters/03_vanaspati_jagat/chapter_sonic_book.html",
+        "flow": "BOOK_FLOW",
+        "label": "Sonic Book • Audio NCERT",
+        "page_title": "अध्याय 3: वनस्पति जगत — Master Sonic Book (100% Line-by-Line)",
+        "size_kb": 121
+      }
+    ]
+  },
+  {
+    "id": "04_prani_jagat",
+    "num": "04",
+    "title_hi": "प्राणि जगत",
+    "title_en": "Animal Kingdom",
+    "unit": "इकाई 1 • जीव जगत में विविधता",
+    "tools": [
+      {
+        "file": "cbt_flow.html",
+        "path": "./Chapters/04_prani_jagat/cbt_flow.html",
+        "flow": "CBT_FLOW",
+        "label": "ExamArena • Full CBT",
+        "page_title": "प्राणि जगत - Master (SVG Fixed)",
+        "size_kb": 104
+      },
+      {
+        "file": "pyq_vault.html",
+        "path": "./Chapters/04_prani_jagat/pyq_vault.html",
+        "flow": "CBT_FLOW",
+        "label": "PYQ Vault • Previous Years",
+        "page_title": "प्राणी जगत — Master Deck (Batch 1 + 2) (NEET UG 2027 CBT_FLOW)",
+        "size_kb": 48
+      },
+      {
+        "file": "bio_hack_flow.html",
+        "path": "./Chapters/04_prani_jagat/bio_hack_flow.html",
+        "flow": "BIO_HACK_FLOW",
+        "label": "BioCode • Active Recall",
+        "page_title": "Biology_Animal_Kingdom — Master Deck (Q1–Q430) | NEET UG 2027",
+        "size_kb": 241
+      },
+      {
+        "file": "ncert_flow.html",
+        "path": "./Chapters/04_prani_jagat/ncert_flow.html",
+        "flow": "NCERT_FLOW",
+        "label": "LineLens • Line Master",
+        "page_title": "LINE_Master — प्राणि जगत (NCERT_FLOW)",
+        "size_kb": 41
+      },
+      {
+        "file": "memokey_flow.html",
+        "path": "./Chapters/04_prani_jagat/memokey_flow.html",
+        "flow": "NCERT_FLOW",
+        "label": "MemoKey • Mnemonic Master",
+        "page_title": "MNEMONIC_Master — प्राणि जगत (NCERT_FLOW)",
+        "size_kb": 38
+      },
+      {
+        "file": "chapter_sonic_book.html",
+        "path": "./Chapters/04_prani_jagat/chapter_sonic_book.html",
+        "flow": "BOOK_FLOW",
+        "label": "Sonic Book • Audio NCERT",
+        "page_title": "Master: अध्याय 4 — प्राणि जगत (Animal Kingdom) | NCERT Line-by-Line",
+        "size_kb": 146
+      }
+    ]
+  }
+]

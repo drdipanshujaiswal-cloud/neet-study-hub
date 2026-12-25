@@ -1,0 +1,41 @@
+{
+  "note": "भारी .zip बैकअप और बड़े वीडियो फाइलें GitHub रेपो में commit न करें। नीचे अपने Google Drive share links (Anyone with the link - Viewer) जोड़ें।",
+  "items": [
+    {
+      "id": "backup_zip_full",
+      "category": "ZIP Backup",
+      "title": "Full Offline Study Pack (.zip)",
+      "description": "सभी HTML टूल्स, ऑफलाइन नोट्स और बैकअप आर्काइव (GitHub के बजाय Google Drive पर होस्ट करें)",
+      "size_label": "Google Drive Slot",
+      "url": "",
+      "placeholder_hint": "https://drive.google.com/file/d/YOUR_BACKUP_ZIP_ID/view"
+    },
+    {
+      "id": "video_lectures_ch01_ch04",
+      "category": "Video Lectures",
+      "title": "Chapter Revision Videos (CH01–CH04)",
+      "description": "HD लेक्चर और एनीमेशन वीडियो फ़ोल्डर — स्ट्रीमिंग या ऑफलाइन डाउनलोड के लिए",
+      "size_label": "Google Drive Folder",
+      "url": "",
+      "placeholder_hint": "https://drive.google.com/drive/folders/YOUR_VIDEO_FOLDER_ID"
+    },
+    {
+      "id": "ncert_pdf_highlights",
+      "category": "PDF Pack",
+      "title": "Annotated NCERT Hindi & English PDFs",
+      "description": "PYQ मार्क की गई NCERT PDFs और हाई-यील्ड चार्ट शीट्स",
+      "size_label": "Google Drive Slot",
+      "url": "",
+      "placeholder_hint": "https://drive.google.com/drive/folders/YOUR_PDF_FOLDER_ID"
+    },
+    {
+      "id": "sonic_audio_archives",
+      "category": "Audio Archive",
+      "title": "MP3 Sonic Audio Revisions",
+      "description": "लंबे रिवीज़न ऑडियो पैक (MP3/M4A) — मोबाइल पर बैकग्राउंड में सुनने के लिए",
+      "size_label": "Google Drive Slot",
+      "url": "",
+      "placeholder_hint": "https://drive.google.com/drive/folders/YOUR_AUDIO_FOLDER_ID"
+    }
+  ]
+}

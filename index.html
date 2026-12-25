@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEET Study Hub — NCERT Biology Offline Portal</title>
+  <meta name="description" content="Offline-ready NEET UG Biology Study Hub featuring CBT_FLOW, BIO_HACK_FLOW, NCERT_FLOW, BOOK_FLOW, localStorage resume tracking, and hi-IN/en-IN audio.">
+  <meta name="theme-color" content="#0f6b5c">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/icon_192.png">
+  <link rel="stylesheet" href="./hub.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">
+          <img src="./assets/favicon.svg" alt="NEET Study Hub logo" width="38" height="38">
+        </div>
+        <div>
+          <div class="brand-title">NEET Study Hub</div>
+          <div class="brand-sub">NCERT Biology • Offline PWA</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="offlineChip" class="status-chip">● Offline Ready PWA</span>
+        <button id="installBtn" class="icon-btn primary" type="button" hidden>⬇ Install App</button>
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle dark mode">◐ डार्क</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero" aria-label="Study overview">
+      <div class="hero-copy">
+        <h1>NEET Biology का पूरा Offline Study Hub</h1>
+        <p>
+          सभी NCERT अध्याय एक ही जगह — CBT टेस्ट, PYQ Vault, BioCode, LineLens, MemoKey और Sonic Book के साथ।
+          सभी लिंक relative paths (<code>./Chapters/</code>) से जुड़े हैं और आपकी पढ़ाई <code>localStorage</code> में अपने आप सेव रहती है।
+        </p>
+        <div class="stats-row">
+          <div class="stat-box">
+            <div id="statChapters" class="stat-value">4</div>
+            <div class="stat-label">अध्याय (Chapters)</div>
+          </div>
+          <div class="stat-box">
+            <div id="statTools" class="stat-value">24</div>
+            <div class="stat-label">Offline टूल्स</div>
+          </div>
+          <div class="stat-box">
+            <div id="statDone" class="stat-value">0/24</div>
+            <div class="stat-label">पूर्ण प्रगति</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="resume-card" aria-label="Resume studying">
+        <div>
+          <div id="resumeKicker" class="resume-kicker">पढ़ाई शुरू करें</div>
+          <div id="resumeTitle" class="resume-title">जीव जगत — CBT_FLOW</div>
+          <div id="resumeMeta" class="resume-meta">ExamArena • लोड हो रहा है...</div>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="resumeFill" class="progress-fill"></div>
+        </div>
+        <a id="resumeLink" class="resume-btn" href="./Chapters/01_jeev_jagat/cbt_flow.html">▶ अध्याय 1 खोलें</a>
+      </aside>
+    </section>
+
+    <section class="controls-bar" aria-label="Filter and search chapters">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="अध्याय या टूल खोजें (उदा. jeev, plant, sonic, PYQ)..." autocomplete="off">
+      </div>
+      <div class="filter-pills" role="group" aria-label="Filter by tool flow">
+        <button class="filter-pill is-active" type="button" data-filter="ALL">सभी</button>
+        <button class="filter-pill" type="button" data-filter="CBT_FLOW">CBT_FLOW</button>
+        <button class="filter-pill" type="button" data-filter="BIO_HACK_FLOW">BIO_HACK_FLOW</button>
+        <button class="filter-pill" type="button" data-filter="NCERT_FLOW">NCERT_FLOW</button>
+        <button class="filter-pill" type="button" data-filter="BOOK_FLOW">BOOK_FLOW</button>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>अध्याय संग्रह (Chapters)</h2>
+      <span>lowercase snake_case • Case-sensitive safe links</span>
+    </div>
+
+    <section id="chaptersContainer" class="chapters-list" aria-live="polite">
+      <div class="empty-state">अध्याय लोड हो रहे हैं...</div>
+    </section>
+
+    <section class="utility-grid" aria-label="Audio settings and Google Drive backups">
+      <div class="panel">
+        <h3>Audio / TTS (hi-IN • en-IN)</h3>
+        <p>
+          Sub-path पर भी सभी टूल्स के लिए स्वचालित हिन्दी / भारतीय अंग्रेज़ी voice चयन और <code>localStorage</code> सेविंग।
+        </p>
+        <div class="tts-controls">
+          <label for="ttsModeSel" class="sr-only" hidden>Voice Mode</label>
+          <select id="ttsModeSel" class="tts-select" aria-label="Preferred TTS language">
+            <option value="auto">Auto (hi-IN → en-IN)</option>
+            <option value="hi-IN">हिन्दी (hi-IN)</option>
+            <option value="en-IN">English India (en-IN)</option>
+          </select>
+          <button id="testHiBtn" class="icon-btn" type="button">🔊 Test hi-IN</button>
+          <button id="testEnBtn" class="icon-btn" type="button">🔊 Test en-IN</button>
+        </div>
+        <div id="voiceListBox" class="voice-list">Device voices जांची जा रही हैं...</div>
+
+        <div class="backup-row">
+          <button id="exportProgressBtn" class="icon-btn" type="button">↓ Progress Backup</button>
+          <label class="icon-btn" for="importProgressInput" style="cursor:pointer;">↑ Restore JSON</label>
+          <input id="importProgressInput" type="file" accept="application/json" hidden>
+          <button id="resetProgressBtn" class="icon-btn" type="button">↺ Reset</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Google Drive Heavy Resources</h3>
+        <p>
+          भारी <code>.zip</code> बैकअप व बड़े वीडियो रेपो में commit नहीं किए गए हैं। <code>drive_links.json</code> में अपने Drive URL जोड़ें।
+        </p>
+        <div id="driveList" class="drive-list">
+          <div class="drive-slot">
+            <div>
+              <div class="drive-slot-title">लोड हो रहा है...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>NEET Study Hub • 100% Static Offline PWA (GitHub Pages Ready)</span>
+      <span>Relative base <code>./</code> • No external tracking • Zero heavy binaries</span>
+    </footer>
+  </main>
+
+  <script src="./chapter_runtime.js" defer></script>
+  <script src="./hub.js" defer></script>
+</body>
+</html>

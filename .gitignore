@@ -1,0 +1,22 @@
+# Heavy backups & large media — keep these on Google Drive, never commit to GitHub!
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.rar
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.webm
+*.wav
+*.flac
+*.psd
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+node_modules/
