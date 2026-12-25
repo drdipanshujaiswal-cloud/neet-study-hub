@@ -1,13 +1,13 @@
-/* NEET Study Hub — Offline-First Service Worker v5 (GitHub Pages sub-path safe) */
-const CACHE_NAME = 'neet-study-hub-v5';
+/* NEET Study Hub — Offline-First Service Worker v6 (GitHub Pages sub-path safe) */
+const CACHE_NAME = 'neet-study-hub-v6';
 
 const PRECACHE_URLS = [
   './',
   './index.html',
-  './hub.css?v=5',
-  './pdf_viewer.js?v=5',
-  './hub.js?v=5',
-  './chapter_runtime.js?v=5',
+  './hub.css?v=6',
+  './pdf_viewer.js?v=6',
+  './hub.js?v=6',
+  './chapter_runtime.js?v=6',
   './catalog.json',
   './drive_links.json',
   './manifest.json',

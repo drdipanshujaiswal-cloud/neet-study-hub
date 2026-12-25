@@ -6,7 +6,7 @@
   'use strict';
 
   const ANN_PREFIX = 'neet_study_hub_v1:annotations:';
-  const LOAD_TIMEOUT_MS = 4500;
+  const LOAD_TIMEOUT_MS = 3500;
   const LASER_LIFE_MS = 1100;
 
   let els = null;
@@ -16,6 +16,7 @@
     url: '',
     isVideo: false,
     isFullscreen: false,
+    nativeFullscreenActive: false,
     annotateOpen: false,
     drawOn: true,
     tool: 'pen', // 'pen' | 'highlighter' | 'laser' | 'erase'
@@ -356,17 +357,27 @@
     syncFullscreenUI();
     try {
       const target = e.modal;
-      if (target && typeof target.requestFullscreen === 'function' && !document.fullscreenElement) {
-        target.requestFullscreen().catch(() => {});
-      } else if (target && typeof target.webkitRequestFullscreen === 'function' && !document.webkitFullscreenElement) {
+      const canNative = Boolean(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+      if (canNative && target && typeof target.requestFullscreen === 'function' && !document.fullscreenElement) {
+        target.requestFullscreen().then(() => {
+          state.nativeFullscreenActive = true;
+        }).catch(() => {
+          state.nativeFullscreenActive = false;
+        });
+      } else if (canNative && target && typeof target.webkitRequestFullscreen === 'function' && !document.webkitFullscreenElement) {
         target.webkitRequestFullscreen();
       }
-    } catch (_) {}
+    } catch (_) {
+      state.nativeFullscreenActive = false;
+    }
   }
 
   function exitFullscreen() {
+    const hadNative = state.nativeFullscreenActive;
     state.isFullscreen = false;
+    state.nativeFullscreenActive = false;
     syncFullscreenUI();
+    if (!hadNative && !document.fullscreenElement && !document.webkitFullscreenElement) return;
     try {
       if (document.fullscreenElement && typeof document.exitFullscreen === 'function') {
         document.exitFullscreen().catch(() => {});
@@ -599,12 +610,16 @@
     // Sync fullscreen & canvas on browser fullscreen / ESC / resize / orientation change
     function onFsChange() {
       const nativeFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
-      if (!nativeFs && state.isFullscreen) {
-        // Keep viewer & annotations open cleanly when exiting native fullscreen via ESC
+      if (nativeFs) {
+        state.nativeFullscreenActive = true;
+        if (!state.isFullscreen) {
+          state.isFullscreen = true;
+          syncFullscreenUI();
+        }
+      } else if (state.nativeFullscreenActive) {
+        // User exited native fullscreen via ESC/system gesture — keep viewer & annotations open!
+        state.nativeFullscreenActive = false;
         state.isFullscreen = false;
-        syncFullscreenUI();
-      } else if (nativeFs && !state.isFullscreen) {
-        state.isFullscreen = true;
         syncFullscreenUI();
       }
       window.requestAnimationFrame(resizeAndRedraw);
