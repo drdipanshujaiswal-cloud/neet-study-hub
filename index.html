@@ -9,7 +9,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="apple-touch-icon" href="./assets/icon_192.png">
-  <link rel="stylesheet" href="./hub.css?v=4">
+  <link rel="stylesheet" href="./hub.css?v=5">
 </head>
 <body data-view="home">
   <!-- Sticky Top Header -->
@@ -98,21 +98,91 @@
     </div>
   </div>
 
-  <!-- In-App PDF / YouTube Embed Modal -->
-  <div id="embedModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="embedModalTitle">
-    <div class="modal-sheet modal-sheet-embed">
-      <div class="modal-head">
-        <div style="min-width:0">
-          <h2 id="embedModalTitle">Preview</h2>
-          <div id="embedModalSub" class="header-sub"></div>
+  <!-- Full-Screen-Capable PDF / YouTube Embed Viewer -->
+  <div id="embedModal" class="modal-backdrop embed-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="embedModalTitle">
+    <div id="embedSheet" class="modal-sheet modal-sheet-embed">
+      <!-- Sticky Top Bar -->
+      <div class="embed-topbar">
+        <div class="embed-topbar-left">
+          <button id="closeEmbedBtn" class="embed-back-btn" type="button" aria-label="Back to chapter">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            <span>BACK</span>
+          </button>
+          <span class="embed-sep" aria-hidden="true">|</span>
+          <div class="embed-title-group">
+            <h2 id="embedModalTitle" class="embed-title">Preview</h2>
+            <div id="embedModalSub" class="embed-sub"></div>
+          </div>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
-          <a id="embedExtLink" class="mini-btn mini-teal" href="#" target="_blank" rel="noopener noreferrer">Open ↗</a>
-          <button id="closeEmbedBtn" class="modal-close" type="button" aria-label="Close preview">×</button>
+        <div class="embed-topbar-actions">
+          <button id="embedAnnotateBtn" class="embed-hdr-btn" type="button" aria-pressed="false" title="Toggle Annotate Toolbar">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <span>Annotate</span>
+          </button>
+          <button id="embedReloadBtn" class="embed-hdr-btn" type="button" title="Reload PDF / Embed">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            <span>Reload</span>
+          </button>
+          <button id="embedFullscreenBtn" class="embed-hdr-btn embed-hdr-btn-teal" type="button" aria-pressed="false" title="Toggle Full Screen">
+            <svg id="fsIconEnter" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>
+            <svg id="fsIconExit" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M8 3v3a2 2 0 01-2 2H3m18 0h-3a2 2 0 01-2-2V3m0 18v-3a2 2 0 012-2h3M3 16h3a2 2 0 012 2v3"/></svg>
+            <span id="embedFullscreenLabel">Full Screen</span>
+          </button>
         </div>
       </div>
+
+      <!-- Annotate Toolbar (docked cleanly above PDF canvas) -->
+      <div id="annotateToolbar" class="annotate-toolbar" hidden role="toolbar" aria-label="PDF annotation tools">
+        <button id="drawToggleBtn" class="ann-btn ann-draw is-active" type="button" aria-pressed="true" title="Toggle DRAW mode (off = scroll PDF)">DRAW</button>
+
+        <div class="ann-color-wrap" role="group" aria-label="Ink color">
+          <button id="colorDotBtn" class="ann-color-dot" type="button" title="Ink Color" aria-label="Pick ink color" aria-expanded="false"></button>
+          <div id="colorPalette" class="ann-palette" hidden>
+            <button type="button" class="ann-swatch is-active" data-color="#14b8a6" style="background:#14b8a6" aria-label="Teal"></button>
+            <button type="button" class="ann-swatch" data-color="#ef4444" style="background:#ef4444" aria-label="Red"></button>
+            <button type="button" class="ann-swatch" data-color="#f59e0b" style="background:#f59e0b" aria-label="Amber"></button>
+            <button type="button" class="ann-swatch" data-color="#3b82f6" style="background:#3b82f6" aria-label="Blue"></button>
+            <button type="button" class="ann-swatch" data-color="#22c55e" style="background:#22c55e" aria-label="Green"></button>
+            <button type="button" class="ann-swatch" data-color="#f8fafc" style="background:#f8fafc" aria-label="White"></button>
+          </div>
+        </div>
+
+        <button class="ann-btn is-active" type="button" data-tool="pen" title="Pen (S Pen pressure supported)">Pen</button>
+        <button class="ann-btn" type="button" data-tool="highlighter" title="Highlighter">Hi</button>
+        <button class="ann-btn" type="button" data-tool="laser" title="Laser Pointer (fades automatically)">Laser</button>
+        <button class="ann-btn" type="button" data-tool="erase" title="Erase strokes">Erase</button>
+
+        <span class="ann-divider" aria-hidden="true"></span>
+        <button id="annUndoBtn" class="ann-btn" type="button" title="Undo last stroke">Undo</button>
+        <button id="annClearBtn" class="ann-btn ann-danger" type="button" title="Clear all strokes">Clear</button>
+
+        <span class="ann-divider" aria-hidden="true"></span>
+        <button id="zoomOutBtn" class="ann-btn ann-icon" type="button" title="Zoom out">−</button>
+        <span id="zoomLabel" class="ann-zoom-lbl">100%</span>
+        <button id="zoomInBtn" class="ann-btn ann-icon" type="button" title="Zoom in">+</button>
+        <button id="rotateBtn" class="ann-btn ann-icon" type="button" title="Rotate 90°">↻</button>
+      </div>
+
+      <!-- PDF / Video Stage with Coordinate-Locked Canvas Overlay -->
       <div id="embedFrameWrap" class="embed-frame-wrap">
-        <iframe id="embedIframe" title="Embedded preview" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <div id="embedTransformStage" class="embed-transform-stage">
+          <iframe id="embedIframe" title="Embedded preview" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <canvas id="annotateCanvas" class="annotate-canvas" aria-label="Annotation overlay"></canvas>
+          <canvas id="laserCanvas" class="laser-canvas" aria-hidden="true"></canvas>
+        </div>
+        <div id="embedLoadingOverlay" class="embed-loading" hidden>
+          <div class="embed-spinner" aria-hidden="true"></div>
+          <span id="embedLoadingText">Loading PDF notes...</span>
+        </div>
+      </div>
+
+      <!-- Slim Bottom Status / Fallback Bar -->
+      <div class="embed-footer">
+        <div class="embed-footer-left">
+          <span id="embedTypeBadge" class="pdf-badge">PDF PREVIEW</span>
+          <span id="embedStatusText" class="embed-status-text">Ready</span>
+        </div>
+        <a id="embedExtLink" class="embed-open-ext" href="#" target="_blank" rel="noopener noreferrer">Open ↗</a>
       </div>
     </div>
   </div>
@@ -143,7 +213,8 @@
     </div>
   </nav>
 
-  <script src="./chapter_runtime.js?v=4" defer></script>
-  <script src="./hub.js?v=4" defer></script>
+  <script src="./chapter_runtime.js?v=5" defer></script>
+  <script src="./pdf_viewer.js?v=5" defer></script>
+  <script src="./hub.js?v=5" defer></script>
 </body>
 </html>

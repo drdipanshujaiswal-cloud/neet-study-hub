@@ -255,24 +255,24 @@
     modal.hidden = false;
   }
 
-  function openEmbedModal(title, subtitle, url, isVideo) {
-    const modal = document.getElementById('embedModal');
-    const wrap = document.getElementById('embedFrameWrap');
-    const iframe = document.getElementById('embedIframe');
-    const extLink = document.getElementById('embedExtLink');
-    document.getElementById('embedModalTitle').textContent = title;
-    document.getElementById('embedModalSub').textContent = subtitle || '';
-    wrap.classList.toggle('is-video', Boolean(isVideo));
-    iframe.src = url;
-    extLink.href = url.includes('/embed/') ? url.replace('/embed/', '/watch?v=') : url;
-    modal.hidden = false;
+  function openEmbedModal(docId, title, subtitle, url, isVideo) {
+    if (window.STUDY_HUB_VIEWER) {
+      window.STUDY_HUB_VIEWER.open({
+        docId: docId,
+        title: title,
+        subtitle: subtitle,
+        url: url,
+        isVideo: Boolean(isVideo),
+      });
+      return;
+    }
+    window.open(url, '_blank', 'noopener,noreferrer');
   }
 
   function closeEmbedModal() {
-    const modal = document.getElementById('embedModal');
-    const iframe = document.getElementById('embedIframe');
-    if (iframe) iframe.src = 'about:blank';
-    if (modal) modal.hidden = true;
+    if (window.STUDY_HUB_VIEWER) {
+      window.STUDY_HUB_VIEWER.close();
+    }
   }
 
   // ---------- View 1: Home / Tracks ----------
@@ -535,8 +535,9 @@
       if (embedBtn) {
         embedBtn.addEventListener('click', () =>
           openEmbedModal(
-            `${chapter.code} · ${item.title}`,
-            `${track.title} • ${item.subtitle}`,
+            `${chapter.id}/${item.id}`,
+            item.title,
+            `${chapter.code} · ${track.title} • ${item.subtitle}`,
             item.url,
             state.chapterTab === 'lecture'
           )
@@ -622,15 +623,9 @@
       if (e.target === slotModal) slotModal.hidden = true;
     });
 
-    // Embed Modal (PDF / YouTube)
-    const embedModal = document.getElementById('embedModal');
-    document.getElementById('closeEmbedBtn')?.addEventListener('click', closeEmbedModal);
-    embedModal?.addEventListener('click', (e) => {
-      if (e.target === embedModal) closeEmbedModal();
-    });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        if (embedModal && !embedModal.hidden) closeEmbedModal();
+        if (window.STUDY_HUB_VIEWER?.isOpen()) return;
         if (slotModal && !slotModal.hidden) slotModal.hidden = true;
         if (settingsModal && !settingsModal.hidden) settingsModal.hidden = true;
       }
