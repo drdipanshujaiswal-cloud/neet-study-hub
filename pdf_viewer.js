@@ -17,6 +17,7 @@
     isVideo: false,
     isFullscreen: false,
     nativeFullscreenActive: false,
+    nativeEnteredAt: 0,
     annotateOpen: false,
     drawOn: true,
     tool: 'pen', // 'pen' | 'highlighter' | 'laser' | 'erase'
@@ -354,6 +355,7 @@
   function enterFullscreen() {
     const e = getEls();
     state.isFullscreen = true;
+    state.nativeEnteredAt = Date.now();
     syncFullscreenUI();
     try {
       const target = e.modal;
@@ -361,11 +363,14 @@
       if (canNative && target && typeof target.requestFullscreen === 'function' && !document.fullscreenElement) {
         target.requestFullscreen().then(() => {
           state.nativeFullscreenActive = true;
+          state.nativeEnteredAt = Date.now();
         }).catch(() => {
           state.nativeFullscreenActive = false;
         });
       } else if (canNative && target && typeof target.webkitRequestFullscreen === 'function' && !document.webkitFullscreenElement) {
         target.webkitRequestFullscreen();
+        state.nativeFullscreenActive = true;
+        state.nativeEnteredAt = Date.now();
       }
     } catch (_) {
       state.nativeFullscreenActive = false;
@@ -376,6 +381,7 @@
     const hadNative = state.nativeFullscreenActive;
     state.isFullscreen = false;
     state.nativeFullscreenActive = false;
+    state.nativeEnteredAt = 0;
     syncFullscreenUI();
     if (!hadNative && !document.fullscreenElement && !document.webkitFullscreenElement) return;
     try {
@@ -612,15 +618,19 @@
       const nativeFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
       if (nativeFs) {
         state.nativeFullscreenActive = true;
+        state.nativeEnteredAt = Date.now();
         if (!state.isFullscreen) {
           state.isFullscreen = true;
           syncFullscreenUI();
         }
       } else if (state.nativeFullscreenActive) {
-        // User exited native fullscreen via ESC/system gesture — keep viewer & annotations open!
+        const elapsed = Date.now() - state.nativeEnteredAt;
         state.nativeFullscreenActive = false;
-        state.isFullscreen = false;
-        syncFullscreenUI();
+        // Ignore immediate WebView/sandbox bounce (<1200ms) so CSS 100dvh Full Screen remains active!
+        if (elapsed > 1200) {
+          state.isFullscreen = false;
+          syncFullscreenUI();
+        }
       }
       window.requestAnimationFrame(resizeAndRedraw);
     }
