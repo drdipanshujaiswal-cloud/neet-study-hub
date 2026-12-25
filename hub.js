@@ -255,6 +255,26 @@
     modal.hidden = false;
   }
 
+  function openEmbedModal(title, subtitle, url, isVideo) {
+    const modal = document.getElementById('embedModal');
+    const wrap = document.getElementById('embedFrameWrap');
+    const iframe = document.getElementById('embedIframe');
+    const extLink = document.getElementById('embedExtLink');
+    document.getElementById('embedModalTitle').textContent = title;
+    document.getElementById('embedModalSub').textContent = subtitle || '';
+    wrap.classList.toggle('is-video', Boolean(isVideo));
+    iframe.src = url;
+    extLink.href = url.includes('/embed/') ? url.replace('/embed/', '/watch?v=') : url;
+    modal.hidden = false;
+  }
+
+  function closeEmbedModal() {
+    const modal = document.getElementById('embedModal');
+    const iframe = document.getElementById('embedIframe');
+    if (iframe) iframe.src = 'about:blank';
+    if (modal) modal.hidden = true;
+  }
+
   // ---------- View 1: Home / Tracks ----------
   function renderHome(root) {
     const { totalChapters, totalTools, doneTools } = getProgressStats();
@@ -479,8 +499,14 @@
           badgeText = `${rec.scrollPct}%`;
           badgeCls = 'status-badge is-progress';
         }
-      } else if (!item.url) {
-        badgeText = 'DRIVE SLOT';
+      } else if (item.url && item.url.trim()) {
+        badgeText = 'LIVE';
+        badgeCls = 'status-badge is-live';
+      } else if (item.flagged_url) {
+        badgeText = 'DRIVE 404';
+        badgeCls = 'status-badge is-flagged';
+      } else {
+        badgeText = 'PENDING';
         badgeCls = 'status-badge is-slot';
       }
 
@@ -489,7 +515,7 @@
       if (state.chapterTab === 'question' && item.path) {
         actionHtml = `<a class="${btnCls}" href="${item.path}">${item.btn || 'Open Preview'}</a>`;
       } else if (item.url && item.url.trim()) {
-        actionHtml = `<a class="${btnCls}" href="${item.url}" target="_blank" rel="noopener noreferrer">${item.btn || 'Open Preview'} ↗</a>`;
+        actionHtml = `<button class="${btnCls}" type="button" data-embed="1">${item.btn || 'Open Preview'}</button>`;
       } else {
         actionHtml = `<button class="${btnCls}" type="button" data-slot="1">${item.btn || 'Open Preview'}</button>`;
       }
@@ -504,6 +530,18 @@
         </div>
         ${actionHtml}
       `;
+
+      const embedBtn = card.querySelector('[data-embed="1"]');
+      if (embedBtn) {
+        embedBtn.addEventListener('click', () =>
+          openEmbedModal(
+            `${chapter.code} · ${item.title}`,
+            `${track.title} • ${item.subtitle}`,
+            item.url,
+            state.chapterTab === 'lecture'
+          )
+        );
+      }
 
       const slotBtn = card.querySelector('[data-slot="1"]');
       if (slotBtn) {
@@ -582,6 +620,20 @@
     document.getElementById('slotOkBtn')?.addEventListener('click', () => (slotModal.hidden = true));
     slotModal?.addEventListener('click', (e) => {
       if (e.target === slotModal) slotModal.hidden = true;
+    });
+
+    // Embed Modal (PDF / YouTube)
+    const embedModal = document.getElementById('embedModal');
+    document.getElementById('closeEmbedBtn')?.addEventListener('click', closeEmbedModal);
+    embedModal?.addEventListener('click', (e) => {
+      if (e.target === embedModal) closeEmbedModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (embedModal && !embedModal.hidden) closeEmbedModal();
+        if (slotModal && !slotModal.hidden) slotModal.hidden = true;
+        if (settingsModal && !settingsModal.hidden) settingsModal.hidden = true;
+      }
     });
 
     // TTS Controls

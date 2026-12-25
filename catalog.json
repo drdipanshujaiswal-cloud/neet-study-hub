@@ -1,10 +1,11 @@
 {
-  "version": 2,
+  "version": 4,
   "tracks": [
     {
       "id": "cch",
       "title": "CCH",
       "subtitle": "449 · 1 CHAPTER · 1 LIVE",
+      "track_label": "Basic Life Sciences",
       "icon": "shield",
       "accent": "teal",
       "badge": "449",
@@ -13,10 +14,10 @@
       "chapters": [
         {
           "id": "cch_01_human_anatomy_and_physiology",
-          "code": "CH01",
-          "subject": "Anatomy & Physiology",
-          "title_hi": "Human Anatomy & Physiology",
-          "title_en": "CCH 449 • Core Module",
+          "code": "449",
+          "subject": "Basic Life Sciences",
+          "title_hi": "Human Anatomy and Physiology",
+          "title_en": "Track: Basic Life Sciences",
           "status": "LIVE",
           "questions": [
             {
@@ -27,6 +28,7 @@
               "btn": "Open Preview",
               "file": "ncert_flow.html",
               "path": "./Chapters/cch_01_human_anatomy_and_physiology/ncert_flow.html",
+              "external_url": "https://drdipanshujaiswal-cloud.github.io/1.-Human-Anatomy-and-Physiology/Human_Anatomy_and_Physiology_LineLens.html",
               "flow": "NCERT_FLOW",
               "size_kb": 92
             },
@@ -38,6 +40,7 @@
               "btn": "Open Preview",
               "file": "memokey_flow.html",
               "path": "./Chapters/cch_01_human_anatomy_and_physiology/memokey_flow.html",
+              "external_url": "https://drdipanshujaiswal-cloud.github.io/1.-Human-Anatomy-and-Physiology/Human_Anatomy_and_Physiology_MemoKey.html",
               "flow": "NCERT_FLOW",
               "size_kb": 42
             },
@@ -49,6 +52,7 @@
               "btn": "Open Preview",
               "file": "chapter_sonic_book.html",
               "path": "./Chapters/cch_01_human_anatomy_and_physiology/chapter_sonic_book.html",
+              "external_url": "https://drdipanshujaiswal-cloud.github.io/1.-Human-Anatomy-and-Physiology/Human_Anatomy_and_Physiology_sonic_book.html",
               "flow": "BOOK_FLOW",
               "size_kb": 287
             }
@@ -57,11 +61,11 @@
             {
               "id": "ncertvault",
               "title": "NcertVault",
-              "subtitle": "NCERT PDF",
+              "subtitle": "Reference PDF",
               "color": "teal",
               "btn": "Open Preview",
               "url": "",
-              "slot_hint": "Google Drive Slot — Annotated NCERT PDF"
+              "slot_hint": "PENDING — Google Drive PDF link जल्द जोड़ें"
             },
             {
               "id": "notecraft",
@@ -70,63 +74,17 @@
               "color": "blue",
               "btn": "Open Preview",
               "url": "",
-              "slot_hint": "Google Drive Slot — Class Notes PDF"
-            },
-            {
-              "id": "biocodesol",
-              "title": "BioCodeSol",
-              "subtitle": "PDF solution",
-              "color": "green",
-              "btn": "Open Preview",
-              "url": "",
-              "slot_hint": "Google Drive Slot — BioCode Solution PDF"
-            },
-            {
-              "id": "examarenasol",
-              "title": "ExamArenaSol",
-              "subtitle": "PDF solution",
-              "color": "purple",
-              "btn": "Open Preview",
-              "url": "",
-              "slot_hint": "Google Drive Slot — ExamArena Solution PDF"
-            },
-            {
-              "id": "pyqvaultsol",
-              "title": "PYQVaultSol",
-              "subtitle": "PDF solution",
-              "color": "crimson",
-              "btn": "Open Preview",
-              "url": "",
-              "slot_hint": "Google Drive Slot — PYQVault Solution PDF"
+              "slot_hint": "PENDING — Google Drive PDF link जल्द जोड़ें"
             }
           ],
           "lectures": [
             {
-              "id": "ncert_lbl",
-              "title": "NCERT Line by Line",
+              "id": "hap_lecture",
+              "title": "Human Anatomy and Physiology",
               "subtitle": "Lecture",
               "color": "crimson",
               "btn": "Open Lecture",
-              "url": "",
-              "slot_hint": "Google Drive Slot — NCERT Line by Line Video"
-            },
-            {
-              "id": "podcast",
-              "title": "Podcast",
-              "subtitle": "Lecture",
-              "color": "blue",
-              "btn": "Open Lecture",
-              "url": "",
-              "slot_hint": "Google Drive Slot — Chapter Audio Podcast"
-            },
-            {
-              "id": "one_shot",
-              "title": "One Shot",
-              "subtitle": "Lecture",
-              "color": "purple",
-              "btn": "Open Lecture",
-              "url": "",
-              "slot_hint": "Google Drive Slot — One Shot Revision Video"
+              "url": "https://www.youtube.com/embed/RVhl3r012SU"
             }
           ]
         }
@@ -136,6 +94,7 @@
       "id": "neet",
       "title": "NEET",
       "subtitle": "4 CHAPTERS · 4 LIVE",
+      "track_label": "Biology",
       "icon": "dna",
       "accent": "teal",
       "badge": "UG",
@@ -164,6 +123,7 @@
               "btn": "Open Preview",
               "file": "bio_hack_flow.html",
               "path": "./Chapters/01_jeev_jagat/bio_hack_flow.html",
+              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH01/CH01_Jeev_Jagat_BioCode.html",
               "flow": "BIO_HACK_FLOW",
               "size_kb": 87
             },
@@ -175,6 +135,7 @@
               "btn": "Open Preview",
               "file": "chapter_sonic_book.html",
               "path": "./Chapters/01_jeev_jagat/chapter_sonic_book.html",
+              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH01/CH01_Jeev_Jagat_SonicBook.html",
               "flow": "BOOK_FLOW",
               "size_kb": 97
             },
@@ -186,6 +147,7 @@
               "btn": "Open Preview",
               "file": "cbt_flow.html",
               "path": "./Chapters/01_jeev_jagat/cbt_flow.html",
+              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH01/CH01_Jeev_Jagat_ExamArena.html",
               "flow": "CBT_FLOW",
               "size_kb": 221
             },
@@ -197,6 +159,7 @@
               "btn": "Open Preview",
               "file": "ncert_flow.html",
               "path": "./Chapters/01_jeev_jagat/ncert_flow.html",
+              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH01/CH01_Jeev_Jagat_LineLens.html",
               "flow": "NCERT_FLOW",
               "size_kb": 56
             },
@@ -208,6 +171,7 @@
               "btn": "Open Preview",
               "file": "memokey_flow.html",
               "path": "./Chapters/01_jeev_jagat/memokey_flow.html",
+              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH01/CH01_Jeev_Jagat_MemoKey.html",
               "flow": "NCERT_FLOW",
               "size_kb": 55
             },
@@ -219,6 +183,7 @@
               "btn": "Open Preview",
               "file": "pyq_vault.html",
               "path": "./Chapters/01_jeev_jagat/pyq_vault.html",
+              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH01/CH01_Jeev_Jagat_PYQVault.html",
               "flow": "CBT_FLOW",
               "size_kb": 62
             }
@@ -230,8 +195,7 @@
               "subtitle": "NCERT PDF",
               "color": "teal",
               "btn": "Open Preview",
-              "url": "",
-              "slot_hint": "Google Drive Slot — Annotated NCERT PDF"
+              "url": "https://drive.google.com/file/d/1ni0JSvOzHLNy4-wp_rVwsqjK5frbYFN5/preview"
             },
             {
               "id": "notecraft",
@@ -239,8 +203,7 @@
               "subtitle": "Class notes",
               "color": "blue",
               "btn": "Open Preview",
-              "url": "",
-              "slot_hint": "Google Drive Slot — Class Notes PDF"
+              "url": "https://drive.google.com/file/d/1Tg2AI_WH2Dp42HWTF9ovi9N8_udJlsS4/preview"
             },
             {
               "id": "biocodesol",
@@ -248,8 +211,7 @@
               "subtitle": "PDF solution",
               "color": "green",
               "btn": "Open Preview",
-              "url": "",
-              "slot_hint": "Google Drive Slot — BioCode Solution PDF"
+              "url": "https://drive.google.com/file/d/1l3F9RdntkEDZQhnlx7LL-QQtheWQ6ZLS/preview"
             },
             {
               "id": "examarenasol",
@@ -257,8 +219,7 @@
               "subtitle": "PDF solution",
               "color": "purple",
               "btn": "Open Preview",
-              "url": "",
-              "slot_hint": "Google Drive Slot — ExamArena Solution PDF"
+              "url": "https://drive.google.com/file/d/1x_8yDKd3c83bB6bwXFo1Q-Cfvnl4eQRF/preview"
             },
             {
               "id": "pyqvaultsol",
@@ -266,8 +227,7 @@
               "subtitle": "PDF solution",
               "color": "crimson",
               "btn": "Open Preview",
-              "url": "",
-              "slot_hint": "Google Drive Slot — PYQVault Solution PDF"
+              "url": "https://drive.google.com/file/d/1aNtQIFNyDOSgHDcSNlpYWT6ZHMjLjAyz/preview"
             }
           ],
           "lectures": [
@@ -277,8 +237,7 @@
               "subtitle": "Lecture",
               "color": "crimson",
               "btn": "Open Lecture",
-              "url": "",
-              "slot_hint": "Google Drive Slot — NCERT Line by Line Video"
+              "url": "https://www.youtube.com/embed/Ob7phHg4Tu0"
             },
             {
               "id": "podcast",
@@ -286,8 +245,7 @@
               "subtitle": "Lecture",
               "color": "blue",
               "btn": "Open Lecture",
-              "url": "",
-              "slot_hint": "Google Drive Slot — Chapter Audio Podcast"
+              "url": "https://www.youtube.com/embed/-f-a0XgN5bY"
             },
             {
               "id": "one_shot",
@@ -295,8 +253,7 @@
               "subtitle": "Lecture",
               "color": "purple",
               "btn": "Open Lecture",
-              "url": "",
-              "slot_hint": "Google Drive Slot — One Shot Revision Video"
+              "url": "https://www.youtube.com/embed/KMsANhsyFKU"
             }
           ]
         },
@@ -316,6 +273,7 @@
               "btn": "Open Preview",
               "file": "bio_hack_flow.html",
               "path": "./Chapters/02_jeev_jagat_ka_vargikaran/bio_hack_flow.html",
+              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH02/CH02_Jeev_Jagat_Ka_Vargikaran_BioCode.html",
               "flow": "BIO_HACK_FLOW",
               "size_kb": 302
             },
@@ -327,6 +285,7 @@
               "btn": "Open Preview",
               "file": "chapter_sonic_book.html",
               "path": "./Chapters/02_jeev_jagat_ka_vargikaran/chapter_sonic_book.html",
+              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH02/CH02_Jeev_Jagat_Ka_Vargikaran_SonicBook.html",
               "flow": "BOOK_FLOW",
               "size_kb": 141
             },
@@ -338,6 +297,7 @@
               "btn": "Open Preview",
               "file": "cbt_flow.html",
               "path": "./Chapters/02_jeev_jagat_ka_vargikaran/cbt_flow.html",
+              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH02/CH02_Jeev_Jagat_Ka_Vargikaran_ExamArena.html",
               "flow": "CBT_FLOW",
               "size_kb": 292
             },
@@ -349,6 +309,7 @@
               "btn": "Open Preview",
               "file": "ncert_flow.html",
               "path": "./Chapters/02_jeev_jagat_ka_vargikaran/ncert_flow.html",
+              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH02/CH02_Jeev_Jagat_Ka_Vargikaran_LineLens.html",
               "flow": "NCERT_FLOW",
               "size_kb": 95
             },
@@ -360,6 +321,7 @@
               "btn": "Open Preview",
               "file": "memokey_flow.html",
               "path": "./Chapters/02_jeev_jagat_ka_vargikaran/memokey_flow.html",
+              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH02/CH02_Jeev_Jagat_Ka_Vargikaran_MemoKey.html",
               "flow": "NCERT_FLOW",
               "size_kb": 93
             },
@@ -371,6 +333,7 @@
               "btn": "Open Preview",
               "file": "pyq_vault.html",
               "path": "./Chapters/02_jeev_jagat_ka_vargikaran/pyq_vault.html",
+              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH02/CH02_Jeev_Jagat_Ka_Vargikaran_PYQVault.html",
               "flow": "CBT_FLOW",
               "size_kb": 185
             }
@@ -382,8 +345,7 @@
               "subtitle": "NCERT PDF",
               "color": "teal",
               "btn": "Open Preview",
-              "url": "",
-              "slot_hint": "Google Drive Slot — Annotated NCERT PDF"
+              "url": "https://drive.google.com/file/d/1Lu0nWOBMlLFjifaB0IIQIdM_ckZeqxVy/preview"
             },
             {
               "id": "notecraft",
@@ -391,8 +353,7 @@
               "subtitle": "Class notes",
               "color": "blue",
               "btn": "Open Preview",
-              "url": "",
-              "slot_hint": "Google Drive Slot — Class Notes PDF"
+              "url": "https://drive.google.com/file/d/18b6nTAtvMuKVvq2f8bCJzWgxTzwqUzil/preview"
             },
             {
               "id": "biocodesol",
@@ -400,8 +361,7 @@
               "subtitle": "PDF solution",
               "color": "green",
               "btn": "Open Preview",
-              "url": "",
-              "slot_hint": "Google Drive Slot — BioCode Solution PDF"
+              "url": "https://drive.google.com/file/d/1TUwF_W47QO3ZAlDOKzanMRIPW7B0UIRt/preview"
             },
             {
               "id": "examarenasol",
@@ -409,8 +369,7 @@
               "subtitle": "PDF solution",
               "color": "purple",
               "btn": "Open Preview",
-              "url": "",
-              "slot_hint": "Google Drive Slot — ExamArena Solution PDF"
+              "url": "https://drive.google.com/file/d/1ulOFkXgSpsf-WHitZXlYCjt8zb635rk9/preview"
             },
             {
               "id": "pyqvaultsol",
@@ -418,8 +377,7 @@
               "subtitle": "PDF solution",
               "color": "crimson",
               "btn": "Open Preview",
-              "url": "",
-              "slot_hint": "Google Drive Slot — PYQVault Solution PDF"
+              "url": "https://drive.google.com/file/d/1400C9M0L-AuwwVC5DtZEeqk5mJgvFSA3/preview"
             }
           ],
           "lectures": [
@@ -429,8 +387,7 @@
               "subtitle": "Lecture",
               "color": "crimson",
               "btn": "Open Lecture",
-              "url": "",
-              "slot_hint": "Google Drive Slot — NCERT Line by Line Video"
+              "url": "https://www.youtube.com/embed/jemg21wH9vk"
             },
             {
               "id": "podcast",
@@ -438,8 +395,7 @@
               "subtitle": "Lecture",
               "color": "blue",
               "btn": "Open Lecture",
-              "url": "",
-              "slot_hint": "Google Drive Slot — Chapter Audio Podcast"
+              "url": "https://www.youtube.com/embed/bQ4WIHMx3AI"
             },
             {
               "id": "one_shot",
@@ -447,8 +403,7 @@
               "subtitle": "Lecture",
               "color": "purple",
               "btn": "Open Lecture",
-              "url": "",
-              "slot_hint": "Google Drive Slot — One Shot Revision Video"
+              "url": "https://www.youtube.com/embed/TBKhPo7rcoY"
             }
           ]
         },
@@ -468,6 +423,7 @@
               "btn": "Open Preview",
               "file": "bio_hack_flow.html",
               "path": "./Chapters/03_vanaspati_jagat/bio_hack_flow.html",
+              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH03/Plant_Kingdom_BioCode.html",
               "flow": "BIO_HACK_FLOW",
               "size_kb": 273
             },
@@ -479,6 +435,7 @@
               "btn": "Open Preview",
               "file": "chapter_sonic_book.html",
               "path": "./Chapters/03_vanaspati_jagat/chapter_sonic_book.html",
+              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH03/Plant_Kingdom_sonicbook.html",
               "flow": "BOOK_FLOW",
               "size_kb": 121
             },
@@ -490,6 +447,7 @@
               "btn": "Open Preview",
               "file": "cbt_flow.html",
               "path": "./Chapters/03_vanaspati_jagat/cbt_flow.html",
+              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH03/Plant_Kingdom_ExamArena.html",
               "flow": "CBT_FLOW",
               "size_kb": 278
             },
@@ -501,6 +459,7 @@
               "btn": "Open Preview",
               "file": "ncert_flow.html",
               "path": "./Chapters/03_vanaspati_jagat/ncert_flow.html",
+              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH03/Plant_Kingdom_LineLens.html",
               "flow": "NCERT_FLOW",
               "size_kb": 86
             },
@@ -512,6 +471,7 @@
               "btn": "Open Preview",
               "file": "memokey_flow.html",
               "path": "./Chapters/03_vanaspati_jagat/memokey_flow.html",
+              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH03/Plant_Kingdom_MemoKey.html",
               "flow": "NCERT_FLOW",
               "size_kb": 63
             },
@@ -523,6 +483,7 @@
               "btn": "Open Preview",
               "file": "pyq_vault.html",
               "path": "./Chapters/03_vanaspati_jagat/pyq_vault.html",
+              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH03/Plant_Kingdom_PYQVault.html",
               "flow": "CBT_FLOW",
               "size_kb": 150
             }
@@ -534,8 +495,7 @@
               "subtitle": "NCERT PDF",
               "color": "teal",
               "btn": "Open Preview",
-              "url": "",
-              "slot_hint": "Google Drive Slot — Annotated NCERT PDF"
+              "url": "https://drive.google.com/file/d/1nYtyXEKBgLhgnGOq_BqzRXbHkVvEabR3/preview"
             },
             {
               "id": "notecraft",
@@ -543,8 +503,7 @@
               "subtitle": "Class notes",
               "color": "blue",
               "btn": "Open Preview",
-              "url": "",
-              "slot_hint": "Google Drive Slot — Class Notes PDF"
+              "url": "https://drive.google.com/file/d/1JfdFENEkXvTnCjmweYMl3TmHnQrQ_NlY/preview"
             },
             {
               "id": "biocodesol",
@@ -552,8 +511,7 @@
               "subtitle": "PDF solution",
               "color": "green",
               "btn": "Open Preview",
-              "url": "",
-              "slot_hint": "Google Drive Slot — BioCode Solution PDF"
+              "url": "https://drive.google.com/file/d/1CvF_Py1M2p28xE72kdlXATNZiXjPK_Ws/preview"
             },
             {
               "id": "examarenasol",
@@ -561,8 +519,7 @@
               "subtitle": "PDF solution",
               "color": "purple",
               "btn": "Open Preview",
-              "url": "",
-              "slot_hint": "Google Drive Slot — ExamArena Solution PDF"
+              "url": "https://drive.google.com/file/d/1HIg4QqyTKoA0jmNCYN_vF18sLU2BzEEA/preview"
             },
             {
               "id": "pyqvaultsol",
@@ -570,8 +527,7 @@
               "subtitle": "PDF solution",
               "color": "crimson",
               "btn": "Open Preview",
-              "url": "",
-              "slot_hint": "Google Drive Slot — PYQVault Solution PDF"
+              "url": "https://drive.google.com/file/d/1hKRQMkIvb5KHrsiyhbR-m2Vl28Ps9R7i/preview"
             }
           ],
           "lectures": [
@@ -581,8 +537,7 @@
               "subtitle": "Lecture",
               "color": "crimson",
               "btn": "Open Lecture",
-              "url": "",
-              "slot_hint": "Google Drive Slot — NCERT Line by Line Video"
+              "url": "https://www.youtube.com/embed/-DF8zl2SqPU"
             },
             {
               "id": "podcast",
@@ -590,8 +545,7 @@
               "subtitle": "Lecture",
               "color": "blue",
               "btn": "Open Lecture",
-              "url": "",
-              "slot_hint": "Google Drive Slot — Chapter Audio Podcast"
+              "url": "https://www.youtube.com/embed/TUHQ6nYz_is"
             },
             {
               "id": "one_shot",
@@ -599,8 +553,7 @@
               "subtitle": "Lecture",
               "color": "purple",
               "btn": "Open Lecture",
-              "url": "",
-              "slot_hint": "Google Drive Slot — One Shot Revision Video"
+              "url": "https://www.youtube.com/embed/QXITSKxpxqA"
             }
           ]
         },
@@ -620,6 +573,7 @@
               "btn": "Open Preview",
               "file": "bio_hack_flow.html",
               "path": "./Chapters/04_prani_jagat/bio_hack_flow.html",
+              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH04/Biology_Animal_Kingdom_BioCode.html",
               "flow": "BIO_HACK_FLOW",
               "size_kb": 241
             },
@@ -631,6 +585,7 @@
               "btn": "Open Preview",
               "file": "chapter_sonic_book.html",
               "path": "./Chapters/04_prani_jagat/chapter_sonic_book.html",
+              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH04/Animal_Kingdom_sonic_book.html",
               "flow": "BOOK_FLOW",
               "size_kb": 146
             },
@@ -642,6 +597,7 @@
               "btn": "Open Preview",
               "file": "cbt_flow.html",
               "path": "./Chapters/04_prani_jagat/cbt_flow.html",
+              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH04/Animal_Kingdom_ExamArena.html",
               "flow": "CBT_FLOW",
               "size_kb": 104
             },
@@ -653,6 +609,7 @@
               "btn": "Open Preview",
               "file": "ncert_flow.html",
               "path": "./Chapters/04_prani_jagat/ncert_flow.html",
+              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH04/Animal_Kingdom_LineLens.html",
               "flow": "NCERT_FLOW",
               "size_kb": 41
             },
@@ -664,6 +621,7 @@
               "btn": "Open Preview",
               "file": "memokey_flow.html",
               "path": "./Chapters/04_prani_jagat/memokey_flow.html",
+              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH04/Animal_Kingdom_MemoKey.html",
               "flow": "NCERT_FLOW",
               "size_kb": 38
             },
@@ -675,6 +633,7 @@
               "btn": "Open Preview",
               "file": "pyq_vault.html",
               "path": "./Chapters/04_prani_jagat/pyq_vault.html",
+              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH04/Animal_Kingdom_PYQVault.html",
               "flow": "CBT_FLOW",
               "size_kb": 48
             }
@@ -686,8 +645,7 @@
               "subtitle": "NCERT PDF",
               "color": "teal",
               "btn": "Open Preview",
-              "url": "",
-              "slot_hint": "Google Drive Slot — Annotated NCERT PDF"
+              "url": "https://drive.google.com/file/d/118JDF_Axtpb-vd38IveLy2Q2FWG1_tdX/preview"
             },
             {
               "id": "notecraft",
@@ -696,7 +654,8 @@
               "color": "blue",
               "btn": "Open Preview",
               "url": "",
-              "slot_hint": "Google Drive Slot — Class Notes PDF"
+              "flagged_url": "https://drive.google.com/file/d/1PgK4R_c_Nd8AdG1_pJNagExKq8eQK7q/preview",
+              "slot_hint": "HTTP 404 detected on Google Drive ID 1PgK4R_c_Nd8AdG1_pJNagExKq8eQK7q — नया valid share link जोड़ें"
             },
             {
               "id": "biocodesol",
@@ -704,8 +663,7 @@
               "subtitle": "PDF solution",
               "color": "green",
               "btn": "Open Preview",
-              "url": "",
-              "slot_hint": "Google Drive Slot — BioCode Solution PDF"
+              "url": "https://drive.google.com/file/d/1spmKBm4RR3P6AG1w2f5aZDi4CM-qTDR8/preview"
             },
             {
               "id": "examarenasol",
@@ -713,8 +671,7 @@
               "subtitle": "PDF solution",
               "color": "purple",
               "btn": "Open Preview",
-              "url": "",
-              "slot_hint": "Google Drive Slot — ExamArena Solution PDF"
+              "url": "https://drive.google.com/file/d/1NsRiCDFNbTAHwi3Lv3kZbJ8MSCioJCm3/preview"
             },
             {
               "id": "pyqvaultsol",
@@ -722,28 +679,25 @@
               "subtitle": "PDF solution",
               "color": "crimson",
               "btn": "Open Preview",
-              "url": "",
-              "slot_hint": "Google Drive Slot — PYQVault Solution PDF"
+              "url": "https://drive.google.com/file/d/1jrjUBsvTkYvkWcU0TSVUKKFuaVP1fYtj/preview"
             }
           ],
           "lectures": [
+            {
+              "id": "mind_map",
+              "title": "Mind Map",
+              "subtitle": "Lecture",
+              "color": "teal",
+              "btn": "Open Lecture",
+              "url": "https://www.youtube.com/embed/i3d0FgFfGw8"
+            },
             {
               "id": "ncert_lbl",
               "title": "NCERT Line by Line",
               "subtitle": "Lecture",
               "color": "crimson",
               "btn": "Open Lecture",
-              "url": "",
-              "slot_hint": "Google Drive Slot — NCERT Line by Line Video"
-            },
-            {
-              "id": "podcast",
-              "title": "Podcast",
-              "subtitle": "Lecture",
-              "color": "blue",
-              "btn": "Open Lecture",
-              "url": "",
-              "slot_hint": "Google Drive Slot — Chapter Audio Podcast"
+              "url": "https://www.youtube.com/embed/xVUxkMdovus"
             },
             {
               "id": "one_shot",
@@ -751,8 +705,7 @@
               "subtitle": "Lecture",
               "color": "purple",
               "btn": "Open Lecture",
-              "url": "",
-              "slot_hint": "Google Drive Slot — One Shot Revision Video"
+              "url": "https://www.youtube.com/embed/-ZLjAIHR9hM"
             }
           ]
         }
@@ -762,6 +715,7 @@
       "id": "mbbs",
       "title": "MBBS",
       "subtitle": "1 CHAPTER · 1 LIVE",
+      "track_label": "Anatomy",
       "icon": "stethoscope",
       "accent": "teal",
       "badge": "1st Yr",
@@ -772,21 +726,10 @@
           "id": "mbbs_01_osteology_of_head_and_neck",
           "code": "CH01",
           "subject": "Anatomy",
-          "title_hi": "Osteology of Head & Neck",
-          "title_en": "MBBS Year 1 • Anatomy",
+          "title_hi": "Osteology of Head and Neck",
+          "title_en": "Track: Anatomy • Year 1",
           "status": "LIVE",
           "questions": [
-            {
-              "id": "biocode",
-              "title": "SonicNotes",
-              "subtitle": "Concept notes",
-              "color": "teal",
-              "btn": "Open Preview",
-              "file": "bio_hack_flow.html",
-              "path": "./Chapters/mbbs_01_osteology_of_head_and_neck/bio_hack_flow.html",
-              "flow": "BIO_HACK_FLOW",
-              "size_kb": 41
-            },
             {
               "id": "sonicbook",
               "title": "SonicBook",
@@ -795,19 +738,32 @@
               "btn": "Open Preview",
               "file": "chapter_sonic_book.html",
               "path": "./Chapters/mbbs_01_osteology_of_head_and_neck/chapter_sonic_book.html",
+              "external_url": "https://drdipanshujaiswal-cloud.github.io/MBBS1/Osteology_of_Head_and_NeckSonicBook.html",
               "flow": "BOOK_FLOW",
               "size_kb": 117
+            },
+            {
+              "id": "sonicnotes",
+              "title": "SonicNotes",
+              "subtitle": "Concept notes",
+              "color": "teal",
+              "btn": "Open Preview",
+              "file": "bio_hack_flow.html",
+              "path": "./Chapters/mbbs_01_osteology_of_head_and_neck/bio_hack_flow.html",
+              "external_url": "https://drdipanshujaiswal-cloud.github.io/MBBS1/Osteology_of_Head_and_NeckSonicNotes.html",
+              "flow": "BIO_HACK_FLOW",
+              "size_kb": 41
             }
           ],
           "books": [
             {
               "id": "ncertvault",
               "title": "NcertVault",
-              "subtitle": "NCERT PDF",
+              "subtitle": "Reference PDF",
               "color": "teal",
               "btn": "Open Preview",
               "url": "",
-              "slot_hint": "Google Drive Slot — Annotated NCERT PDF"
+              "slot_hint": "PENDING — Google Drive PDF link जल्द जोड़ें"
             },
             {
               "id": "notecraft",
@@ -816,63 +772,17 @@
               "color": "blue",
               "btn": "Open Preview",
               "url": "",
-              "slot_hint": "Google Drive Slot — Class Notes PDF"
-            },
-            {
-              "id": "biocodesol",
-              "title": "BioCodeSol",
-              "subtitle": "PDF solution",
-              "color": "green",
-              "btn": "Open Preview",
-              "url": "",
-              "slot_hint": "Google Drive Slot — BioCode Solution PDF"
-            },
-            {
-              "id": "examarenasol",
-              "title": "ExamArenaSol",
-              "subtitle": "PDF solution",
-              "color": "purple",
-              "btn": "Open Preview",
-              "url": "",
-              "slot_hint": "Google Drive Slot — ExamArena Solution PDF"
-            },
-            {
-              "id": "pyqvaultsol",
-              "title": "PYQVaultSol",
-              "subtitle": "PDF solution",
-              "color": "crimson",
-              "btn": "Open Preview",
-              "url": "",
-              "slot_hint": "Google Drive Slot — PYQVault Solution PDF"
+              "slot_hint": "PENDING — Google Drive PDF link जल्द जोड़ें"
             }
           ],
           "lectures": [
             {
-              "id": "ncert_lbl",
-              "title": "NCERT Line by Line",
+              "id": "osteology_lecture",
+              "title": "Osteology of Head and Neck",
               "subtitle": "Lecture",
               "color": "crimson",
               "btn": "Open Lecture",
-              "url": "",
-              "slot_hint": "Google Drive Slot — NCERT Line by Line Video"
-            },
-            {
-              "id": "podcast",
-              "title": "Podcast",
-              "subtitle": "Lecture",
-              "color": "blue",
-              "btn": "Open Lecture",
-              "url": "",
-              "slot_hint": "Google Drive Slot — Chapter Audio Podcast"
-            },
-            {
-              "id": "one_shot",
-              "title": "One Shot",
-              "subtitle": "Lecture",
-              "color": "purple",
-              "btn": "Open Lecture",
-              "url": "",
-              "slot_hint": "Google Drive Slot — One Shot Revision Video"
+              "url": "https://www.youtube.com/embed/XhJytwUZX18"
             }
           ]
         }

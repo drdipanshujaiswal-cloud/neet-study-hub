@@ -1079,6 +1079,48 @@ body:not([data-view="home"]) #brandLogo {
   cursor: pointer;
 }
 
+.modal-sheet-embed {
+  max-width: 900px;
+  padding: 16px;
+  align-self: center;
+}
+
+.embed-frame-wrap {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  max-height: 620px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #04080a;
+  border: 1px solid var(--border);
+}
+
+.embed-frame-wrap.is-video {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 72vh;
+}
+
+.embed-frame-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.status-badge.is-live {
+  background: var(--teal-bg);
+  color: var(--teal);
+  border-color: rgba(20, 184, 166, 0.35);
+}
+
+.status-badge.is-flagged {
+  background: var(--crimson-bg);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
 @media (min-width: 680px) {
   .modal-backdrop { align-items: center; }
   .tracks-stack { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
