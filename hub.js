@@ -171,26 +171,45 @@
     const titleEl = document.getElementById('headerTitle');
     const subEl = document.getElementById('headerSub');
 
+    document.body.setAttribute('data-view', state.view);
+
     let activeNav = 'home';
     if (state.view === 'home') {
       backBtn.hidden = true;
+      backBtn.setAttribute('hidden', '');
+      backBtn.setAttribute('aria-hidden', 'true');
       brandLogo.hidden = false;
+      brandLogo.removeAttribute('hidden');
+      brandLogo.setAttribute('aria-hidden', 'false');
       titleEl.textContent = 'Study Hub';
       subEl.textContent = 'CCH · NEET · MBBS • Offline PWA';
+      document.title = 'Study Hub — CCH · NEET · MBBS';
       activeNav = 'home';
     } else if (state.view === 'track') {
       const tr = findTrack(state.trackId);
       backBtn.hidden = false;
+      backBtn.removeAttribute('hidden');
+      backBtn.setAttribute('aria-hidden', 'false');
       brandLogo.hidden = true;
-      titleEl.textContent = tr ? `${tr.title} Track` : 'Chapters';
+      brandLogo.setAttribute('hidden', '');
+      brandLogo.setAttribute('aria-hidden', 'true');
+      const trLabel = tr ? `${tr.title} Track` : 'Chapters';
+      titleEl.textContent = trLabel;
       subEl.textContent = tr ? tr.subtitle : '';
+      document.title = `${trLabel} — Study Hub`;
       activeNav = tr ? tr.id : 'home';
     } else if (state.view === 'chapter') {
       const found = findChapter(state.trackId, state.chapterId);
       backBtn.hidden = false;
+      backBtn.removeAttribute('hidden');
+      backBtn.setAttribute('aria-hidden', 'false');
       brandLogo.hidden = true;
-      titleEl.textContent = found ? `${found.chapter.code} · ${found.chapter.title_hi}` : 'Chapter';
+      brandLogo.setAttribute('hidden', '');
+      brandLogo.setAttribute('aria-hidden', 'true');
+      const chLabel = found ? `${found.chapter.code} · ${found.chapter.title_hi}` : 'Chapter';
+      titleEl.textContent = chLabel;
       subEl.textContent = found ? `${found.track.title} • ${found.chapter.title_en}` : '';
+      document.title = `${chLabel} · ${state.chapterTab.toUpperCase()} — Study Hub`;
       activeNav = found ? found.track.id : 'home';
     }
 

@@ -97,7 +97,9 @@ button, input, select {
 
 .header-back-btn[hidden],
 .brand-logo[hidden],
-.hdr-btn[hidden] {
+.hdr-btn[hidden],
+body[data-view="home"] #backBtn,
+body:not([data-view="home"]) #brandLogo {
   display: none !important;
 }
 

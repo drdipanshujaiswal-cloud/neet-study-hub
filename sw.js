@@ -1,12 +1,12 @@
-/* NEET Study Hub — Offline-First Service Worker v2 (GitHub Pages sub-path safe) */
+/* NEET Study Hub — Offline-First Service Worker v3 (GitHub Pages sub-path safe) */
 const CACHE_NAME = 'neet-study-hub-v3';
 
 const PRECACHE_URLS = [
   './',
   './index.html',
-  './hub.css',
-  './hub.js',
-  './chapter_runtime.js',
+  './hub.css?v=3',
+  './hub.js?v=3',
+  './chapter_runtime.js?v=3',
   './catalog.json',
   './drive_links.json',
   './manifest.json',
