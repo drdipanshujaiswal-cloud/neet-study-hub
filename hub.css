@@ -95,6 +95,12 @@ button, input, select {
   min-width: 0;
 }
 
+.header-back-btn[hidden],
+.brand-logo[hidden],
+.hdr-btn[hidden] {
+  display: none !important;
+}
+
 .header-back-btn {
   width: 36px;
   height: 36px;

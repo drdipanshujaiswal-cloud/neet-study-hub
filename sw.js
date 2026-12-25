@@ -1,5 +1,5 @@
 /* NEET Study Hub — Offline-First Service Worker v2 (GitHub Pages sub-path safe) */
-const CACHE_NAME = 'neet-study-hub-v2';
+const CACHE_NAME = 'neet-study-hub-v3';
 
 const PRECACHE_URLS = [
   './',
@@ -86,6 +86,8 @@ self.addEventListener('fetch', (event) => {
     req.mode === 'navigate' ||
     url.pathname.endsWith('.html') ||
     url.pathname.endsWith('.json') ||
+    url.pathname.endsWith('.css') ||
+    url.pathname.endsWith('.js') ||
     url.pathname.endsWith('/');
 
   if (isNavOrData) {
