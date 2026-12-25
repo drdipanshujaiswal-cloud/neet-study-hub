@@ -37,7 +37,7 @@ neet-study-hub/
 ## ✅ Key Guarantees
 
 - **Relative paths everywhere:** `./Chapters/...` from root, `../../index.html` and `../../chapter_runtime.js` from chapters — works seamlessly under `/neet-study-hub/` sub-path.
-- **`localStorage` resume tracking:** Saves last-opened chapter/tool, scroll %, and completion state under namespaced keys (`neet_study_hub_v1:*`). Includes JSON Export/Import backup.
+- **`localStorage` resume tracking:** Saves last-opened chapter/tool, scroll %, and completion state under namespaced keys (`neet_study_hub_v1:*`). Content tracks/chapters/links are managed solely via repository config.
 - **`hi-IN` / `en-IN` `speechSynthesis`:** Shared runtime automatically selects the best Hindi / Indian English voice (including for older SonicBook/BioCode decks that lacked `voiceschanged` fallback) and persists the user's mode preference.
 - **No heavy binaries in Git:** `.gitignore` blocks `.zip`, `.mp4`, `.mkv`, `.avi`, `.mov`, etc.
 

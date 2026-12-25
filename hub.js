@@ -549,6 +549,18 @@
     }
   }
 
+  function renderProgressStatus() {
+    const box = document.getElementById('progressStatusBox');
+    if (!box) return;
+    const { totalTools, doneTools } = getProgressStats();
+    const last = readJSON(STORAGE_LAST, null);
+    if (last && last.chapterTitle) {
+      box.textContent = `${doneTools}/${totalTools} tools पूर्ण • आख़िरी बार: ${last.chapterTitle} (${last.scrollPct || 0}%)`;
+    } else {
+      box.textContent = `${doneTools}/${totalTools} tools पूर्ण • सभी प्रगति इस डिवाइस के localStorage में सुरक्षित है।`;
+    }
+  }
+
   function setupEvents() {
     // Bottom nav
     document.querySelectorAll('.bnav-item').forEach((btn) => {
@@ -569,6 +581,7 @@
     const settingsModal = document.getElementById('settingsModal');
     document.getElementById('settingsBtn')?.addEventListener('click', () => {
       renderVoices();
+      renderProgressStatus();
       settingsModal.hidden = false;
     });
     document.getElementById('closeSettingsBtn')?.addEventListener('click', () => {
@@ -611,49 +624,14 @@
       window.speechSynthesis.addEventListener('voiceschanged', renderVoices);
     }
 
-    // Export / Import / Reset localStorage progress
-    document.getElementById('exportProgressBtn')?.addEventListener('click', () => {
-      const payload = {
-        app: 'neet-study-hub',
-        exportedAt: new Date().toISOString(),
-        progress: readJSON(STORAGE_PROGRESS, {}),
-        lastOpened: readJSON(STORAGE_LAST, null),
-        settings: getSettings(),
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'neet_study_hub_progress.json';
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    document.getElementById('importProgressInput')?.addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(String(reader.result || '{}'));
-          if (parsed.progress) writeJSON(STORAGE_PROGRESS, parsed.progress);
-          if (parsed.lastOpened) writeJSON(STORAGE_LAST, parsed.lastOpened);
-          if (parsed.settings) writeJSON(STORAGE_SETTINGS, parsed.settings);
-          render();
-        } catch (_) {
-          alert('अमान्य JSON फ़ाइल।');
-        }
-      };
-      reader.readAsText(file);
-      e.target.value = '';
-    });
-
+    // Reset localStorage progress (add/edit/delete of tracks/cards is managed solely via repository config)
     document.getElementById('resetProgressBtn')?.addEventListener('click', () => {
       if (!confirm('क्या आप सभी resume प्रगति रीसेट करना चाहते हैं?')) return;
       try {
         window.localStorage.removeItem(STORAGE_PROGRESS);
         window.localStorage.removeItem(STORAGE_LAST);
       } catch (_) {}
+      renderProgressStatus();
       render();
     });
 

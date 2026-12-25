@@ -30,7 +30,7 @@
       <div class="header-right">
         <span id="offlineChip" class="offline-dot" title="Offline Ready PWA"></span>
         <button id="installBtn" class="hdr-btn hdr-btn-teal" type="button" hidden>Install</button>
-        <button id="settingsBtn" class="hdr-btn" type="button" aria-label="Audio & Backup Settings" title="Audio TTS & Backup">
+        <button id="settingsBtn" class="hdr-btn" type="button" aria-label="Audio TTS & Progress" title="Audio TTS & Progress">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/><path d="M19.07 4.93a10 10 0 010 14.14"/></svg>
         </button>
       </div>
@@ -44,11 +44,11 @@
     </div>
   </main>
 
-  <!-- Settings / TTS / Drive Modal -->
+  <!-- Audio TTS & Progress Modal -->
   <div id="settingsModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
     <div class="modal-sheet">
       <div class="modal-head">
-        <h2 id="settingsModalTitle">Audio TTS &amp; Backup</h2>
+        <h2 id="settingsModalTitle">Audio TTS &amp; Progress</h2>
         <button id="closeSettingsBtn" class="modal-close" type="button" aria-label="Close">×</button>
       </div>
 
@@ -67,12 +67,10 @@
       </div>
 
       <div class="modal-section">
-        <div class="modal-label">localStorage Progress Backup</div>
+        <div class="modal-label">localStorage Progress</div>
+        <div id="progressStatusBox" class="voice-box" style="margin-top:0;margin-bottom:10px;">प्रगति लोड हो रही है...</div>
         <div class="tts-row">
-          <button id="exportProgressBtn" class="mini-btn" type="button">↓ Export JSON</button>
-          <label class="mini-btn" for="importProgressInput" style="cursor:pointer;">↑ Import JSON</label>
-          <input id="importProgressInput" type="file" accept="application/json" hidden>
-          <button id="resetProgressBtn" class="mini-btn mini-crimson" type="button">↺ Reset</button>
+          <button id="resetProgressBtn" class="mini-btn mini-crimson" type="button">↺ Reset Progress</button>
         </div>
       </div>
     </div>
