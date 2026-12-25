@@ -1,5 +1,5 @@
-/* NEET Study Hub — Offline-First Service Worker (GitHub Pages sub-path safe) */
-const CACHE_NAME = 'neet-study-hub-v1';
+/* NEET Study Hub — Offline-First Service Worker v2 (GitHub Pages sub-path safe) */
+const CACHE_NAME = 'neet-study-hub-v2';
 
 const PRECACHE_URLS = [
   './',
@@ -14,6 +14,7 @@ const PRECACHE_URLS = [
   './assets/icon_192.png',
   './assets/icon_512.png',
 
+  /* NEET Chapters (CH01-CH04) */
   './Chapters/01_jeev_jagat/cbt_flow.html',
   './Chapters/01_jeev_jagat/pyq_vault.html',
   './Chapters/01_jeev_jagat/bio_hack_flow.html',
@@ -40,13 +41,21 @@ const PRECACHE_URLS = [
   './Chapters/04_prani_jagat/bio_hack_flow.html',
   './Chapters/04_prani_jagat/ncert_flow.html',
   './Chapters/04_prani_jagat/memokey_flow.html',
-  './Chapters/04_prani_jagat/chapter_sonic_book.html'
+  './Chapters/04_prani_jagat/chapter_sonic_book.html',
+
+  /* CCH Track */
+  './Chapters/cch_01_human_anatomy_and_physiology/ncert_flow.html',
+  './Chapters/cch_01_human_anatomy_and_physiology/memokey_flow.html',
+  './Chapters/cch_01_human_anatomy_and_physiology/chapter_sonic_book.html',
+
+  /* MBBS Track */
+  './Chapters/mbbs_01_osteology_of_head_and_neck/chapter_sonic_book.html',
+  './Chapters/mbbs_01_osteology_of_head_and_neck/bio_hack_flow.html'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
-      // Cache individually so one transient failure doesn't break install
       await Promise.allSettled(
         PRECACHE_URLS.map((url) =>
           fetch(url, { cache: 'reload' }).then((res) => {
@@ -73,7 +82,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for JSON/HTML so updates deploy quickly, fallback to cache offline
   const isNavOrData =
     req.mode === 'navigate' ||
     url.pathname.endsWith('.html') ||
@@ -101,7 +109,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for static assets (CSS, JS, icons)
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then((cached) => {
       if (cached) return cached;

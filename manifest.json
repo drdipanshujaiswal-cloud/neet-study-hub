@@ -1,14 +1,14 @@
 {
-  "name": "NEET Study Hub — NCERT Biology",
+  "name": "NEET Study Hub",
   "short_name": "NEET Hub",
-  "description": "Offline-ready NEET UG Biology hub with NCERT chapters, CBT_FLOW, BIO_HACK_FLOW, NCERT_FLOW, BOOK_FLOW, resume tracking, and hi-IN/en-IN audio.",
+  "description": "Offline-ready study hub for CCH, NEET, and MBBS with chapter previews, CBT tests, SonicBook audio, localStorage progress tracking, and hi-IN/en-IN TTS.",
   "lang": "hi-IN",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#faf8f4",
-  "theme_color": "#0f6b5c",
+  "background_color": "#070d10",
+  "theme_color": "#070d10",
   "icons": [
     {
       "src": "./assets/icon_192.png",

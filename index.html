@@ -1,142 +1,128 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="hi" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NEET Study Hub — NCERT Biology Offline Portal</title>
-  <meta name="description" content="Offline-ready NEET UG Biology Study Hub featuring CBT_FLOW, BIO_HACK_FLOW, NCERT_FLOW, BOOK_FLOW, localStorage resume tracking, and hi-IN/en-IN audio.">
-  <meta name="theme-color" content="#0f6b5c">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Study Hub — CCH · NEET · MBBS</title>
+  <meta name="description" content="Offline-ready dark study hub for CCH, NEET, and MBBS with chapter previews, CBT tests, SonicBook audio, localStorage resume tracking, and hi-IN/en-IN TTS.">
+  <meta name="theme-color" content="#070d10">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="apple-touch-icon" href="./assets/icon_192.png">
   <link rel="stylesheet" href="./hub.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-mark">
-          <img src="./assets/favicon.svg" alt="NEET Study Hub logo" width="38" height="38">
-        </div>
-        <div>
-          <div class="brand-title">NEET Study Hub</div>
-          <div class="brand-sub">NCERT Biology • Offline PWA</div>
+  <!-- Sticky Top Header -->
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div class="header-left">
+        <button id="backBtn" class="header-back-btn" type="button" aria-label="Go back" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="brand-row">
+          <img id="brandLogo" src="./assets/favicon.svg" alt="Study Hub" width="32" height="32" class="brand-logo">
+          <div>
+            <h1 id="headerTitle" class="header-title">Study Hub</h1>
+            <div id="headerSub" class="header-sub">CCH · NEET · MBBS • Offline PWA</div>
+          </div>
         </div>
       </div>
-      <div class="topbar-actions">
-        <span id="offlineChip" class="status-chip">● Offline Ready PWA</span>
-        <button id="installBtn" class="icon-btn primary" type="button" hidden>⬇ Install App</button>
-        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle dark mode">◐ डार्क</button>
+      <div class="header-right">
+        <span id="offlineChip" class="offline-dot" title="Offline Ready PWA"></span>
+        <button id="installBtn" class="hdr-btn hdr-btn-teal" type="button" hidden>Install</button>
+        <button id="settingsBtn" class="hdr-btn" type="button" aria-label="Audio & Backup Settings" title="Audio TTS & Backup">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/><path d="M19.07 4.93a10 10 0 010 14.14"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="page-shell">
-    <section class="hero" aria-label="Study overview">
-      <div class="hero-copy">
-        <h1>NEET Biology का पूरा Offline Study Hub</h1>
-        <p>
-          सभी NCERT अध्याय एक ही जगह — CBT टेस्ट, PYQ Vault, BioCode, LineLens, MemoKey और Sonic Book के साथ।
-          सभी लिंक relative paths (<code>./Chapters/</code>) से जुड़े हैं और आपकी पढ़ाई <code>localStorage</code> में अपने आप सेव रहती है।
-        </p>
-        <div class="stats-row">
-          <div class="stat-box">
-            <div id="statChapters" class="stat-value">4</div>
-            <div class="stat-label">अध्याय (Chapters)</div>
-          </div>
-          <div class="stat-box">
-            <div id="statTools" class="stat-value">24</div>
-            <div class="stat-label">Offline टूल्स</div>
-          </div>
-          <div class="stat-box">
-            <div id="statDone" class="stat-value">0/24</div>
-            <div class="stat-label">पूर्ण प्रगति</div>
-          </div>
-        </div>
-      </div>
-
-      <aside class="resume-card" aria-label="Resume studying">
-        <div>
-          <div id="resumeKicker" class="resume-kicker">पढ़ाई शुरू करें</div>
-          <div id="resumeTitle" class="resume-title">जीव जगत — CBT_FLOW</div>
-          <div id="resumeMeta" class="resume-meta">ExamArena • लोड हो रहा है...</div>
-        </div>
-        <div class="progress-track" aria-hidden="true">
-          <div id="resumeFill" class="progress-fill"></div>
-        </div>
-        <a id="resumeLink" class="resume-btn" href="./Chapters/01_jeev_jagat/cbt_flow.html">▶ अध्याय 1 खोलें</a>
-      </aside>
-    </section>
-
-    <section class="controls-bar" aria-label="Filter and search chapters">
-      <div class="search-wrap">
-        <span class="search-icon" aria-hidden="true">⌕</span>
-        <input id="searchInput" type="search" placeholder="अध्याय या टूल खोजें (उदा. jeev, plant, sonic, PYQ)..." autocomplete="off">
-      </div>
-      <div class="filter-pills" role="group" aria-label="Filter by tool flow">
-        <button class="filter-pill is-active" type="button" data-filter="ALL">सभी</button>
-        <button class="filter-pill" type="button" data-filter="CBT_FLOW">CBT_FLOW</button>
-        <button class="filter-pill" type="button" data-filter="BIO_HACK_FLOW">BIO_HACK_FLOW</button>
-        <button class="filter-pill" type="button" data-filter="NCERT_FLOW">NCERT_FLOW</button>
-        <button class="filter-pill" type="button" data-filter="BOOK_FLOW">BOOK_FLOW</button>
-      </div>
-    </section>
-
-    <div class="section-head">
-      <h2>अध्याय संग्रह (Chapters)</h2>
-      <span>lowercase snake_case • Case-sensitive safe links</span>
+  <!-- Main SPA View Container -->
+  <main class="app-main" id="appMain">
+    <div id="viewRoot" class="view-root" aria-live="polite">
+      <div class="skeleton-card">लोड हो रहा है...</div>
     </div>
+  </main>
 
-    <section id="chaptersContainer" class="chapters-list" aria-live="polite">
-      <div class="empty-state">अध्याय लोड हो रहे हैं...</div>
-    </section>
+  <!-- Settings / TTS / Drive Modal -->
+  <div id="settingsModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="settingsModalTitle">Audio TTS &amp; Backup</h2>
+        <button id="closeSettingsBtn" class="modal-close" type="button" aria-label="Close">×</button>
+      </div>
 
-    <section class="utility-grid" aria-label="Audio settings and Google Drive backups">
-      <div class="panel">
-        <h3>Audio / TTS (hi-IN • en-IN)</h3>
-        <p>
-          Sub-path पर भी सभी टूल्स के लिए स्वचालित हिन्दी / भारतीय अंग्रेज़ी voice चयन और <code>localStorage</code> सेविंग।
-        </p>
-        <div class="tts-controls">
-          <label for="ttsModeSel" class="sr-only" hidden>Voice Mode</label>
-          <select id="ttsModeSel" class="tts-select" aria-label="Preferred TTS language">
+      <div class="modal-section">
+        <div class="modal-label">Voice Mode (hi-IN / en-IN)</div>
+        <div class="tts-row">
+          <select id="ttsModeSel" class="dark-select" aria-label="Preferred TTS language">
             <option value="auto">Auto (hi-IN → en-IN)</option>
             <option value="hi-IN">हिन्दी (hi-IN)</option>
             <option value="en-IN">English India (en-IN)</option>
           </select>
-          <button id="testHiBtn" class="icon-btn" type="button">🔊 Test hi-IN</button>
-          <button id="testEnBtn" class="icon-btn" type="button">🔊 Test en-IN</button>
+          <button id="testHiBtn" class="mini-btn mini-teal" type="button">Test hi-IN</button>
+          <button id="testEnBtn" class="mini-btn mini-blue" type="button">Test en-IN</button>
         </div>
-        <div id="voiceListBox" class="voice-list">Device voices जांची जा रही हैं...</div>
+        <div id="voiceListBox" class="voice-box">Device voices जांची जा रही हैं...</div>
+      </div>
 
-        <div class="backup-row">
-          <button id="exportProgressBtn" class="icon-btn" type="button">↓ Progress Backup</button>
-          <label class="icon-btn" for="importProgressInput" style="cursor:pointer;">↑ Restore JSON</label>
+      <div class="modal-section">
+        <div class="modal-label">localStorage Progress Backup</div>
+        <div class="tts-row">
+          <button id="exportProgressBtn" class="mini-btn" type="button">↓ Export JSON</button>
+          <label class="mini-btn" for="importProgressInput" style="cursor:pointer;">↑ Import JSON</label>
           <input id="importProgressInput" type="file" accept="application/json" hidden>
-          <button id="resetProgressBtn" class="icon-btn" type="button">↺ Reset</button>
+          <button id="resetProgressBtn" class="mini-btn mini-crimson" type="button">↺ Reset</button>
         </div>
       </div>
 
-      <div class="panel">
-        <h3>Google Drive Heavy Resources</h3>
-        <p>
-          भारी <code>.zip</code> बैकअप व बड़े वीडियो रेपो में commit नहीं किए गए हैं। <code>drive_links.json</code> में अपने Drive URL जोड़ें।
-        </p>
-        <div id="driveList" class="drive-list">
-          <div class="drive-slot">
-            <div>
-              <div class="drive-slot-title">लोड हो रहा है...</div>
-            </div>
-          </div>
-        </div>
+      <div class="modal-section">
+        <div class="modal-label">Google Drive Heavy Resources</div>
+        <div id="driveSlotsModal" class="drive-mini-list"></div>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <footer class="footer">
-      <span>NEET Study Hub • 100% Static Offline PWA (GitHub Pages Ready)</span>
-      <span>Relative base <code>./</code> • No external tracking • Zero heavy binaries</span>
-    </footer>
-  </main>
+  <!-- Resource Slot Info Modal (for Book/Lecture placeholders) -->
+  <div id="slotModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="slotModalTitle">
+    <div class="modal-sheet modal-sheet-sm">
+      <div class="modal-head">
+        <h2 id="slotModalTitle">Resource Slot</h2>
+        <button id="closeSlotBtn" class="modal-close" type="button" aria-label="Close">×</button>
+      </div>
+      <p id="slotModalBody" class="slot-desc"></p>
+      <p class="slot-note">
+        भारी PDF या बड़े वीडियो GitHub रेपो में commit नहीं किए गए हैं। <code>catalog.json</code> या <code>drive_links.json</code> में Google Drive share link जोड़ते ही यह बटन सीधे खुल जाएगा।
+      </p>
+      <button id="slotOkBtn" class="modal-ok-btn" type="button">ठीक है</button>
+    </div>
+  </div>
+
+  <!-- Sticky Bottom Navigation Bar -->
+  <nav class="bottom-nav" aria-label="Primary tracks navigation">
+    <div class="bottom-nav-inner">
+      <button class="bnav-item is-active" type="button" data-nav="home">
+        <span class="bnav-indicator"></span>
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9.5"/></svg>
+        <span class="bnav-label">Home</span>
+      </button>
+      <button class="bnav-item" type="button" data-nav="cch">
+        <span class="bnav-indicator"></span>
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 3v6c0 5-3.4 9.5-7 11-3.6-1.5-7-6-7-11V5l7-3z"/><path d="M12 8v6M9 11h6"/></svg>
+        <span class="bnav-label">CCH</span>
+      </button>
+      <button class="bnav-item" type="button" data-nav="neet">
+        <span class="bnav-indicator"></span>
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c0 5 10 5 10 10s-10 5-10 10"/><path d="M17 3c0 5-10 5-10 10s10 5 10 10"/><path d="M8.5 7h7M8.5 17h7M7.2 12h9.6"/></svg>
+        <span class="bnav-label">NEET</span>
+      </button>
+      <button class="bnav-item" type="button" data-nav="mbbs">
+        <span class="bnav-indicator"></span>
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 008 0V3"/><path d="M10 13v2a5 5 0 0010 0v-2"/><circle cx="20" cy="11" r="2"/></svg>
+        <span class="bnav-label">MBBS</span>
+      </button>
+    </div>
+  </nav>
 
   <script src="./chapter_runtime.js" defer></script>
   <script src="./hub.js" defer></script>
