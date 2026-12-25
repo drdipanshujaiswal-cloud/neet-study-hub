@@ -12,7 +12,6 @@
   const STORAGE_SETTINGS = 'neet_study_hub_v1:settings';
 
   let catalog = { tracks: [] };
-  let driveData = { items: [] };
   let deferredInstallPrompt = null;
 
   // Navigation state driven by URL hash so back/forward works cleanly on sub-path
@@ -225,33 +224,10 @@
     dot.title = navigator.onLine ? 'Online • Offline PWA Ready' : 'Offline Mode Active';
   }
 
-  function renderDriveItems(targetEl) {
-    if (!targetEl) return;
-    const items = (driveData && driveData.items) || [];
-    targetEl.innerHTML = '';
-    items.forEach((item) => {
-      const hasUrl = Boolean(item.url && item.url.trim());
-      const row = document.createElement('div');
-      row.className = 'drive-mini-item' + (hasUrl ? ' is-linked' : '');
-      row.innerHTML = `
-        <div style="min-width:0">
-          <div class="drive-mini-title">${item.title}</div>
-          <div class="drive-mini-sub">${item.description}</div>
-        </div>
-        ${
-          hasUrl
-            ? `<a class="slot-pill slot-pill-link" href="${item.url}" target="_blank" rel="noopener noreferrer">Open ↗</a>`
-            : `<span class="slot-pill" title="${item.placeholder_hint || ''}">Slot</span>`
-        }
-      `;
-      targetEl.appendChild(row);
-    });
-  }
-
   function openSlotModal(title, subtitle, hint) {
     const modal = document.getElementById('slotModal');
     document.getElementById('slotModalTitle').textContent = title;
-    document.getElementById('slotModalBody').textContent = `${subtitle} — ${hint || 'Google Drive placeholder slot तैयार है।'}`;
+    document.getElementById('slotModalBody').textContent = `${subtitle} — ${hint || 'Resource slot तैयार है।'}`;
     modal.hidden = false;
   }
 
@@ -264,9 +240,7 @@
         url: url,
         isVideo: Boolean(isVideo),
       });
-      return;
     }
-    window.open(url, '_blank', 'noopener,noreferrer');
   }
 
   function closeEmbedModal() {
@@ -320,14 +294,6 @@
           <div class="summary-lbl">Completed</div>
         </div>
       </div>
-
-      <section class="drive-card">
-        <div class="drive-card-head">
-          <h3>Google Drive Heavy Resources</h3>
-          <span class="slot-pill">No .zip/video in Git</span>
-        </div>
-        <div class="drive-mini-list" id="driveHomeList"></div>
-      </section>
     `;
 
     root.innerHTML = html;
@@ -352,8 +318,6 @@
       btn.addEventListener('click', () => navigate(`#track/${tr.id}`));
       stack.appendChild(btn);
     });
-
-    renderDriveItems(document.getElementById('driveHomeList'));
   }
 
   // ---------- View 2: Chapter List ----------
@@ -605,7 +569,6 @@
     const settingsModal = document.getElementById('settingsModal');
     document.getElementById('settingsBtn')?.addEventListener('click', () => {
       renderVoices();
-      renderDriveItems(document.getElementById('driveSlotsModal'));
       settingsModal.hidden = false;
     });
     document.getElementById('closeSettingsBtn')?.addEventListener('click', () => {
@@ -724,12 +687,8 @@
     setupEvents();
     updateNetworkDot();
     try {
-      const [catRes, driveRes] = await Promise.all([
-        fetch('./catalog.json'),
-        fetch('./drive_links.json'),
-      ]);
+      const catRes = await fetch('./catalog.json');
       catalog = await catRes.json();
-      driveData = await driveRes.json();
       parseHash();
       render();
     } catch (_) {

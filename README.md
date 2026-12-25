@@ -15,7 +15,7 @@ neet-study-hub/
 ├── manifest.json               # Relative-path PWA manifest (start_url: ./index.html)
 ├── sw.js                       # Offline-first Service Worker precaching all 24 HTML tools
 ├── catalog.json                # Chapter & tool metadata (relative ./Chapters/... links)
-├── drive_links.json            # Placeholder slots for heavy .zip backups & videos on Google Drive
+├── pdf_viewer.js               # Full Screen PDF preview + S Pen/touch annotation engine
 ├── assets/
 │   ├── favicon.svg
 │   ├── icon_192.png
@@ -39,7 +39,7 @@ neet-study-hub/
 - **Relative paths everywhere:** `./Chapters/...` from root, `../../index.html` and `../../chapter_runtime.js` from chapters — works seamlessly under `/neet-study-hub/` sub-path.
 - **`localStorage` resume tracking:** Saves last-opened chapter/tool, scroll %, and completion state under namespaced keys (`neet_study_hub_v1:*`). Includes JSON Export/Import backup.
 - **`hi-IN` / `en-IN` `speechSynthesis`:** Shared runtime automatically selects the best Hindi / Indian English voice (including for older SonicBook/BioCode decks that lacked `voiceschanged` fallback) and persists the user's mode preference.
-- **No heavy binaries in Git:** `.gitignore` blocks `.zip`, `.mp4`, `.mkv`, `.avi`, `.mov`, etc. Add your Google Drive share links inside `drive_links.json`.
+- **No heavy binaries in Git:** `.gitignore` blocks `.zip`, `.mp4`, `.mkv`, `.avi`, `.mov`, etc.
 
 ## 🚀 Deploying to GitHub Pages
 

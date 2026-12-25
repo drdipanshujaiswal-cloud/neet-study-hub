@@ -67,7 +67,6 @@
       loadingText: document.getElementById('embedLoadingText'),
       badge: document.getElementById('embedTypeBadge'),
       status: document.getElementById('embedStatusText'),
-      extLink: document.getElementById('embedExtLink'),
     };
     return els;
   }
@@ -430,9 +429,6 @@
     e.badge.textContent = state.isVideo ? 'LECTURE VIDEO' : 'PDF PREVIEW';
     e.sheet.classList.toggle('is-video-mode', state.isVideo);
     e.wrap.classList.toggle('is-video', state.isVideo);
-    e.extLink.href = state.url.includes('/embed/')
-      ? state.url.replace('/embed/', '/watch?v=')
-      : state.url;
 
     // Reset viewport scroll & transform
     e.wrap.scrollTop = 0;
