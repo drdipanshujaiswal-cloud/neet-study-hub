@@ -9,7 +9,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="apple-touch-icon" href="./assets/icon_192.png">
-  <link rel="stylesheet" href="./hub.css?v=11">
+  <link rel="stylesheet" href="./hub.css?v=12">
 </head>
 <body>
   <!-- Strict Top Bar: ONLY logo + "MedSutra Core" + "Resume" -->
@@ -56,7 +56,7 @@
     </div>
   </nav>
 
-  <!-- Single-Line Reader + Annotate + Reload + Full Screen + Manual Submit -->
+  <!-- Single-Line Reader + Zoom + Annotate + Reload + Full Screen + Manual Submit -->
   <div id="readerModal" class="ms-reader-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="readerTitle">
     <div id="readerShell" class="ms-reader-shell">
       <div class="ms-reader-bar">
@@ -65,9 +65,25 @@
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
             <span>Back</span>
           </button>
+          <span class="ms-rsep" aria-hidden="true">|</span>
           <h2 id="readerTitle" class="ms-reader-title">Reader</h2>
         </div>
         <div class="ms-reader-right">
+          <div class="ms-zoom-group" role="group" aria-label="Zoom controls">
+            <button id="zoomOutBtn" class="ms-zbtn" type="button" aria-label="Zoom out" title="Zoom Out (−)">−</button>
+            <div class="ms-zoom-menu-wrap">
+              <button id="zoomResetBtn" class="ms-zbtn ms-zbtn-pct" type="button" aria-expanded="false" aria-label="Zoom level and presets" title="Reset (100%) / Presets">100%</button>
+              <div id="zoomPresetsMenu" class="ms-zoom-menu" hidden role="menu">
+                <button type="button" class="ms-zpreset" data-zoom-mode="width" role="menuitem">Fit Width (100%)</button>
+                <button type="button" class="ms-zpreset" data-zoom-mode="page" role="menuitem">Fit Page</button>
+                <button type="button" class="ms-zpreset" data-zoom="1.25" role="menuitem">125%</button>
+                <button type="button" class="ms-zpreset" data-zoom="1.5" role="menuitem">150%</button>
+                <button type="button" class="ms-zpreset" data-zoom="2" role="menuitem">200%</button>
+              </div>
+            </div>
+            <button id="zoomInBtn" class="ms-zbtn" type="button" aria-label="Zoom in" title="Zoom In (+)">+</button>
+            <button id="zoomFitBtn" class="ms-zbtn ms-zbtn-fit" type="button" aria-label="Toggle Fit Width / Fit Page" title="Toggle Fit Width / Fit Page">Fit W</button>
+          </div>
           <button id="readerAnnotateBtn" class="ms-rbtn" type="button" aria-pressed="false">Annotate</button>
           <button id="readerReloadBtn" class="ms-rbtn" type="button">Reload</button>
           <button id="readerFullscreenBtn" class="ms-rbtn ms-rbtn-accent" type="button" aria-pressed="false">Full Screen</button>
@@ -92,12 +108,14 @@
         <button id="annClearBtn" class="ms-abtn ms-abtn-clear" type="button">Clear</button>
       </div>
 
-      <!-- Reader Stage (zoomable/pannable wrapper keeping iframe & canvases coordinate-locked) -->
+      <!-- Reader Stage (outer scroll container -> scaled sizer -> transform-origin top center stage) -->
       <div id="readerWrap" class="ms-reader-wrap">
-        <div id="readerStage" class="ms-reader-stage">
-          <iframe id="readerIframe" title="MedSutra Reader" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-          <canvas id="annotateCanvas" class="ms-ann-canvas" aria-label="Annotation layer"></canvas>
-          <canvas id="laserCanvas" class="ms-laser-canvas" aria-hidden="true"></canvas>
+        <div id="readerSizer" class="ms-reader-sizer">
+          <div id="readerStage" class="ms-reader-stage">
+            <iframe id="readerIframe" title="MedSutra Reader" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <canvas id="annotateCanvas" class="ms-ann-canvas" aria-label="Annotation layer"></canvas>
+            <canvas id="laserCanvas" class="ms-laser-canvas" aria-hidden="true"></canvas>
+          </div>
         </div>
         <div id="readerLoading" class="ms-reader-loading" hidden>
           <div class="ms-spinner" aria-hidden="true"></div>
@@ -105,22 +123,13 @@
         </div>
       </div>
 
-      <!-- Reader Footer: timer + compact Zoom controls + right-aligned "सबमिट करें" -->
+      <!-- Reader Footer: timer + subtle Drive zoom fallback + right-aligned "सबमिट करें" -->
       <div class="ms-reader-footer">
         <div class="ms-footer-left">
           <div class="ms-timer-pill" id="readerTimerPill">00:00</div>
-          <div class="ms-zoom-group" role="group" aria-label="Zoom controls">
-            <button id="zoomOutBtn" class="ms-zbtn" type="button" aria-label="Zoom out" title="Zoom Out (−)">−</button>
-            <div class="ms-zoom-menu-wrap">
-              <button id="zoomResetBtn" class="ms-zbtn ms-zbtn-pct" type="button" aria-expanded="false" aria-label="Zoom level and presets" title="Reset / Zoom presets">100%</button>
-              <div id="zoomPresetsMenu" class="ms-zoom-menu" hidden role="menu">
-                <button type="button" class="ms-zpreset" data-zoom="1" role="menuitem">Fit Width (100%)</button>
-                <button type="button" class="ms-zpreset" data-zoom="1.25" role="menuitem">125%</button>
-                <button type="button" class="ms-zpreset" data-zoom="1.5" role="menuitem">150%</button>
-                <button type="button" class="ms-zpreset" data-zoom="2" role="menuitem">200%</button>
-              </div>
-            </div>
-            <button id="zoomInBtn" class="ms-zbtn" type="button" aria-label="Zoom in" title="Zoom In (+)">+</button>
+          <div id="driveZoomNote" class="ms-drive-note" hidden>
+            <span>Drive locks inner PDF scale?</span>
+            <a id="readerOpenTabBtn" class="ms-newtab-link" href="#" target="_blank" rel="noopener noreferrer">Open in New Tab</a>
           </div>
         </div>
         <button id="readerSubmitBtn" class="ms-submit-btn" type="button">सबमिट करें</button>
@@ -139,8 +148,8 @@
     </div>
   </div>
 
-  <script src="./chapter_runtime.js?v=11" defer></script>
-  <script src="./pdf_viewer.js?v=11" defer></script>
-  <script src="./hub.js?v=11" defer></script>
+  <script src="./chapter_runtime.js?v=12" defer></script>
+  <script src="./pdf_viewer.js?v=12" defer></script>
+  <script src="./hub.js?v=12" defer></script>
 </body>
 </html>

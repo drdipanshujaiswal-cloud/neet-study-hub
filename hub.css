@@ -661,6 +661,14 @@ button { font: inherit; }
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   min-height: 50px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.ms-reader-bar::-webkit-scrollbar {
+  display: none;
 }
 
 .ms-reader-left {
@@ -669,6 +677,11 @@ button { font: inherit; }
   gap: 8px;
   min-width: 0;
   flex: 1 1 auto;
+}
+
+.ms-rsep {
+  color: var(--border-strong);
+  flex-shrink: 0;
 }
 
 .ms-reader-title {
@@ -791,7 +804,7 @@ button { font: inherit; }
   transform: scale(1.12);
 }
 
-/* Reader Stage */
+/* Reader Stage: outer scroll wrapper -> pixel-sized sizer -> transform-origin top center stage */
 .ms-reader-wrap {
   position: relative;
   flex: 1 1 auto;
@@ -799,18 +812,33 @@ button { font: inherit; }
   width: 100%;
   overflow: auto;
   -webkit-overflow-scrolling: touch;
+  touch-action: manipulation;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
   background: #04040a;
 }
 
-.ms-reader-stage {
+.ms-reader-sizer {
   position: relative;
+  flex-shrink: 0;
+  margin: 0 auto;
   width: 100%;
   height: 100%;
-  min-width: 100%;
-  min-height: 100%;
 }
 
-.ms-reader-wrap iframe {
+.ms-reader-stage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform-origin: top center;
+  transform: translateX(-50%) scale(1);
+  will-change: transform;
+}
+
+.ms-reader-stage iframe {
   width: 100%;
   height: 100%;
   border: 0;
@@ -861,14 +889,14 @@ button { font: inherit; }
 
 @keyframes ms-spin { to { transform: rotate(360deg); } }
 
-/* Reader Footer: timer + compact Zoom controls + right-aligned "सबमिट करें" */
+/* Reader Footer: timer + subtle Drive zoom fallback + right-aligned "सबमिट करें" */
 .ms-reader-footer {
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 7px 10px;
+  gap: 10px;
+  padding: 7px 12px;
   background: var(--surface);
   border-top: 1px solid var(--border);
 }
@@ -876,8 +904,9 @@ button { font: inherit; }
 .ms-footer-left {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   min-width: 0;
+  flex: 1 1 auto;
 }
 
 .ms-timer-pill {
@@ -890,12 +919,46 @@ button { font: inherit; }
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
+.ms-drive-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ms-newtab-link {
+  flex-shrink: 0;
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  background: var(--cyan-soft);
+  color: var(--cyan);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ms-newtab-link:hover {
+  border-color: var(--cyan);
+  color: #fff;
+}
+
+/* Header Compact Zoom Controls */
 .ms-zoom-group {
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   gap: 2px;
+  height: 33px;
   padding: 2px;
   border-radius: 9px;
   background: var(--bg);
@@ -903,20 +966,21 @@ button { font: inherit; }
 }
 
 .ms-zbtn {
-  min-width: 28px;
+  min-width: 26px;
   height: 27px;
-  padding: 0 7px;
+  padding: 0 6px;
   border: none;
   border-radius: 6px;
   background: transparent;
   color: var(--ink);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   line-height: 1;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  white-space: nowrap;
 }
 
 .ms-zbtn:hover {
@@ -925,10 +989,22 @@ button { font: inherit; }
 }
 
 .ms-zbtn-pct {
-  min-width: 48px;
+  min-width: 44px;
   font-size: 11.5px;
   font-variant-numeric: tabular-nums;
   color: #cbd5e1;
+}
+
+.ms-zbtn-fit {
+  font-size: 11px;
+  padding: 0 7px;
+  color: #c4b5fd;
+  border-left: 1px solid var(--border);
+  border-radius: 0 6px 6px 0;
+}
+
+.ms-zbtn-fit.is-page {
+  color: var(--cyan);
 }
 
 .ms-zoom-menu-wrap {
@@ -936,20 +1012,17 @@ button { font: inherit; }
 }
 
 .ms-zoom-menu {
-  position: absolute;
-  bottom: calc(100% + 8px);
-  left: 50%;
-  transform: translateX(-50%);
-  min-width: 148px;
+  position: fixed;
+  min-width: 152px;
   padding: 5px;
   border-radius: 11px;
   background: var(--surface-2);
   border: 1px solid var(--border-strong);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
   display: flex;
   flex-direction: column;
   gap: 2px;
-  z-index: 20;
+  z-index: 10050;
 }
 
 .ms-zpreset {
@@ -1059,11 +1132,20 @@ button { font: inherit; }
   .ms-track-card .ms-chevron { align-self: flex-end; margin-top: auto; }
 }
 
+@media (max-width: 720px) {
+  .ms-reader-title, .ms-rsep { display: none; }
+  .ms-reader-left { flex: 0 0 auto; }
+  .ms-drive-note span { display: none; }
+}
+
 @media (max-width: 560px) {
   .ms-sec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ms-reader-backdrop { padding: 0; }
   .ms-reader-shell { max-width: none; width: 100vw; height: 100dvh; border: none; border-radius: 0; }
-  .ms-reader-bar { padding: 7px 8px; gap: 6px; }
-  .ms-rbtn { padding: 0 8px; font-size: 11.5px; height: 31px; }
-  .ms-reader-title { font-size: 12.5px; }
+  .ms-reader-bar { padding: 7px 8px; gap: 5px; }
+  .ms-rbtn { padding: 0 8px; font-size: 11.5px; height: 30px; }
+  .ms-zoom-group { height: 30px; }
+  .ms-zbtn { min-width: 24px; height: 24px; padding: 0 5px; font-size: 12.5px; }
+  .ms-zbtn-pct { min-width: 40px; font-size: 11px; }
+  .ms-zbtn-fit { padding: 0 5px; font-size: 10.5px; }
 }

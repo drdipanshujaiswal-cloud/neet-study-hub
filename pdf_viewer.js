@@ -1,19 +1,22 @@
-/* MedSutra Core — Reader, Zoom, Annotate, Reload, Full Screen & Active Reading Timer
- * - Single-line reader bar: Back + title | Annotate, Reload, Full Screen
- * - Annotate toolbar: DRAW toggle, 5 color dots, Pen, Hi, ~2.2s non-saved Laser, Erase, Undo, Clear
- * - Zoom: −, 100% (Fit Width + presets 125%/150%/200%), +, Ctrl/Cmd+Wheel, Ctrl/Cmd±/0, 2-finger pinch & pan
- * - Zoom saved per itemId under localStorage["medsutra_zoom_v1"]
- * - Annotations coordinate-locked inside #readerStage so strokes never drift on zoom, pan, or Reload
- * - Full Screen: requestFullscreen() + fixed inset-0 z-[9999] CSS fallback
- * - Active visible reading seconds timer (pauses when visibilitychange === 'hidden')
- * - Manual Submit ("सबमिट करें") triggers tracker save via callback
+/* MedSutra Core — Reader, Transform-Origin Top-Center Zoom, Annotate, Full Screen & Timer
+ * - Single-line reader header (flex-wrap: nowrap): < Back | title | Zoom (−, 100%/presets, +, Fit W/P), Annotate, Reload, Full Screen
+ * - Cross-origin Drive /preview safe: NEVER reads iframe.contentDocument
+ * - True visual zoom via transform-origin: top center on #readerStage inside pixel-sized #readerSizer
+ *   -> guaranteed visual zoom on Drive /preview, exact scroll bounds, zero left/top clipping
+ * - Canvases re-render at min(devicePixelRatio * zoom, 4) for crisp strokes with zero drift
+ * - Annotate: DRAW toggle, 5 color dots, Pen, Hi, ~2.2s non-saved Laser trail, Erase, Undo, Clear
+ * - Gestures: 2-finger pinch-to-zoom & pan, Ctrl/Cmd+Wheel, Ctrl/Cmd±/0
+ * - Subtle Drive fallback note + clean "Open in New Tab" link for Drive /preview PDFs
+ * - Full Screen: requestFullscreen() + fixed inset-0 z-[9999] bg-[#06060d] fallback
+ * - Active visible reading seconds timer (pauses on visibilitychange === 'hidden')
+ * - Manual right-aligned "सबमिट करें" -> medsutra_auto_tracker_v1
  */
 (function () {
   'use strict';
 
   const ANN_PREFIX = 'medsutra_ann_v1:';
   const ZOOM_KEY = 'medsutra_zoom_v1';
-  const MIN_ZOOM = 0.75;
+  const MIN_ZOOM = 0.5;
   const MAX_ZOOM = 3.0;
   const ZOOM_STEP = 0.25;
   const LASER_LIFE_MS = 2200; // ~2.2s non-saved Laser trail
@@ -27,6 +30,7 @@
     itemId: '',
     chapterId: '',
     url: '',
+    isDrive: false,
     isFullscreen: false,
     nativeFsActive: false,
     nativeEnteredAt: 0,
@@ -34,11 +38,13 @@
     drawOn: true,
     tool: 'pen', // 'pen' | 'highlighter' | 'laser' | 'erase'
     color: '#22d3ee',
+    fitMode: 'width', // 'width' | 'page'
     zoom: 1,
+    baseW: 0,
+    baseH: 0,
     strokes: [],
     activeStroke: null,
     activePointerId: null,
-    // Multi-touch pinch-to-zoom & two-finger pan state
     touchPts: new Map(),
     pinchStartDist: 0,
     pinchStartZoom: 1,
@@ -66,15 +72,19 @@
       undoBtn: document.getElementById('annUndoBtn'),
       clearBtn: document.getElementById('annClearBtn'),
       wrap: document.getElementById('readerWrap'),
+      sizer: document.getElementById('readerSizer'),
       stage: document.getElementById('readerStage'),
       iframe: document.getElementById('readerIframe'),
       canvas: document.getElementById('annotateCanvas'),
       laserCanvas: document.getElementById('laserCanvas'),
       loading: document.getElementById('readerLoading'),
       timerPill: document.getElementById('readerTimerPill'),
+      driveNote: document.getElementById('driveZoomNote'),
+      openTabBtn: document.getElementById('readerOpenTabBtn'),
       zoomOutBtn: document.getElementById('zoomOutBtn'),
       zoomInBtn: document.getElementById('zoomInBtn'),
       zoomResetBtn: document.getElementById('zoomResetBtn'),
+      zoomFitBtn: document.getElementById('zoomFitBtn'),
       zoomMenu: document.getElementById('zoomPresetsMenu'),
       submitBtn: document.getElementById('readerSubmitBtn'),
     };
@@ -106,43 +116,113 @@
     } catch (_) {}
   }
 
+  function measureBase() {
+    const e = getEls();
+    if (!e.wrap) return { w: 800, h: 600 };
+    const w = Math.max(200, Math.round(e.wrap.clientWidth));
+    const h = Math.max(200, Math.round(e.wrap.clientHeight));
+    state.baseW = w;
+    state.baseH = h;
+    return { w, h };
+  }
+
+  function computeFitPageZoom() {
+    const { w, h } = measureBase();
+    // Target A4 portrait ratio (1 : 1.38) centered inside the reader viewport
+    const targetPageW = h / 1.38;
+    return clampZoom(Math.min(1, targetPageW / Math.max(1, w)));
+  }
+
+  // Transform-origin: top center zoom with exact pixel sizer & scroll bounds
   function applyZoom(nextZoom, anchorClientX, anchorClientY, persist) {
     const e = getEls();
-    const prev = state.zoom;
+    const { w: baseW, h: baseH } = measureBase();
+    const prevZ = state.zoom;
     const z = clampZoom(nextZoom);
     state.zoom = z;
 
-    if (e.wrap && e.stage) {
-      const rect = e.wrap.getBoundingClientRect();
-      const fx = typeof anchorClientX === 'number' ? anchorClientX - rect.left : rect.width / 2;
-      const fy = typeof anchorClientY === 'number' ? anchorClientY - rect.top : rect.height / 2;
-      const relX = (e.wrap.scrollLeft + fx) / Math.max(1, e.stage.scrollWidth);
-      const relY = (e.wrap.scrollTop + fy) / Math.max(1, e.stage.scrollHeight);
+    if (e.wrap && e.sizer && e.stage) {
+      const wrapRect = e.wrap.getBoundingClientRect();
+      const fx = typeof anchorClientX === 'number' ? anchorClientX - wrapRect.left : wrapRect.width / 2;
+      const fy = typeof anchorClientY === 'number' ? anchorClientY - wrapRect.top : 0;
+      const prevScaledW = Math.max(1, baseW * prevZ);
+      const prevScaledH = Math.max(1, baseH * prevZ);
+      const relX = (e.wrap.scrollLeft + fx) / prevScaledW;
+      const relY = (e.wrap.scrollTop + fy) / prevScaledH;
 
-      const pct = `${Math.round(z * 100)}%`;
-      e.stage.style.width = pct;
-      e.stage.style.height = pct;
+      const scaledW = Math.round(baseW * z);
+      const scaledH = Math.round(baseH * z);
 
-      if (prev !== z && z > 1) {
-        e.wrap.scrollLeft = Math.max(0, relX * e.stage.scrollWidth - fx);
-        e.wrap.scrollTop = Math.max(0, relY * e.stage.scrollHeight - fy);
-      } else if (z <= 1) {
-        e.wrap.scrollLeft = 0;
-        e.wrap.scrollTop = 0;
+      // Spacer owns exact scrollable bounds -> zero left/top clipping & never stuck at top!
+      e.sizer.style.width = `${scaledW}px`;
+      e.sizer.style.height = `${scaledH}px`;
+
+      // Stage keeps natural baseW x baseH coordinate box and scales smoothly from top center
+      e.stage.style.width = `${baseW}px`;
+      e.stage.style.height = `${baseH}px`;
+      e.stage.style.transformOrigin = 'top center';
+      e.stage.style.transform = `translateX(-50%) scale(${z})`;
+
+      if (prevZ !== z) {
+        if (scaledW > baseW) {
+          e.wrap.scrollLeft = Math.max(0, Math.min(scaledW - baseW, relX * scaledW - fx));
+        } else {
+          e.wrap.scrollLeft = 0;
+        }
+        if (scaledH > baseH) {
+          e.wrap.scrollTop = Math.max(0, Math.min(scaledH - baseH, relY * scaledH - fy));
+        } else {
+          e.wrap.scrollTop = 0;
+        }
       }
     }
 
     if (e.zoomResetBtn) {
       e.zoomResetBtn.textContent = `${Math.round(z * 100)}%`;
     }
+    if (e.zoomFitBtn) {
+      e.zoomFitBtn.textContent = state.fitMode === 'page' ? 'Fit P' : 'Fit W';
+      e.zoomFitBtn.classList.toggle('is-page', state.fitMode === 'page');
+    }
     if (e.zoomMenu) {
       e.zoomMenu.querySelectorAll('[data-zoom]').forEach((b) => {
         const val = parseFloat(b.getAttribute('data-zoom'));
         b.classList.toggle('is-active', Math.abs(val - z) < 0.01);
       });
+      e.zoomMenu.querySelectorAll('[data-zoom-mode]').forEach((b) => {
+        const m = b.getAttribute('data-zoom-mode');
+        b.classList.toggle('is-active', m === state.fitMode && (m === 'page' || Math.abs(z - 1) < 0.02));
+      });
     }
     if (persist !== false) saveZoom();
     window.requestAnimationFrame(redraw);
+  }
+
+  function applyFitMode(mode) {
+    state.fitMode = mode === 'page' ? 'page' : 'width';
+    if (state.fitMode === 'page') {
+      applyZoom(computeFitPageZoom());
+    } else {
+      applyZoom(1);
+    }
+  }
+
+  function positionZoomMenu() {
+    const e = getEls();
+    if (!e.zoomResetBtn || !e.zoomMenu) return;
+    const r = e.zoomResetBtn.getBoundingClientRect();
+    const menuW = 152;
+    const left = Math.max(8, Math.min(window.innerWidth - menuW - 8, r.left + r.width / 2 - menuW / 2));
+    e.zoomMenu.style.top = `${Math.round(r.bottom + 6)}px`;
+    e.zoomMenu.style.left = `${Math.round(left)}px`;
+  }
+
+  function closeZoomMenu() {
+    const e = getEls();
+    if (e.zoomMenu && !e.zoomMenu.hidden) {
+      e.zoomMenu.hidden = true;
+      e.zoomResetBtn?.setAttribute('aria-expanded', 'false');
+    }
   }
 
   function fmtMMSS(sec) {
@@ -206,11 +286,11 @@
     }
   }
 
+  // Re-render canvases at devicePixelRatio * zoom (capped at 4x) for razor-sharp ink while zoomed
   function syncCanvas(c) {
-    const rect = c.getBoundingClientRect();
-    const w = Math.max(1, Math.round(rect.width));
-    const h = Math.max(1, Math.round(rect.height));
-    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    const w = Math.max(1, state.baseW || Math.round(c.clientWidth));
+    const h = Math.max(1, state.baseH || Math.round(c.clientHeight));
+    const dpr = Math.min((window.devicePixelRatio || 1) * Math.max(1, state.zoom), 4);
     const tw = Math.round(w * dpr);
     const th = Math.round(h * dpr);
     if (c.width !== tw || c.height !== th) {
@@ -230,8 +310,8 @@
     ctx.fillStyle = stroke.color;
     ctx.lineCap = isHi ? 'butt' : 'round';
     ctx.lineJoin = 'round';
-    const scaleW = Math.max(0.9, Math.min(2.4, state.zoom));
-    const baseW = (isHi ? 16 : 2.8) * scaleW;
+    // Stage itself is visually scaled by transform: scale(zoom), so unscaled stroke width stays locked & natural!
+    const baseW = isHi ? 16 : 2.6;
 
     if (pts.length === 1) {
       ctx.beginPath();
@@ -252,7 +332,7 @@
     }
     const last = pts[pts.length - 1];
     ctx.lineTo(last.x * w, last.y * h);
-    ctx.lineWidth = isHi ? baseW : Math.max(1.4, baseW * (sumP / Math.max(1, pts.length - 1)));
+    ctx.lineWidth = isHi ? baseW : Math.max(1.2, baseW * (sumP / Math.max(1, pts.length - 1)));
     ctx.stroke();
     ctx.restore();
   }
@@ -320,6 +400,7 @@
     if (!state.laserRaf) state.laserRaf = window.requestAnimationFrame(laserFrame);
   }
 
+  // getBoundingClientRect() already accounts for CSS transform: scale(z) -> 100% zero drift!
   function normPt(ev) {
     const rect = getEls().canvas.getBoundingClientRect();
     const x = Math.max(0, Math.min(1, (ev.clientX - rect.left) / Math.max(1, rect.width)));
@@ -329,7 +410,7 @@
   }
 
   function eraseAt(nx, ny) {
-    const tol = 0.028 / Math.max(0.85, state.zoom * 0.8);
+    const tol = 0.028 / Math.max(0.75, state.zoom * 0.85);
     const tolSq = tol * tol;
     const prev = state.strokes.length;
     state.strokes = state.strokes.filter((s) =>
@@ -364,8 +445,9 @@
     e.modal.classList.toggle('is-fullscreen', state.isFullscreen);
     e.fsBtn.setAttribute('aria-pressed', String(state.isFullscreen));
     e.fsBtn.textContent = state.isFullscreen ? 'Exit Full Screen' : 'Full Screen';
-    window.requestAnimationFrame(redraw);
-    window.setTimeout(redraw, 100);
+    closeZoomMenu();
+    window.requestAnimationFrame(() => applyZoom(state.zoom, undefined, undefined, false));
+    window.setTimeout(() => applyZoom(state.zoom, undefined, undefined, false), 140);
   }
 
   function enterFs() {
@@ -402,14 +484,6 @@
     } catch (_) {}
   }
 
-  function closeZoomMenu() {
-    const e = getEls();
-    if (e.zoomMenu && !e.zoomMenu.hidden) {
-      e.zoomMenu.hidden = true;
-      e.zoomResetBtn?.setAttribute('aria-expanded', 'false');
-    }
-  }
-
   function reload() {
     const e = getEls();
     if (!state.url) return;
@@ -430,7 +504,9 @@
     state.itemId = opts.itemId;
     state.chapterId = opts.chapterId;
     state.url = opts.url;
+    state.isDrive = /drive\.google\.com/i.test(opts.url || '');
     state.sessionSeconds = 0;
+    state.fitMode = 'width';
     state.activeStroke = null;
     state.activePointerId = null;
     state.touchPts.clear();
@@ -439,16 +515,20 @@
     onSubmitCb = typeof opts.onSubmit === 'function' ? opts.onSubmit : null;
 
     e.title.textContent = opts.title || 'Reader';
+    if (e.driveNote && e.openTabBtn) {
+      e.driveNote.hidden = !state.isDrive;
+      e.openTabBtn.href = state.isDrive ? state.url.replace('/preview', '/view') : state.url;
+    }
+
     e.modal.hidden = false;
     document.body.style.overflow = 'hidden';
     closeZoomMenu();
     syncToolbar();
     syncFullscreen();
-    applyZoom(state.zoom, undefined, undefined, false);
     showLoading();
     e.iframe.src = opts.url;
     startTimer();
-    window.requestAnimationFrame(redraw);
+    window.requestAnimationFrame(() => applyZoom(state.zoom, undefined, undefined, false));
   }
 
   function closeReader() {
@@ -530,23 +610,37 @@
       if (e.iframe.src && e.iframe.src !== 'about:blank') hideLoading();
     });
 
-    // Zoom Buttons & Presets Popover
+    // Zoom Controls + Fit Width/Page Toggle + Fixed Preset Menu
     e.zoomOutBtn?.addEventListener('click', () => {
       closeZoomMenu();
+      state.fitMode = 'width';
       applyZoom(state.zoom - ZOOM_STEP);
     });
     e.zoomInBtn?.addEventListener('click', () => {
       closeZoomMenu();
+      state.fitMode = 'width';
       applyZoom(state.zoom + ZOOM_STEP);
+    });
+    e.zoomFitBtn?.addEventListener('click', () => {
+      closeZoomMenu();
+      applyFitMode(state.fitMode === 'width' ? 'page' : 'width');
     });
     e.zoomResetBtn?.addEventListener('click', (ev) => {
       ev.stopPropagation();
       const willOpen = e.zoomMenu.hidden;
       e.zoomMenu.hidden = !willOpen;
       e.zoomResetBtn.setAttribute('aria-expanded', String(willOpen));
+      if (willOpen) positionZoomMenu();
     });
+    e.zoomMenu?.querySelectorAll('[data-zoom-mode]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        applyFitMode(btn.getAttribute('data-zoom-mode'));
+        closeZoomMenu();
+      })
+    );
     e.zoomMenu?.querySelectorAll('[data-zoom]').forEach((btn) =>
       btn.addEventListener('click', () => {
+        state.fitMode = 'width';
         const val = parseFloat(btn.getAttribute('data-zoom')) || 1;
         applyZoom(val);
         closeZoomMenu();
@@ -563,6 +657,7 @@
     e.wrap?.addEventListener('wheel', (ev) => {
       if (!state.open || !(ev.ctrlKey || ev.metaKey)) return;
       ev.preventDefault();
+      state.fitMode = 'width';
       const delta = ev.deltaY < 0 ? 0.15 : -0.15;
       applyZoom(state.zoom + delta, ev.clientX, ev.clientY);
     }, { passive: false });
@@ -580,7 +675,7 @@
       if (cb) cb(payload);
     });
 
-    // Pointer Events (S Pen / Touch drawing + 2-finger pinch-to-zoom & pan)
+    // Pointer Events on #annotateCanvas (S Pen / Touch drawing + 2-finger pinch & pan)
     e.canvas.addEventListener('pointerdown', (ev) => {
       if (!state.annotateOpen || !state.drawOn) return;
       ev.preventDefault();
@@ -588,7 +683,6 @@
       if (ev.pointerType === 'touch') {
         state.touchPts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
         if (state.touchPts.size === 2) {
-          // Cancel single-finger accidental stroke when entering 2-finger pinch/pan
           state.activeStroke = null;
           state.activePointerId = null;
           const m = twoFingerMetrics();
@@ -623,9 +717,9 @@
         state.touchPts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
         if (state.touchPts.size === 2 && state.pinchStartDist > 0) {
           ev.preventDefault();
+          state.fitMode = 'width';
           const m = twoFingerMetrics();
-          const ratio = m.dist / state.pinchStartDist;
-          applyZoom(state.pinchStartZoom * ratio, m.mid.x, m.mid.y);
+          applyZoom(state.pinchStartZoom * (m.dist / state.pinchStartDist), m.mid.x, m.mid.y);
           if (state.pinchLastMid) {
             e.wrap.scrollLeft -= m.mid.x - state.pinchLastMid.x;
             e.wrap.scrollTop -= m.mid.y - state.pinchLastMid.y;
@@ -668,6 +762,45 @@
     e.canvas.addEventListener('pointerup', endPtr);
     e.canvas.addEventListener('pointercancel', endPtr);
 
+    // Outer wrapper touch pinch fallback when DRAW is off
+    e.wrap?.addEventListener('touchstart', (ev) => {
+      if (ev.touches.length === 2) {
+        const dx = ev.touches[1].clientX - ev.touches[0].clientX;
+        const dy = ev.touches[1].clientY - ev.touches[0].clientY;
+        state.pinchStartDist = Math.max(10, Math.hypot(dx, dy));
+        state.pinchStartZoom = state.zoom;
+        state.pinchLastMid = {
+          x: (ev.touches[0].clientX + ev.touches[1].clientX) / 2,
+          y: (ev.touches[0].clientY + ev.touches[1].clientY) / 2,
+        };
+      }
+    }, { passive: true });
+    e.wrap?.addEventListener('touchmove', (ev) => {
+      if (ev.touches.length === 2 && state.pinchStartDist > 0) {
+        ev.preventDefault();
+        state.fitMode = 'width';
+        const dx = ev.touches[1].clientX - ev.touches[0].clientX;
+        const dy = ev.touches[1].clientY - ev.touches[0].clientY;
+        const dist = Math.max(10, Math.hypot(dx, dy));
+        const mid = {
+          x: (ev.touches[0].clientX + ev.touches[1].clientX) / 2,
+          y: (ev.touches[0].clientY + ev.touches[1].clientY) / 2,
+        };
+        applyZoom(state.pinchStartZoom * (dist / state.pinchStartDist), mid.x, mid.y);
+        if (state.pinchLastMid) {
+          e.wrap.scrollLeft -= mid.x - state.pinchLastMid.x;
+          e.wrap.scrollTop -= mid.y - state.pinchLastMid.y;
+        }
+        state.pinchLastMid = mid;
+      }
+    }, { passive: false });
+    e.wrap?.addEventListener('touchend', (ev) => {
+      if (ev.touches.length < 2) {
+        state.pinchStartDist = 0;
+        state.pinchLastMid = null;
+      }
+    }, { passive: true });
+
     document.addEventListener('fullscreenchange', () => {
       const native = Boolean(document.fullscreenElement);
       if (native) {
@@ -685,25 +818,33 @@
           syncFullscreen();
         }
       }
-      window.requestAnimationFrame(redraw);
+      window.requestAnimationFrame(() => applyZoom(state.zoom, undefined, undefined, false));
     });
 
-    window.addEventListener('resize', redraw);
+    window.addEventListener('resize', () => {
+      if (!state.open) return;
+      closeZoomMenu();
+      if (state.fitMode === 'page') applyZoom(computeFitPageZoom(), undefined, undefined, false);
+      else applyZoom(state.zoom, undefined, undefined, false);
+    });
+
     window.addEventListener('keydown', (ev) => {
       if (!state.open) return;
       if ((ev.ctrlKey || ev.metaKey) && (ev.key === '+' || ev.key === '=')) {
         ev.preventDefault();
+        state.fitMode = 'width';
         applyZoom(state.zoom + ZOOM_STEP);
         return;
       }
       if ((ev.ctrlKey || ev.metaKey) && ev.key === '-') {
         ev.preventDefault();
+        state.fitMode = 'width';
         applyZoom(state.zoom - ZOOM_STEP);
         return;
       }
       if ((ev.ctrlKey || ev.metaKey) && ev.key === '0') {
         ev.preventDefault();
-        applyZoom(1);
+        applyFitMode('width');
         return;
       }
       if (ev.key === 'Escape') {
@@ -719,21 +860,32 @@
       }
     }, true);
 
-    if (typeof ResizeObserver === 'function' && e.stage) {
-      state.resizeObs = new ResizeObserver(redraw);
-      state.resizeObs.observe(e.stage);
+    if (typeof ResizeObserver === 'function' && e.wrap) {
+      state.resizeObs = new ResizeObserver(() => {
+        if (!state.open) return;
+        const w = Math.round(e.wrap.clientWidth);
+        const h = Math.round(e.wrap.clientHeight);
+        if (w !== state.baseW || h !== state.baseH) {
+          applyZoom(state.zoom, undefined, undefined, false);
+        }
+      });
+      state.resizeObs.observe(e.wrap);
     }
   }
 
   window.MEDSUTRA_READER = {
     open: function (opts) { bind(); openReader(opts); },
     close: closeReader,
-    setZoom: function (z) { applyZoom(z); },
+    setZoom: function (z) { state.fitMode = 'width'; applyZoom(z); },
+    setFit: applyFitMode,
     getState: function () {
       return {
         open: state.open,
         itemId: state.itemId,
         zoom: state.zoom,
+        fitMode: state.fitMode,
+        baseW: state.baseW,
+        baseH: state.baseH,
         isFullscreen: state.isFullscreen,
         annotateOpen: state.annotateOpen,
         sessionSeconds: state.sessionSeconds,

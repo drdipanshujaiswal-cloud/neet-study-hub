@@ -479,7 +479,7 @@
   async function init() {
     bindGlobal();
     try {
-      const res = await fetch('./catalog.json?v=11', { cache: 'no-cache' });
+      const res = await fetch('./catalog.json?v=12', { cache: 'no-cache' });
       catalog = await res.json();
       state.neetSection = catalog.defaultNeetSection || 'phy11';
       render();

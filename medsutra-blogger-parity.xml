@@ -670,6 +670,14 @@ button { font: inherit; }
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   min-height: 50px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.ms-reader-bar::-webkit-scrollbar {
+  display: none;
 }
 
 .ms-reader-left {
@@ -678,6 +686,11 @@ button { font: inherit; }
   gap: 8px;
   min-width: 0;
   flex: 1 1 auto;
+}
+
+.ms-rsep {
+  color: var(--border-strong);
+  flex-shrink: 0;
 }
 
 .ms-reader-title {
@@ -800,7 +813,7 @@ button { font: inherit; }
   transform: scale(1.12);
 }
 
-/* Reader Stage */
+/* Reader Stage: outer scroll wrapper -> pixel-sized sizer -> transform-origin top center stage */
 .ms-reader-wrap {
   position: relative;
   flex: 1 1 auto;
@@ -808,18 +821,33 @@ button { font: inherit; }
   width: 100%;
   overflow: auto;
   -webkit-overflow-scrolling: touch;
+  touch-action: manipulation;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
   background: #04040a;
 }
 
-.ms-reader-stage {
+.ms-reader-sizer {
   position: relative;
+  flex-shrink: 0;
+  margin: 0 auto;
   width: 100%;
   height: 100%;
-  min-width: 100%;
-  min-height: 100%;
 }
 
-.ms-reader-wrap iframe {
+.ms-reader-stage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform-origin: top center;
+  transform: translateX(-50%) scale(1);
+  will-change: transform;
+}
+
+.ms-reader-stage iframe {
   width: 100%;
   height: 100%;
   border: 0;
@@ -870,14 +898,14 @@ button { font: inherit; }
 
 @keyframes ms-spin { to { transform: rotate(360deg); } }
 
-/* Reader Footer: timer + compact Zoom controls + right-aligned "सबमिट करें" */
+/* Reader Footer: timer + subtle Drive zoom fallback + right-aligned "सबमिट करें" */
 .ms-reader-footer {
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 7px 10px;
+  gap: 10px;
+  padding: 7px 12px;
   background: var(--surface);
   border-top: 1px solid var(--border);
 }
@@ -885,8 +913,9 @@ button { font: inherit; }
 .ms-footer-left {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   min-width: 0;
+  flex: 1 1 auto;
 }
 
 .ms-timer-pill {
@@ -899,12 +928,46 @@ button { font: inherit; }
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
+.ms-drive-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ms-newtab-link {
+  flex-shrink: 0;
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  background: var(--cyan-soft);
+  color: var(--cyan);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ms-newtab-link:hover {
+  border-color: var(--cyan);
+  color: #fff;
+}
+
+/* Header Compact Zoom Controls */
 .ms-zoom-group {
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   gap: 2px;
+  height: 33px;
   padding: 2px;
   border-radius: 9px;
   background: var(--bg);
@@ -912,20 +975,21 @@ button { font: inherit; }
 }
 
 .ms-zbtn {
-  min-width: 28px;
+  min-width: 26px;
   height: 27px;
-  padding: 0 7px;
+  padding: 0 6px;
   border: none;
   border-radius: 6px;
   background: transparent;
   color: var(--ink);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   line-height: 1;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  white-space: nowrap;
 }
 
 .ms-zbtn:hover {
@@ -934,10 +998,22 @@ button { font: inherit; }
 }
 
 .ms-zbtn-pct {
-  min-width: 48px;
+  min-width: 44px;
   font-size: 11.5px;
   font-variant-numeric: tabular-nums;
   color: #cbd5e1;
+}
+
+.ms-zbtn-fit {
+  font-size: 11px;
+  padding: 0 7px;
+  color: #c4b5fd;
+  border-left: 1px solid var(--border);
+  border-radius: 0 6px 6px 0;
+}
+
+.ms-zbtn-fit.is-page {
+  color: var(--cyan);
 }
 
 .ms-zoom-menu-wrap {
@@ -945,20 +1021,17 @@ button { font: inherit; }
 }
 
 .ms-zoom-menu {
-  position: absolute;
-  bottom: calc(100% + 8px);
-  left: 50%;
-  transform: translateX(-50%);
-  min-width: 148px;
+  position: fixed;
+  min-width: 152px;
   padding: 5px;
   border-radius: 11px;
   background: var(--surface-2);
   border: 1px solid var(--border-strong);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
   display: flex;
   flex-direction: column;
   gap: 2px;
-  z-index: 20;
+  z-index: 10050;
 }
 
 .ms-zpreset {
@@ -1068,16 +1141,25 @@ button { font: inherit; }
   .ms-track-card .ms-chevron { align-self: flex-end; margin-top: auto; }
 }
 
+@media (max-width: 720px) {
+  .ms-reader-title, .ms-rsep { display: none; }
+  .ms-reader-left { flex: 0 0 auto; }
+  .ms-drive-note span { display: none; }
+}
+
 @media (max-width: 560px) {
   .ms-sec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ms-reader-backdrop { padding: 0; }
   .ms-reader-shell { max-width: none; width: 100vw; height: 100dvh; border: none; border-radius: 0; }
-  .ms-reader-bar { padding: 7px 8px; gap: 6px; }
-  .ms-rbtn { padding: 0 8px; font-size: 11.5px; height: 31px; }
-  .ms-reader-title { font-size: 12.5px; }
+  .ms-reader-bar { padding: 7px 8px; gap: 5px; }
+  .ms-rbtn { padding: 0 8px; font-size: 11.5px; height: 30px; }
+  .ms-zoom-group { height: 30px; }
+  .ms-zbtn { min-width: 24px; height: 24px; padding: 0 5px; font-size: 12.5px; }
+  .ms-zbtn-pct { min-width: 40px; font-size: 11px; }
+  .ms-zbtn-fit { padding: 0 5px; font-size: 10.5px; }
 }
 
-  ]]></b:skin>
+]]></b:skin>
 </head>
 <body>
   <b:section id='main' showaddelement='no'/>
@@ -1125,8 +1207,8 @@ button { font: inherit; }
     </div>
   </nav>
 
-  <!-- Single-Line Reader + Annotate + Reload + Full Screen + Manual Submit -->
-  <div id="readerModal" class="ms-reader-backdrop" hidden='hidden' role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+  <!-- Single-Line Reader + Zoom + Annotate + Reload + Full Screen + Manual Submit -->
+  <div id="readerModal" class="ms-reader-backdrop" hidden="hidden" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
     <div id="readerShell" class="ms-reader-shell">
       <div class="ms-reader-bar">
         <div class="ms-reader-left">
@@ -1134,9 +1216,25 @@ button { font: inherit; }
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
             <span>Back</span>
           </button>
+          <span class="ms-rsep" aria-hidden="true">|</span>
           <h2 id="readerTitle" class="ms-reader-title">Reader</h2>
         </div>
         <div class="ms-reader-right">
+          <div class="ms-zoom-group" role="group" aria-label="Zoom controls">
+            <button id="zoomOutBtn" class="ms-zbtn" type="button" aria-label="Zoom out" title="Zoom Out (−)">−</button>
+            <div class="ms-zoom-menu-wrap">
+              <button id="zoomResetBtn" class="ms-zbtn ms-zbtn-pct" type="button" aria-expanded="false" aria-label="Zoom level and presets" title="Reset (100%) / Presets">100%</button>
+              <div id="zoomPresetsMenu" class="ms-zoom-menu" hidden="hidden" role="menu">
+                <button type="button" class="ms-zpreset" data-zoom-mode="width" role="menuitem">Fit Width (100%)</button>
+                <button type="button" class="ms-zpreset" data-zoom-mode="page" role="menuitem">Fit Page</button>
+                <button type="button" class="ms-zpreset" data-zoom="1.25" role="menuitem">125%</button>
+                <button type="button" class="ms-zpreset" data-zoom="1.5" role="menuitem">150%</button>
+                <button type="button" class="ms-zpreset" data-zoom="2" role="menuitem">200%</button>
+              </div>
+            </div>
+            <button id="zoomInBtn" class="ms-zbtn" type="button" aria-label="Zoom in" title="Zoom In (+)">+</button>
+            <button id="zoomFitBtn" class="ms-zbtn ms-zbtn-fit" type="button" aria-label="Toggle Fit Width / Fit Page" title="Toggle Fit Width / Fit Page">Fit W</button>
+          </div>
           <button id="readerAnnotateBtn" class="ms-rbtn" type="button" aria-pressed="false">Annotate</button>
           <button id="readerReloadBtn" class="ms-rbtn" type="button">Reload</button>
           <button id="readerFullscreenBtn" class="ms-rbtn ms-rbtn-accent" type="button" aria-pressed="false">Full Screen</button>
@@ -1144,7 +1242,7 @@ button { font: inherit; }
       </div>
 
       <!-- Annotate Toolbar: DRAW toggle, 5 color dots, Pen, Hi, Laser (~2.2s), Erase, Undo, Clear -->
-      <div id="annotateToolbar" class="ms-ann-bar" hidden='hidden' role="toolbar" aria-label="Annotate tools">
+      <div id="annotateToolbar" class="ms-ann-bar" hidden="hidden" role="toolbar" aria-label="Annotate tools">
         <button id="drawToggleBtn" class="ms-abtn ms-abtn-draw is-active" type="button" aria-pressed="true">DRAW</button>
         <div class="ms-color-row" role="group" aria-label="Ink colors">
           <button class="ms-cdot is-active" type="button" data-color="#22d3ee" style="background:#22d3ee" aria-label="Cyan"></button>
@@ -1161,35 +1259,28 @@ button { font: inherit; }
         <button id="annClearBtn" class="ms-abtn ms-abtn-clear" type="button">Clear</button>
       </div>
 
-      <!-- Reader Stage (zoomable/pannable wrapper keeping iframe & canvases coordinate-locked) -->
+      <!-- Reader Stage (outer scroll container -> scaled sizer -> transform-origin top center stage) -->
       <div id="readerWrap" class="ms-reader-wrap">
-        <div id="readerStage" class="ms-reader-stage">
-          <iframe id="readerIframe" title="MedSutra Reader" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen='allowfullscreen' loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-          <canvas id="annotateCanvas" class="ms-ann-canvas" aria-label="Annotation layer"></canvas>
-          <canvas id="laserCanvas" class="ms-laser-canvas" aria-hidden="true"></canvas>
+        <div id="readerSizer" class="ms-reader-sizer">
+          <div id="readerStage" class="ms-reader-stage">
+            <iframe id="readerIframe" title="MedSutra Reader" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen="allowfullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <canvas id="annotateCanvas" class="ms-ann-canvas" aria-label="Annotation layer"></canvas>
+            <canvas id="laserCanvas" class="ms-laser-canvas" aria-hidden="true"></canvas>
+          </div>
         </div>
-        <div id="readerLoading" class="ms-reader-loading" hidden='hidden'>
+        <div id="readerLoading" class="ms-reader-loading" hidden="hidden">
           <div class="ms-spinner" aria-hidden="true"></div>
           <span>लोड हो रहा है...</span>
         </div>
       </div>
 
-      <!-- Reader Footer: timer + compact Zoom controls + right-aligned "सबमिट करें" -->
+      <!-- Reader Footer: timer + subtle Drive zoom fallback + right-aligned "सबमिट करें" -->
       <div class="ms-reader-footer">
         <div class="ms-footer-left">
           <div class="ms-timer-pill" id="readerTimerPill">00:00</div>
-          <div class="ms-zoom-group" role="group" aria-label="Zoom controls">
-            <button id="zoomOutBtn" class="ms-zbtn" type="button" aria-label="Zoom out" title="Zoom Out (−)">−</button>
-            <div class="ms-zoom-menu-wrap">
-              <button id="zoomResetBtn" class="ms-zbtn ms-zbtn-pct" type="button" aria-expanded="false" aria-label="Zoom level and presets" title="Reset / Zoom presets">100%</button>
-              <div id="zoomPresetsMenu" class="ms-zoom-menu" hidden='hidden' role="menu">
-                <button type="button" class="ms-zpreset" data-zoom="1" role="menuitem">Fit Width (100%)</button>
-                <button type="button" class="ms-zpreset" data-zoom="1.25" role="menuitem">125%</button>
-                <button type="button" class="ms-zpreset" data-zoom="1.5" role="menuitem">150%</button>
-                <button type="button" class="ms-zpreset" data-zoom="2" role="menuitem">200%</button>
-              </div>
-            </div>
-            <button id="zoomInBtn" class="ms-zbtn" type="button" aria-label="Zoom in" title="Zoom In (+)">+</button>
+          <div id="driveZoomNote" class="ms-drive-note" hidden="hidden">
+            <span>Drive locks inner PDF scale?</span>
+            <a id="readerOpenTabBtn" class="ms-newtab-link" href="#" target="_blank" rel="noopener noreferrer">Open in New Tab</a>
           </div>
         </div>
         <button id="readerSubmitBtn" class="ms-submit-btn" type="button">सबमिट करें</button>
@@ -1198,7 +1289,7 @@ button { font: inherit; }
   </div>
 
   <!-- Fullscreen Congratulations Overlay -->
-  <div id="congratsOverlay" class="ms-congrats" hidden='hidden' role="dialog" aria-modal="true" aria-labelledby="congratsTitle">
+  <div id="congratsOverlay" class="ms-congrats" hidden="hidden" role="dialog" aria-modal="true" aria-labelledby="congratsTitle">
     <div class="ms-congrats-card">
       <div class="ms-congrats-badge">अध्याय पूर्ण</div>
       <h2 id="congratsTitle">बधाई हो! 🎉</h2>
@@ -1209,22 +1300,26 @@ button { font: inherit; }
   </div>
   <script type='text/javascript'>//<![CDATA[
 window.__MEDSUTRA_CATALOG__ = {"version": 10, "appName": "MedSutra Core", "defaultNeetSection": "phy11", "neetSections": [{"id": "phy11", "label": "भौतिकी 11", "maxMarks": 90}, {"id": "chem11", "label": "रसायन विज्ञान 11", "maxMarks": 90}, {"id": "bio11", "label": "जीव विज्ञान 11", "maxMarks": 180}, {"id": "phy12", "label": "भौतिकी 12", "maxMarks": 90}, {"id": "chem12", "label": "रसायन विज्ञान 12", "maxMarks": 90}, {"id": "bio12", "label": "जीव विज्ञान 12", "maxMarks": 180}], "tracks": {"cch": {"id": "cch", "title": "CCH", "subtitle": "Basic Life Sciences", "chapters": [{"id": "cch-449", "code": "449", "title": "Human Anatomy and Physiology", "subtitle": "Basic Life Sciences", "items": [{"id": "cch-449-linelens", "title": "LineLens", "subtitle": "Line-by-line Notes", "type": "tool", "url": "./Chapters/cch_01_human_anatomy_and_physiology/ncert_flow.html"}, {"id": "cch-449-memokey", "title": "MemoKey", "subtitle": "Revision Cards", "type": "tool", "url": "./Chapters/cch_01_human_anatomy_and_physiology/memokey_flow.html"}, {"id": "cch-449-sonicbook", "title": "SonicBook", "subtitle": "Audio Guide", "type": "tool", "url": "./Chapters/cch_01_human_anatomy_and_physiology/chapter_sonic_book.html"}, {"id": "cch-449-lecture", "title": "Human Anatomy and Physiology", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/RVhl3r012SU"}]}]}, "neet": {"id": "neet", "title": "NEET", "subtitle": "720 अंक लक्ष्य • 6 अनुभाग", "chapters": [{"id": "neet-bio-01", "section": "bio11", "code": "CH01", "title": "जीव जगत", "subtitle": "The Living World", "items": [{"id": "neet-bio-01-biocode", "title": "BioCode", "subtitle": "Concept Notes", "type": "tool", "url": "./Chapters/01_jeev_jagat/bio_hack_flow.html"}, {"id": "neet-bio-01-sonicbook", "title": "SonicBook", "subtitle": "Audio Guide", "type": "tool", "url": "./Chapters/01_jeev_jagat/chapter_sonic_book.html"}, {"id": "neet-bio-01-examarena", "title": "ExamArena", "subtitle": "Practice Test", "type": "tool", "url": "./Chapters/01_jeev_jagat/cbt_flow.html"}, {"id": "neet-bio-01-linelens", "title": "LineLens", "subtitle": "NCERT Line-by-Line", "type": "tool", "url": "./Chapters/01_jeev_jagat/ncert_flow.html"}, {"id": "neet-bio-01-memokey", "title": "MemoKey", "subtitle": "Revision Cards", "type": "tool", "url": "./Chapters/01_jeev_jagat/memokey_flow.html"}, {"id": "neet-bio-01-pyqvault", "title": "PYQVault", "subtitle": "PYQ Bank", "type": "tool", "url": "./Chapters/01_jeev_jagat/pyq_vault.html"}, {"id": "neet-bio-01-ncertvault", "title": "NcertVault", "subtitle": "NCERT PDF", "type": "pdf", "url": "https://drive.google.com/file/d/1ni0JSvOzHLNy4-wp_rVwsqjK5frbYFN5/preview"}, {"id": "neet-bio-01-notecraft", "title": "NoteCraft", "subtitle": "Class Notes PDF", "type": "pdf", "url": "https://drive.google.com/file/d/1Tg2AI_WH2Dp42HWTF9ovi9N8_udJlsS4/preview"}, {"id": "neet-bio-01-biocodesol", "title": "BioCodeSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1l3F9RdntkEDZQhnlx7LL-QQtheWQ6ZLS/preview"}, {"id": "neet-bio-01-examarenasol", "title": "ExamArenaSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1x_8yDKd3c83bB6bwXFo1Q-Cfvnl4eQRF/preview"}, {"id": "neet-bio-01-pyqvaultsol", "title": "PYQVaultSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1aNtQIFNyDOSgHDcSNlpYWT6ZHMjLjAyz/preview"}, {"id": "neet-bio-01-lec-lbl", "title": "NCERT Line by Line", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/Ob7phHg4Tu0"}, {"id": "neet-bio-01-lec-podcast", "title": "Podcast", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/-f-a0XgN5bY"}, {"id": "neet-bio-01-lec-oneshot", "title": "One Shot", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/KMsANhsyFKU"}]}, {"id": "neet-bio-02", "section": "bio11", "code": "CH02", "title": "जीव जगत का वर्गीकरण", "subtitle": "Biological Classification", "items": [{"id": "neet-bio-02-biocode", "title": "BioCode", "subtitle": "Concept Notes", "type": "tool", "url": "./Chapters/02_jeev_jagat_ka_vargikaran/bio_hack_flow.html"}, {"id": "neet-bio-02-sonicbook", "title": "SonicBook", "subtitle": "Audio Guide", "type": "tool", "url": "./Chapters/02_jeev_jagat_ka_vargikaran/chapter_sonic_book.html"}, {"id": "neet-bio-02-examarena", "title": "ExamArena", "subtitle": "Practice Test", "type": "tool", "url": "./Chapters/02_jeev_jagat_ka_vargikaran/cbt_flow.html"}, {"id": "neet-bio-02-linelens", "title": "LineLens", "subtitle": "NCERT Line-by-Line", "type": "tool", "url": "./Chapters/02_jeev_jagat_ka_vargikaran/ncert_flow.html"}, {"id": "neet-bio-02-memokey", "title": "MemoKey", "subtitle": "Revision Cards", "type": "tool", "url": "./Chapters/02_jeev_jagat_ka_vargikaran/memokey_flow.html"}, {"id": "neet-bio-02-pyqvault", "title": "PYQVault", "subtitle": "PYQ Bank", "type": "tool", "url": "./Chapters/02_jeev_jagat_ka_vargikaran/pyq_vault.html"}, {"id": "neet-bio-02-ncertvault", "title": "NcertVault", "subtitle": "NCERT PDF", "type": "pdf", "url": "https://drive.google.com/file/d/1Lu0nWOBMlLFjifaB0IIQIdM_ckZeqxVy/preview"}, {"id": "neet-bio-02-notecraft", "title": "NoteCraft", "subtitle": "Class Notes PDF", "type": "pdf", "url": "https://drive.google.com/file/d/18b6nTAtvMuKVvq2f8bCJzWgxTzwqUzil/preview"}, {"id": "neet-bio-02-biocodesol", "title": "BioCodeSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1TUwF_W47QO3ZAlDOKzanMRIPW7B0UIRt/preview"}, {"id": "neet-bio-02-examarenasol", "title": "ExamArenaSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1ulOFkXgSpsf-WHitZXlYCjt8zb635rk9/preview"}, {"id": "neet-bio-02-pyqvaultsol", "title": "PYQVaultSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1400C9M0L-AuwwVC5DtZEeqk5mJgvFSA3/preview"}, {"id": "neet-bio-02-lec-lbl", "title": "NCERT Line by Line", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/jemg21wH9vk"}, {"id": "neet-bio-02-lec-podcast", "title": "Podcast", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/bQ4WIHMx3AI"}, {"id": "neet-bio-02-lec-oneshot", "title": "One Shot", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/TBKhPo7rcoY"}]}, {"id": "neet-bio-03", "section": "bio11", "code": "CH03", "title": "वनस्पति जगत", "subtitle": "Plant Kingdom", "items": [{"id": "neet-bio-03-biocode", "title": "BioCode", "subtitle": "Concept Notes", "type": "tool", "url": "./Chapters/03_vanaspati_jagat/bio_hack_flow.html"}, {"id": "neet-bio-03-sonicbook", "title": "SonicBook", "subtitle": "Audio Guide", "type": "tool", "url": "./Chapters/03_vanaspati_jagat/chapter_sonic_book.html"}, {"id": "neet-bio-03-examarena", "title": "ExamArena", "subtitle": "Practice Test", "type": "tool", "url": "./Chapters/03_vanaspati_jagat/cbt_flow.html"}, {"id": "neet-bio-03-linelens", "title": "LineLens", "subtitle": "NCERT Line-by-Line", "type": "tool", "url": "./Chapters/03_vanaspati_jagat/ncert_flow.html"}, {"id": "neet-bio-03-memokey", "title": "MemoKey", "subtitle": "Revision Cards", "type": "tool", "url": "./Chapters/03_vanaspati_jagat/memokey_flow.html"}, {"id": "neet-bio-03-pyqvault", "title": "PYQVault", "subtitle": "PYQ Bank", "type": "tool", "url": "./Chapters/03_vanaspati_jagat/pyq_vault.html"}, {"id": "neet-bio-03-ncertvault", "title": "NcertVault", "subtitle": "NCERT PDF", "type": "pdf", "url": "https://drive.google.com/file/d/1nYtyXEKBgLhgnGOq_BqzRXbHkVvEabR3/preview"}, {"id": "neet-bio-03-notecraft", "title": "NoteCraft", "subtitle": "Class Notes PDF", "type": "pdf", "url": "https://drive.google.com/file/d/1JfdFENEkXvTnCjmweYMl3TmHnQrQ_NlY/preview"}, {"id": "neet-bio-03-biocodesol", "title": "BioCodeSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1CvF_Py1M2p28xE72kdlXATNZiXjPK_Ws/preview"}, {"id": "neet-bio-03-examarenasol", "title": "ExamArenaSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1HIg4QqyTKoA0jmNCYN_vF18sLU2BzEEA/preview"}, {"id": "neet-bio-03-pyqvaultsol", "title": "PYQVaultSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1hKRQMkIvb5KHrsiyhbR-m2Vl28Ps9R7i/preview"}, {"id": "neet-bio-03-lec-lbl", "title": "NCERT Line by Line", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/-DF8zl2SqPU"}, {"id": "neet-bio-03-lec-podcast", "title": "Podcast", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/TUHQ6nYz_is"}, {"id": "neet-bio-03-lec-oneshot", "title": "One Shot", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/QXITSKxpxqA"}]}, {"id": "neet-bio-04", "section": "bio11", "code": "CH04", "title": "प्राणी जगत", "subtitle": "Animal Kingdom", "items": [{"id": "neet-bio-04-biocode", "title": "BioCode", "subtitle": "Concept Notes", "type": "tool", "url": "./Chapters/04_prani_jagat/bio_hack_flow.html"}, {"id": "neet-bio-04-sonicbook", "title": "SonicBook", "subtitle": "Audio Guide", "type": "tool", "url": "./Chapters/04_prani_jagat/chapter_sonic_book.html"}, {"id": "neet-bio-04-examarena", "title": "ExamArena", "subtitle": "Practice Test", "type": "tool", "url": "./Chapters/04_prani_jagat/cbt_flow.html"}, {"id": "neet-bio-04-linelens", "title": "LineLens", "subtitle": "NCERT Line-by-Line", "type": "tool", "url": "./Chapters/04_prani_jagat/ncert_flow.html"}, {"id": "neet-bio-04-memokey", "title": "MemoKey", "subtitle": "Revision Cards", "type": "tool", "url": "./Chapters/04_prani_jagat/memokey_flow.html"}, {"id": "neet-bio-04-pyqvault", "title": "PYQVault", "subtitle": "PYQ Bank", "type": "tool", "url": "./Chapters/04_prani_jagat/pyq_vault.html"}, {"id": "neet-bio-04-ncertvault", "title": "NcertVault", "subtitle": "NCERT PDF", "type": "pdf", "url": "https://drive.google.com/file/d/118JDF_Axtpb-vd38IveLy2Q2FWG1_tdX/preview"}, {"id": "neet-bio-04-biocodesol", "title": "BioCodeSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1spmKBm4RR3P6AG1w2f5aZDi4CM-qTDR8/preview"}, {"id": "neet-bio-04-examarenasol", "title": "ExamArenaSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1NsRiCDFNbTAHwi3Lv3kZbJ8MSCioJCm3/preview"}, {"id": "neet-bio-04-pyqvaultsol", "title": "PYQVaultSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1jrjUBsvTkYvkWcU0TSVUKKFuaVP1fYtj/preview"}, {"id": "neet-bio-04-lec-mindmap", "title": "Mind Map", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/i3d0FgFfGw8"}, {"id": "neet-bio-04-lec-lbl", "title": "NCERT Line by Line", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/xVUxkMdovus"}, {"id": "neet-bio-04-lec-oneshot", "title": "One Shot", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/-ZLjAIHR9hM"}]}, {"id": "neet-bio-20", "section": "bio12", "code": "CH20", "title": "पुष्पी पादपों में लैंगिक जनन", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-20-pdf", "title": "पुष्पी पादपों में लैंगिक जनन", "subtitle": "CH20 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1fEev1_bPQ-G_iXjDugKDaJITW1o3tsyf/preview"}]}, {"id": "neet-bio-21", "section": "bio12", "code": "CH21", "title": "मानव जनन", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-21-pdf", "title": "मानव जनन", "subtitle": "CH21 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1zGz6a1x-kQb7d36gM4umNLSTDyB3BUFS/preview"}]}, {"id": "neet-bio-22", "section": "bio12", "code": "CH22", "title": "जनन स्वास्थ्य", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-22-pdf", "title": "जनन स्वास्थ्य", "subtitle": "CH22 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/177JCneP88YLZBbXUBfAgCSoqJw2dOATn/preview"}]}, {"id": "neet-bio-23", "section": "bio12", "code": "CH23", "title": "वंशागति तथा विविधता के सिद्धांत", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-23-pdf", "title": "वंशागति तथा विविधता के सिद्धांत", "subtitle": "CH23 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1mpxhTO_ISRdmxifJpfAqd8RZ7cIOW33f/preview"}]}, {"id": "neet-bio-24", "section": "bio12", "code": "CH24", "title": "वंशागति के आण्विक आधार", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-24-pdf", "title": "वंशागति के आण्विक आधार", "subtitle": "CH24 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1OX5xQKuwlp02g5gQfXd12bgK8FvobcdM/preview"}]}, {"id": "neet-bio-25", "section": "bio12", "code": "CH25", "title": "विकास", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-25-pdf", "title": "विकास", "subtitle": "CH25 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/12-HnxSO84CSKwmtG5mztuluGV2K7kVm6/preview"}]}, {"id": "neet-bio-26", "section": "bio12", "code": "CH26", "title": "मानव स्वास्थ्य तथा रोग", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-26-pdf", "title": "मानव स्वास्थ्य तथा रोग", "subtitle": "CH26 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1HSREWK7IZUdFoZ4E06R16pyK1owEy_Y5/preview"}]}, {"id": "neet-bio-27", "section": "bio12", "code": "CH27", "title": "मानव कल्याण में सूक्ष्मजीव", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-27-pdf", "title": "मानव कल्याण में सूक्ष्मजीव", "subtitle": "CH27 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1DcCfesLDgWaRHOp4rTCwjVd6nsYj7Lss/preview"}]}, {"id": "neet-bio-28", "section": "bio12", "code": "CH28", "title": "जैव प्रौद्योगिकी — सिद्धांत व प्रक्रम", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-28-pdf", "title": "जैव प्रौद्योगिकी — सिद्धांत व प्रक्रम", "subtitle": "CH28 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1kZ5jGhS01muIUUmr7HP4LYn4zUCR_zLr/preview"}]}, {"id": "neet-bio-29", "section": "bio12", "code": "CH29", "title": "जैव प्रौद्योगिकी एवं उसके उपयोग", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-29-pdf", "title": "जैव प्रौद्योगिकी एवं उसके उपयोग", "subtitle": "CH29 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/17SoY529PAm58R3ChOgcwdfJ04Ouw4oex/preview"}]}, {"id": "neet-bio-30", "section": "bio12", "code": "CH30", "title": "जीव और समष्टियाँ", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-30-pdf", "title": "जीव और समष्टियाँ", "subtitle": "CH30 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1mKtlpk86puhp-j29gRQJlvhaPlAS8RIm/preview"}]}, {"id": "neet-bio-31", "section": "bio12", "code": "CH31", "title": "पारितंत्र", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-31-pdf", "title": "पारितंत्र", "subtitle": "CH31 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1Sie6Q9fFO5JWC5zWIPGJHO5QFU_wJCUv/preview"}]}, {"id": "neet-bio-32", "section": "bio12", "code": "CH32", "title": "जैव-विविधता एवं संरक्षण", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-32-pdf", "title": "जैव-विविधता एवं संरक्षण", "subtitle": "CH32 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1Ypfgg4SbJL1LE31wzquWnnc1mdv9RoBj/preview"}]}]}, "mbbs": {"id": "mbbs", "title": "MBBS", "subtitle": "Anatomy • Year 1", "chapters": [{"id": "mbbs-01", "code": "CH01", "title": "Osteology of Head and Neck", "subtitle": "Anatomy", "items": [{"id": "mbbs-01-sonicbook", "title": "SonicBook", "subtitle": "Audio Guide", "type": "tool", "url": "./Chapters/mbbs_01_osteology_of_head_and_neck/chapter_sonic_book.html"}, {"id": "mbbs-01-sonicnotes", "title": "SonicNotes", "subtitle": "Concept Notes", "type": "tool", "url": "./Chapters/mbbs_01_osteology_of_head_and_neck/bio_hack_flow.html"}, {"id": "mbbs-01-lecture", "title": "Osteology of Head and Neck", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/XhJytwUZX18"}]}]}}};
-/* MedSutra Core — Reader, Zoom, Annotate, Reload, Full Screen & Active Reading Timer
- * - Single-line reader bar: Back + title | Annotate, Reload, Full Screen
- * - Annotate toolbar: DRAW toggle, 5 color dots, Pen, Hi, ~2.2s non-saved Laser, Erase, Undo, Clear
- * - Zoom: −, 100% (Fit Width + presets 125%/150%/200%), +, Ctrl/Cmd+Wheel, Ctrl/Cmd±/0, 2-finger pinch & pan
- * - Zoom saved per itemId under localStorage["medsutra_zoom_v1"]
- * - Annotations coordinate-locked inside #readerStage so strokes never drift on zoom, pan, or Reload
- * - Full Screen: requestFullscreen() + fixed inset-0 z-[9999] CSS fallback
- * - Active visible reading seconds timer (pauses when visibilitychange === 'hidden')
- * - Manual Submit ("सबमिट करें") triggers tracker save via callback
+
+/* MedSutra Core — Reader, Transform-Origin Top-Center Zoom, Annotate, Full Screen & Timer
+ * - Single-line reader header (flex-wrap: nowrap): < Back | title | Zoom (−, 100%/presets, +, Fit W/P), Annotate, Reload, Full Screen
+ * - Cross-origin Drive /preview safe: NEVER reads iframe.contentDocument
+ * - True visual zoom via transform-origin: top center on #readerStage inside pixel-sized #readerSizer
+ *   -> guaranteed visual zoom on Drive /preview, exact scroll bounds, zero left/top clipping
+ * - Canvases re-render at min(devicePixelRatio * zoom, 4) for crisp strokes with zero drift
+ * - Annotate: DRAW toggle, 5 color dots, Pen, Hi, ~2.2s non-saved Laser trail, Erase, Undo, Clear
+ * - Gestures: 2-finger pinch-to-zoom & pan, Ctrl/Cmd+Wheel, Ctrl/Cmd±/0
+ * - Subtle Drive fallback note + clean "Open in New Tab" link for Drive /preview PDFs
+ * - Full Screen: requestFullscreen() + fixed inset-0 z-[9999] bg-[#06060d] fallback
+ * - Active visible reading seconds timer (pauses on visibilitychange === 'hidden')
+ * - Manual right-aligned "सबमिट करें" -> medsutra_auto_tracker_v1
  */
 (function () {
   'use strict';
 
   const ANN_PREFIX = 'medsutra_ann_v1:';
   const ZOOM_KEY = 'medsutra_zoom_v1';
-  const MIN_ZOOM = 0.75;
+  const MIN_ZOOM = 0.5;
   const MAX_ZOOM = 3.0;
   const ZOOM_STEP = 0.25;
   const LASER_LIFE_MS = 2200; // ~2.2s non-saved Laser trail
@@ -1238,6 +1333,7 @@ window.__MEDSUTRA_CATALOG__ = {"version": 10, "appName": "MedSutra Core", "defau
     itemId: '',
     chapterId: '',
     url: '',
+    isDrive: false,
     isFullscreen: false,
     nativeFsActive: false,
     nativeEnteredAt: 0,
@@ -1245,11 +1341,13 @@ window.__MEDSUTRA_CATALOG__ = {"version": 10, "appName": "MedSutra Core", "defau
     drawOn: true,
     tool: 'pen', // 'pen' | 'highlighter' | 'laser' | 'erase'
     color: '#22d3ee',
+    fitMode: 'width', // 'width' | 'page'
     zoom: 1,
+    baseW: 0,
+    baseH: 0,
     strokes: [],
     activeStroke: null,
     activePointerId: null,
-    // Multi-touch pinch-to-zoom & two-finger pan state
     touchPts: new Map(),
     pinchStartDist: 0,
     pinchStartZoom: 1,
@@ -1277,15 +1375,19 @@ window.__MEDSUTRA_CATALOG__ = {"version": 10, "appName": "MedSutra Core", "defau
       undoBtn: document.getElementById('annUndoBtn'),
       clearBtn: document.getElementById('annClearBtn'),
       wrap: document.getElementById('readerWrap'),
+      sizer: document.getElementById('readerSizer'),
       stage: document.getElementById('readerStage'),
       iframe: document.getElementById('readerIframe'),
       canvas: document.getElementById('annotateCanvas'),
       laserCanvas: document.getElementById('laserCanvas'),
       loading: document.getElementById('readerLoading'),
       timerPill: document.getElementById('readerTimerPill'),
+      driveNote: document.getElementById('driveZoomNote'),
+      openTabBtn: document.getElementById('readerOpenTabBtn'),
       zoomOutBtn: document.getElementById('zoomOutBtn'),
       zoomInBtn: document.getElementById('zoomInBtn'),
       zoomResetBtn: document.getElementById('zoomResetBtn'),
+      zoomFitBtn: document.getElementById('zoomFitBtn'),
       zoomMenu: document.getElementById('zoomPresetsMenu'),
       submitBtn: document.getElementById('readerSubmitBtn'),
     };
@@ -1317,43 +1419,113 @@ window.__MEDSUTRA_CATALOG__ = {"version": 10, "appName": "MedSutra Core", "defau
     } catch (_) {}
   }
 
+  function measureBase() {
+    const e = getEls();
+    if (!e.wrap) return { w: 800, h: 600 };
+    const w = Math.max(200, Math.round(e.wrap.clientWidth));
+    const h = Math.max(200, Math.round(e.wrap.clientHeight));
+    state.baseW = w;
+    state.baseH = h;
+    return { w, h };
+  }
+
+  function computeFitPageZoom() {
+    const { w, h } = measureBase();
+    // Target A4 portrait ratio (1 : 1.38) centered inside the reader viewport
+    const targetPageW = h / 1.38;
+    return clampZoom(Math.min(1, targetPageW / Math.max(1, w)));
+  }
+
+  // Transform-origin: top center zoom with exact pixel sizer & scroll bounds
   function applyZoom(nextZoom, anchorClientX, anchorClientY, persist) {
     const e = getEls();
-    const prev = state.zoom;
+    const { w: baseW, h: baseH } = measureBase();
+    const prevZ = state.zoom;
     const z = clampZoom(nextZoom);
     state.zoom = z;
 
-    if (e.wrap && e.stage) {
-      const rect = e.wrap.getBoundingClientRect();
-      const fx = typeof anchorClientX === 'number' ? anchorClientX - rect.left : rect.width / 2;
-      const fy = typeof anchorClientY === 'number' ? anchorClientY - rect.top : rect.height / 2;
-      const relX = (e.wrap.scrollLeft + fx) / Math.max(1, e.stage.scrollWidth);
-      const relY = (e.wrap.scrollTop + fy) / Math.max(1, e.stage.scrollHeight);
+    if (e.wrap && e.sizer && e.stage) {
+      const wrapRect = e.wrap.getBoundingClientRect();
+      const fx = typeof anchorClientX === 'number' ? anchorClientX - wrapRect.left : wrapRect.width / 2;
+      const fy = typeof anchorClientY === 'number' ? anchorClientY - wrapRect.top : 0;
+      const prevScaledW = Math.max(1, baseW * prevZ);
+      const prevScaledH = Math.max(1, baseH * prevZ);
+      const relX = (e.wrap.scrollLeft + fx) / prevScaledW;
+      const relY = (e.wrap.scrollTop + fy) / prevScaledH;
 
-      const pct = `${Math.round(z * 100)}%`;
-      e.stage.style.width = pct;
-      e.stage.style.height = pct;
+      const scaledW = Math.round(baseW * z);
+      const scaledH = Math.round(baseH * z);
 
-      if (prev !== z && z > 1) {
-        e.wrap.scrollLeft = Math.max(0, relX * e.stage.scrollWidth - fx);
-        e.wrap.scrollTop = Math.max(0, relY * e.stage.scrollHeight - fy);
-      } else if (z <= 1) {
-        e.wrap.scrollLeft = 0;
-        e.wrap.scrollTop = 0;
+      // Spacer owns exact scrollable bounds -> zero left/top clipping & never stuck at top!
+      e.sizer.style.width = `${scaledW}px`;
+      e.sizer.style.height = `${scaledH}px`;
+
+      // Stage keeps natural baseW x baseH coordinate box and scales smoothly from top center
+      e.stage.style.width = `${baseW}px`;
+      e.stage.style.height = `${baseH}px`;
+      e.stage.style.transformOrigin = 'top center';
+      e.stage.style.transform = `translateX(-50%) scale(${z})`;
+
+      if (prevZ !== z) {
+        if (scaledW > baseW) {
+          e.wrap.scrollLeft = Math.max(0, Math.min(scaledW - baseW, relX * scaledW - fx));
+        } else {
+          e.wrap.scrollLeft = 0;
+        }
+        if (scaledH > baseH) {
+          e.wrap.scrollTop = Math.max(0, Math.min(scaledH - baseH, relY * scaledH - fy));
+        } else {
+          e.wrap.scrollTop = 0;
+        }
       }
     }
 
     if (e.zoomResetBtn) {
       e.zoomResetBtn.textContent = `${Math.round(z * 100)}%`;
     }
+    if (e.zoomFitBtn) {
+      e.zoomFitBtn.textContent = state.fitMode === 'page' ? 'Fit P' : 'Fit W';
+      e.zoomFitBtn.classList.toggle('is-page', state.fitMode === 'page');
+    }
     if (e.zoomMenu) {
       e.zoomMenu.querySelectorAll('[data-zoom]').forEach((b) => {
         const val = parseFloat(b.getAttribute('data-zoom'));
         b.classList.toggle('is-active', Math.abs(val - z) < 0.01);
       });
+      e.zoomMenu.querySelectorAll('[data-zoom-mode]').forEach((b) => {
+        const m = b.getAttribute('data-zoom-mode');
+        b.classList.toggle('is-active', m === state.fitMode && (m === 'page' || Math.abs(z - 1) < 0.02));
+      });
     }
     if (persist !== false) saveZoom();
     window.requestAnimationFrame(redraw);
+  }
+
+  function applyFitMode(mode) {
+    state.fitMode = mode === 'page' ? 'page' : 'width';
+    if (state.fitMode === 'page') {
+      applyZoom(computeFitPageZoom());
+    } else {
+      applyZoom(1);
+    }
+  }
+
+  function positionZoomMenu() {
+    const e = getEls();
+    if (!e.zoomResetBtn || !e.zoomMenu) return;
+    const r = e.zoomResetBtn.getBoundingClientRect();
+    const menuW = 152;
+    const left = Math.max(8, Math.min(window.innerWidth - menuW - 8, r.left + r.width / 2 - menuW / 2));
+    e.zoomMenu.style.top = `${Math.round(r.bottom + 6)}px`;
+    e.zoomMenu.style.left = `${Math.round(left)}px`;
+  }
+
+  function closeZoomMenu() {
+    const e = getEls();
+    if (e.zoomMenu && !e.zoomMenu.hidden) {
+      e.zoomMenu.hidden = true;
+      e.zoomResetBtn?.setAttribute('aria-expanded', 'false');
+    }
   }
 
   function fmtMMSS(sec) {
@@ -1417,11 +1589,11 @@ window.__MEDSUTRA_CATALOG__ = {"version": 10, "appName": "MedSutra Core", "defau
     }
   }
 
+  // Re-render canvases at devicePixelRatio * zoom (capped at 4x) for razor-sharp ink while zoomed
   function syncCanvas(c) {
-    const rect = c.getBoundingClientRect();
-    const w = Math.max(1, Math.round(rect.width));
-    const h = Math.max(1, Math.round(rect.height));
-    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    const w = Math.max(1, state.baseW || Math.round(c.clientWidth));
+    const h = Math.max(1, state.baseH || Math.round(c.clientHeight));
+    const dpr = Math.min((window.devicePixelRatio || 1) * Math.max(1, state.zoom), 4);
     const tw = Math.round(w * dpr);
     const th = Math.round(h * dpr);
     if (c.width !== tw || c.height !== th) {
@@ -1441,8 +1613,8 @@ window.__MEDSUTRA_CATALOG__ = {"version": 10, "appName": "MedSutra Core", "defau
     ctx.fillStyle = stroke.color;
     ctx.lineCap = isHi ? 'butt' : 'round';
     ctx.lineJoin = 'round';
-    const scaleW = Math.max(0.9, Math.min(2.4, state.zoom));
-    const baseW = (isHi ? 16 : 2.8) * scaleW;
+    // Stage itself is visually scaled by transform: scale(zoom), so unscaled stroke width stays locked & natural!
+    const baseW = isHi ? 16 : 2.6;
 
     if (pts.length === 1) {
       ctx.beginPath();
@@ -1463,7 +1635,7 @@ window.__MEDSUTRA_CATALOG__ = {"version": 10, "appName": "MedSutra Core", "defau
     }
     const last = pts[pts.length - 1];
     ctx.lineTo(last.x * w, last.y * h);
-    ctx.lineWidth = isHi ? baseW : Math.max(1.4, baseW * (sumP / Math.max(1, pts.length - 1)));
+    ctx.lineWidth = isHi ? baseW : Math.max(1.2, baseW * (sumP / Math.max(1, pts.length - 1)));
     ctx.stroke();
     ctx.restore();
   }
@@ -1531,6 +1703,7 @@ window.__MEDSUTRA_CATALOG__ = {"version": 10, "appName": "MedSutra Core", "defau
     if (!state.laserRaf) state.laserRaf = window.requestAnimationFrame(laserFrame);
   }
 
+  // getBoundingClientRect() already accounts for CSS transform: scale(z) -> 100% zero drift!
   function normPt(ev) {
     const rect = getEls().canvas.getBoundingClientRect();
     const x = Math.max(0, Math.min(1, (ev.clientX - rect.left) / Math.max(1, rect.width)));
@@ -1540,7 +1713,7 @@ window.__MEDSUTRA_CATALOG__ = {"version": 10, "appName": "MedSutra Core", "defau
   }
 
   function eraseAt(nx, ny) {
-    const tol = 0.028 / Math.max(0.85, state.zoom * 0.8);
+    const tol = 0.028 / Math.max(0.75, state.zoom * 0.85);
     const tolSq = tol * tol;
     const prev = state.strokes.length;
     state.strokes = state.strokes.filter((s) =>
@@ -1575,8 +1748,9 @@ window.__MEDSUTRA_CATALOG__ = {"version": 10, "appName": "MedSutra Core", "defau
     e.modal.classList.toggle('is-fullscreen', state.isFullscreen);
     e.fsBtn.setAttribute('aria-pressed', String(state.isFullscreen));
     e.fsBtn.textContent = state.isFullscreen ? 'Exit Full Screen' : 'Full Screen';
-    window.requestAnimationFrame(redraw);
-    window.setTimeout(redraw, 100);
+    closeZoomMenu();
+    window.requestAnimationFrame(() => applyZoom(state.zoom, undefined, undefined, false));
+    window.setTimeout(() => applyZoom(state.zoom, undefined, undefined, false), 140);
   }
 
   function enterFs() {
@@ -1613,14 +1787,6 @@ window.__MEDSUTRA_CATALOG__ = {"version": 10, "appName": "MedSutra Core", "defau
     } catch (_) {}
   }
 
-  function closeZoomMenu() {
-    const e = getEls();
-    if (e.zoomMenu && !e.zoomMenu.hidden) {
-      e.zoomMenu.hidden = true;
-      e.zoomResetBtn?.setAttribute('aria-expanded', 'false');
-    }
-  }
-
   function reload() {
     const e = getEls();
     if (!state.url) return;
@@ -1641,7 +1807,9 @@ window.__MEDSUTRA_CATALOG__ = {"version": 10, "appName": "MedSutra Core", "defau
     state.itemId = opts.itemId;
     state.chapterId = opts.chapterId;
     state.url = opts.url;
+    state.isDrive = /drive\.google\.com/i.test(opts.url || '');
     state.sessionSeconds = 0;
+    state.fitMode = 'width';
     state.activeStroke = null;
     state.activePointerId = null;
     state.touchPts.clear();
@@ -1650,16 +1818,20 @@ window.__MEDSUTRA_CATALOG__ = {"version": 10, "appName": "MedSutra Core", "defau
     onSubmitCb = typeof opts.onSubmit === 'function' ? opts.onSubmit : null;
 
     e.title.textContent = opts.title || 'Reader';
+    if (e.driveNote && e.openTabBtn) {
+      e.driveNote.hidden = !state.isDrive;
+      e.openTabBtn.href = state.isDrive ? state.url.replace('/preview', '/view') : state.url;
+    }
+
     e.modal.hidden = false;
     document.body.style.overflow = 'hidden';
     closeZoomMenu();
     syncToolbar();
     syncFullscreen();
-    applyZoom(state.zoom, undefined, undefined, false);
     showLoading();
     e.iframe.src = opts.url;
     startTimer();
-    window.requestAnimationFrame(redraw);
+    window.requestAnimationFrame(() => applyZoom(state.zoom, undefined, undefined, false));
   }
 
   function closeReader() {
@@ -1741,23 +1913,37 @@ window.__MEDSUTRA_CATALOG__ = {"version": 10, "appName": "MedSutra Core", "defau
       if (e.iframe.src && e.iframe.src !== 'about:blank') hideLoading();
     });
 
-    // Zoom Buttons & Presets Popover
+    // Zoom Controls + Fit Width/Page Toggle + Fixed Preset Menu
     e.zoomOutBtn?.addEventListener('click', () => {
       closeZoomMenu();
+      state.fitMode = 'width';
       applyZoom(state.zoom - ZOOM_STEP);
     });
     e.zoomInBtn?.addEventListener('click', () => {
       closeZoomMenu();
+      state.fitMode = 'width';
       applyZoom(state.zoom + ZOOM_STEP);
+    });
+    e.zoomFitBtn?.addEventListener('click', () => {
+      closeZoomMenu();
+      applyFitMode(state.fitMode === 'width' ? 'page' : 'width');
     });
     e.zoomResetBtn?.addEventListener('click', (ev) => {
       ev.stopPropagation();
       const willOpen = e.zoomMenu.hidden;
       e.zoomMenu.hidden = !willOpen;
       e.zoomResetBtn.setAttribute('aria-expanded', String(willOpen));
+      if (willOpen) positionZoomMenu();
     });
+    e.zoomMenu?.querySelectorAll('[data-zoom-mode]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        applyFitMode(btn.getAttribute('data-zoom-mode'));
+        closeZoomMenu();
+      })
+    );
     e.zoomMenu?.querySelectorAll('[data-zoom]').forEach((btn) =>
       btn.addEventListener('click', () => {
+        state.fitMode = 'width';
         const val = parseFloat(btn.getAttribute('data-zoom')) || 1;
         applyZoom(val);
         closeZoomMenu();
@@ -1774,6 +1960,7 @@ window.__MEDSUTRA_CATALOG__ = {"version": 10, "appName": "MedSutra Core", "defau
     e.wrap?.addEventListener('wheel', (ev) => {
       if (!state.open || !(ev.ctrlKey || ev.metaKey)) return;
       ev.preventDefault();
+      state.fitMode = 'width';
       const delta = ev.deltaY < 0 ? 0.15 : -0.15;
       applyZoom(state.zoom + delta, ev.clientX, ev.clientY);
     }, { passive: false });
@@ -1791,7 +1978,7 @@ window.__MEDSUTRA_CATALOG__ = {"version": 10, "appName": "MedSutra Core", "defau
       if (cb) cb(payload);
     });
 
-    // Pointer Events (S Pen / Touch drawing + 2-finger pinch-to-zoom & pan)
+    // Pointer Events on #annotateCanvas (S Pen / Touch drawing + 2-finger pinch & pan)
     e.canvas.addEventListener('pointerdown', (ev) => {
       if (!state.annotateOpen || !state.drawOn) return;
       ev.preventDefault();
@@ -1799,7 +1986,6 @@ window.__MEDSUTRA_CATALOG__ = {"version": 10, "appName": "MedSutra Core", "defau
       if (ev.pointerType === 'touch') {
         state.touchPts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
         if (state.touchPts.size === 2) {
-          // Cancel single-finger accidental stroke when entering 2-finger pinch/pan
           state.activeStroke = null;
           state.activePointerId = null;
           const m = twoFingerMetrics();
@@ -1834,9 +2020,9 @@ window.__MEDSUTRA_CATALOG__ = {"version": 10, "appName": "MedSutra Core", "defau
         state.touchPts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
         if (state.touchPts.size === 2 && state.pinchStartDist > 0) {
           ev.preventDefault();
+          state.fitMode = 'width';
           const m = twoFingerMetrics();
-          const ratio = m.dist / state.pinchStartDist;
-          applyZoom(state.pinchStartZoom * ratio, m.mid.x, m.mid.y);
+          applyZoom(state.pinchStartZoom * (m.dist / state.pinchStartDist), m.mid.x, m.mid.y);
           if (state.pinchLastMid) {
             e.wrap.scrollLeft -= m.mid.x - state.pinchLastMid.x;
             e.wrap.scrollTop -= m.mid.y - state.pinchLastMid.y;
@@ -1879,6 +2065,45 @@ window.__MEDSUTRA_CATALOG__ = {"version": 10, "appName": "MedSutra Core", "defau
     e.canvas.addEventListener('pointerup', endPtr);
     e.canvas.addEventListener('pointercancel', endPtr);
 
+    // Outer wrapper touch pinch fallback when DRAW is off
+    e.wrap?.addEventListener('touchstart', (ev) => {
+      if (ev.touches.length === 2) {
+        const dx = ev.touches[1].clientX - ev.touches[0].clientX;
+        const dy = ev.touches[1].clientY - ev.touches[0].clientY;
+        state.pinchStartDist = Math.max(10, Math.hypot(dx, dy));
+        state.pinchStartZoom = state.zoom;
+        state.pinchLastMid = {
+          x: (ev.touches[0].clientX + ev.touches[1].clientX) / 2,
+          y: (ev.touches[0].clientY + ev.touches[1].clientY) / 2,
+        };
+      }
+    }, { passive: true });
+    e.wrap?.addEventListener('touchmove', (ev) => {
+      if (ev.touches.length === 2 && state.pinchStartDist > 0) {
+        ev.preventDefault();
+        state.fitMode = 'width';
+        const dx = ev.touches[1].clientX - ev.touches[0].clientX;
+        const dy = ev.touches[1].clientY - ev.touches[0].clientY;
+        const dist = Math.max(10, Math.hypot(dx, dy));
+        const mid = {
+          x: (ev.touches[0].clientX + ev.touches[1].clientX) / 2,
+          y: (ev.touches[0].clientY + ev.touches[1].clientY) / 2,
+        };
+        applyZoom(state.pinchStartZoom * (dist / state.pinchStartDist), mid.x, mid.y);
+        if (state.pinchLastMid) {
+          e.wrap.scrollLeft -= mid.x - state.pinchLastMid.x;
+          e.wrap.scrollTop -= mid.y - state.pinchLastMid.y;
+        }
+        state.pinchLastMid = mid;
+      }
+    }, { passive: false });
+    e.wrap?.addEventListener('touchend', (ev) => {
+      if (ev.touches.length < 2) {
+        state.pinchStartDist = 0;
+        state.pinchLastMid = null;
+      }
+    }, { passive: true });
+
     document.addEventListener('fullscreenchange', () => {
       const native = Boolean(document.fullscreenElement);
       if (native) {
@@ -1896,25 +2121,33 @@ window.__MEDSUTRA_CATALOG__ = {"version": 10, "appName": "MedSutra Core", "defau
           syncFullscreen();
         }
       }
-      window.requestAnimationFrame(redraw);
+      window.requestAnimationFrame(() => applyZoom(state.zoom, undefined, undefined, false));
     });
 
-    window.addEventListener('resize', redraw);
+    window.addEventListener('resize', () => {
+      if (!state.open) return;
+      closeZoomMenu();
+      if (state.fitMode === 'page') applyZoom(computeFitPageZoom(), undefined, undefined, false);
+      else applyZoom(state.zoom, undefined, undefined, false);
+    });
+
     window.addEventListener('keydown', (ev) => {
       if (!state.open) return;
       if ((ev.ctrlKey || ev.metaKey) && (ev.key === '+' || ev.key === '=')) {
         ev.preventDefault();
+        state.fitMode = 'width';
         applyZoom(state.zoom + ZOOM_STEP);
         return;
       }
       if ((ev.ctrlKey || ev.metaKey) && ev.key === '-') {
         ev.preventDefault();
+        state.fitMode = 'width';
         applyZoom(state.zoom - ZOOM_STEP);
         return;
       }
       if ((ev.ctrlKey || ev.metaKey) && ev.key === '0') {
         ev.preventDefault();
-        applyZoom(1);
+        applyFitMode('width');
         return;
       }
       if (ev.key === 'Escape') {
@@ -1930,21 +2163,32 @@ window.__MEDSUTRA_CATALOG__ = {"version": 10, "appName": "MedSutra Core", "defau
       }
     }, true);
 
-    if (typeof ResizeObserver === 'function' && e.stage) {
-      state.resizeObs = new ResizeObserver(redraw);
-      state.resizeObs.observe(e.stage);
+    if (typeof ResizeObserver === 'function' && e.wrap) {
+      state.resizeObs = new ResizeObserver(() => {
+        if (!state.open) return;
+        const w = Math.round(e.wrap.clientWidth);
+        const h = Math.round(e.wrap.clientHeight);
+        if (w !== state.baseW || h !== state.baseH) {
+          applyZoom(state.zoom, undefined, undefined, false);
+        }
+      });
+      state.resizeObs.observe(e.wrap);
     }
   }
 
   window.MEDSUTRA_READER = {
     open: function (opts) { bind(); openReader(opts); },
     close: closeReader,
-    setZoom: function (z) { applyZoom(z); },
+    setZoom: function (z) { state.fitMode = 'width'; applyZoom(z); },
+    setFit: applyFitMode,
     getState: function () {
       return {
         open: state.open,
         itemId: state.itemId,
         zoom: state.zoom,
+        fitMode: state.fitMode,
+        baseW: state.baseW,
+        baseH: state.baseH,
         isFullscreen: state.isFullscreen,
         annotateOpen: state.annotateOpen,
         sessionSeconds: state.sessionSeconds,
@@ -1956,6 +2200,7 @@ window.__MEDSUTRA_CATALOG__ = {"version": 10, "appName": "MedSutra Core", "defau
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
   else bind();
 })();
+
 
 /* MedSutra Core — Locked SPA Controller (Midnight Indigo)
  * Single source of truth: ./catalog.json
@@ -2450,6 +2695,7 @@ window.__MEDSUTRA_CATALOG__ = {"version": 10, "appName": "MedSutra Core", "defau
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
 
 //]]></script>
 </body>
