@@ -797,7 +797,17 @@ button { font: inherit; }
   flex: 1 1 auto;
   min-height: 0;
   width: 100%;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
   background: #04040a;
+}
+
+.ms-reader-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 100%;
+  min-height: 100%;
 }
 
 .ms-reader-wrap iframe {
@@ -851,20 +861,27 @@ button { font: inherit; }
 
 @keyframes ms-spin { to { transform: rotate(360deg); } }
 
-/* Reader Footer: timer + compact right-aligned "सबमिट करें" */
+/* Reader Footer: timer + compact Zoom controls + right-aligned "सबमिट करें" */
 .ms-reader-footer {
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 8px 12px;
+  gap: 8px;
+  padding: 7px 10px;
   background: var(--surface);
   border-top: 1px solid var(--border);
 }
 
+.ms-footer-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
 .ms-timer-pill {
-  padding: 5px 11px;
+  padding: 5px 10px;
   border-radius: 8px;
   background: var(--bg);
   border: 1px solid var(--border);
@@ -872,10 +889,92 @@ button { font: inherit; }
   font-size: 12.5px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ms-zoom-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+}
+
+.ms-zbtn {
+  min-width: 28px;
+  height: 27px;
+  padding: 0 7px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ms-zbtn:hover {
+  background: var(--surface-hover);
+  color: var(--cyan);
+}
+
+.ms-zbtn-pct {
+  min-width: 48px;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: #cbd5e1;
+}
+
+.ms-zoom-menu-wrap {
+  position: relative;
+}
+
+.ms-zoom-menu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 148px;
+  padding: 5px;
+  border-radius: 11px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 20;
+}
+
+.ms-zpreset {
+  width: 100%;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ms-zpreset:hover,
+.ms-zpreset.is-active {
+  background: var(--violet-soft);
+  color: var(--cyan);
 }
 
 .ms-submit-btn {
-  padding: 8px 16px;
+  flex-shrink: 0;
+  padding: 8px 14px;
   border-radius: 10px;
   border: none;
   background: linear-gradient(135deg, var(--violet), var(--cyan-dark));

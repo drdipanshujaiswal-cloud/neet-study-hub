@@ -1,6 +1,9 @@
-/* MedSutra Core — Reader, Annotate, Reload, Full Screen & Active Reading Timer
+/* MedSutra Core — Reader, Zoom, Annotate, Reload, Full Screen & Active Reading Timer
  * - Single-line reader bar: Back + title | Annotate, Reload, Full Screen
  * - Annotate toolbar: DRAW toggle, 5 color dots, Pen, Hi, ~2.2s non-saved Laser, Erase, Undo, Clear
+ * - Zoom: −, 100% (Fit Width + presets 125%/150%/200%), +, Ctrl/Cmd+Wheel, Ctrl/Cmd±/0, 2-finger pinch & pan
+ * - Zoom saved per itemId under localStorage["medsutra_zoom_v1"]
+ * - Annotations coordinate-locked inside #readerStage so strokes never drift on zoom, pan, or Reload
  * - Full Screen: requestFullscreen() + fixed inset-0 z-[9999] CSS fallback
  * - Active visible reading seconds timer (pauses when visibilitychange === 'hidden')
  * - Manual Submit ("सबमिट करें") triggers tracker save via callback
@@ -9,6 +12,10 @@
   'use strict';
 
   const ANN_PREFIX = 'medsutra_ann_v1:';
+  const ZOOM_KEY = 'medsutra_zoom_v1';
+  const MIN_ZOOM = 0.75;
+  const MAX_ZOOM = 3.0;
+  const ZOOM_STEP = 0.25;
   const LASER_LIFE_MS = 2200; // ~2.2s non-saved Laser trail
   const LOAD_TIMEOUT_MS = 3500;
 
@@ -27,9 +34,15 @@
     drawOn: true,
     tool: 'pen', // 'pen' | 'highlighter' | 'laser' | 'erase'
     color: '#22d3ee',
+    zoom: 1,
     strokes: [],
     activeStroke: null,
     activePointerId: null,
+    // Multi-touch pinch-to-zoom & two-finger pan state
+    touchPts: new Map(),
+    pinchStartDist: 0,
+    pinchStartZoom: 1,
+    pinchLastMid: null,
     laserPts: [],
     laserRaf: null,
     sessionSeconds: 0,
@@ -53,14 +66,83 @@
       undoBtn: document.getElementById('annUndoBtn'),
       clearBtn: document.getElementById('annClearBtn'),
       wrap: document.getElementById('readerWrap'),
+      stage: document.getElementById('readerStage'),
       iframe: document.getElementById('readerIframe'),
       canvas: document.getElementById('annotateCanvas'),
       laserCanvas: document.getElementById('laserCanvas'),
       loading: document.getElementById('readerLoading'),
       timerPill: document.getElementById('readerTimerPill'),
+      zoomOutBtn: document.getElementById('zoomOutBtn'),
+      zoomInBtn: document.getElementById('zoomInBtn'),
+      zoomResetBtn: document.getElementById('zoomResetBtn'),
+      zoomMenu: document.getElementById('zoomPresetsMenu'),
       submitBtn: document.getElementById('readerSubmitBtn'),
     };
     return els;
+  }
+
+  function clampZoom(z) {
+    return Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, Math.round(z * 100) / 100));
+  }
+
+  function loadZoom(id) {
+    if (!id) return 1;
+    try {
+      const map = JSON.parse(window.localStorage.getItem(ZOOM_KEY) || '{}');
+      const v = map && typeof map[id] === 'number' ? map[id] : 1;
+      return clampZoom(v);
+    } catch (_) {
+      return 1;
+    }
+  }
+
+  function saveZoom() {
+    if (!state.itemId) return;
+    try {
+      const map = JSON.parse(window.localStorage.getItem(ZOOM_KEY) || '{}') || {};
+      if (Math.abs(state.zoom - 1) < 0.005) delete map[state.itemId];
+      else map[state.itemId] = state.zoom;
+      window.localStorage.setItem(ZOOM_KEY, JSON.stringify(map));
+    } catch (_) {}
+  }
+
+  function applyZoom(nextZoom, anchorClientX, anchorClientY, persist) {
+    const e = getEls();
+    const prev = state.zoom;
+    const z = clampZoom(nextZoom);
+    state.zoom = z;
+
+    if (e.wrap && e.stage) {
+      const rect = e.wrap.getBoundingClientRect();
+      const fx = typeof anchorClientX === 'number' ? anchorClientX - rect.left : rect.width / 2;
+      const fy = typeof anchorClientY === 'number' ? anchorClientY - rect.top : rect.height / 2;
+      const relX = (e.wrap.scrollLeft + fx) / Math.max(1, e.stage.scrollWidth);
+      const relY = (e.wrap.scrollTop + fy) / Math.max(1, e.stage.scrollHeight);
+
+      const pct = `${Math.round(z * 100)}%`;
+      e.stage.style.width = pct;
+      e.stage.style.height = pct;
+
+      if (prev !== z && z > 1) {
+        e.wrap.scrollLeft = Math.max(0, relX * e.stage.scrollWidth - fx);
+        e.wrap.scrollTop = Math.max(0, relY * e.stage.scrollHeight - fy);
+      } else if (z <= 1) {
+        e.wrap.scrollLeft = 0;
+        e.wrap.scrollTop = 0;
+      }
+    }
+
+    if (e.zoomResetBtn) {
+      e.zoomResetBtn.textContent = `${Math.round(z * 100)}%`;
+    }
+    if (e.zoomMenu) {
+      e.zoomMenu.querySelectorAll('[data-zoom]').forEach((b) => {
+        const val = parseFloat(b.getAttribute('data-zoom'));
+        b.classList.toggle('is-active', Math.abs(val - z) < 0.01);
+      });
+    }
+    if (persist !== false) saveZoom();
+    window.requestAnimationFrame(redraw);
   }
 
   function fmtMMSS(sec) {
@@ -148,7 +230,8 @@
     ctx.fillStyle = stroke.color;
     ctx.lineCap = isHi ? 'butt' : 'round';
     ctx.lineJoin = 'round';
-    const baseW = isHi ? 16 : 2.8;
+    const scaleW = Math.max(0.9, Math.min(2.4, state.zoom));
+    const baseW = (isHi ? 16 : 2.8) * scaleW;
 
     if (pts.length === 1) {
       ctx.beginPath();
@@ -246,7 +329,8 @@
   }
 
   function eraseAt(nx, ny) {
-    const tolSq = 0.028 * 0.028;
+    const tol = 0.028 / Math.max(0.85, state.zoom * 0.8);
+    const tolSq = tol * tol;
     const prev = state.strokes.length;
     state.strokes = state.strokes.filter((s) =>
       !s.pts.some((pt) => (pt.x - nx) ** 2 + (pt.y - ny) ** 2 <= tolSq)
@@ -318,6 +402,14 @@
     } catch (_) {}
   }
 
+  function closeZoomMenu() {
+    const e = getEls();
+    if (e.zoomMenu && !e.zoomMenu.hidden) {
+      e.zoomMenu.hidden = true;
+      e.zoomResetBtn?.setAttribute('aria-expanded', 'false');
+    }
+  }
+
   function reload() {
     const e = getEls();
     if (!state.url) return;
@@ -325,7 +417,10 @@
     showLoading();
     e.iframe.src = 'about:blank';
     state.reloadTimer = window.setTimeout(() => {
-      if (state.open && state.url) e.iframe.src = state.url;
+      if (state.open && state.url) {
+        e.iframe.src = state.url;
+        applyZoom(state.zoom, undefined, undefined, false);
+      }
     }, 60);
   }
 
@@ -338,14 +433,18 @@
     state.sessionSeconds = 0;
     state.activeStroke = null;
     state.activePointerId = null;
+    state.touchPts.clear();
     state.strokes = loadStrokes(opts.itemId);
+    state.zoom = loadZoom(opts.itemId);
     onSubmitCb = typeof opts.onSubmit === 'function' ? opts.onSubmit : null;
 
     e.title.textContent = opts.title || 'Reader';
     e.modal.hidden = false;
     document.body.style.overflow = 'hidden';
+    closeZoomMenu();
     syncToolbar();
     syncFullscreen();
+    applyZoom(state.zoom, undefined, undefined, false);
     showLoading();
     e.iframe.src = opts.url;
     startTimer();
@@ -356,6 +455,7 @@
     const e = getEls();
     if (!state.open) return;
     if (state.isFullscreen) exitFs();
+    closeZoomMenu();
     stopTimer();
     clearTimeout(state.loadTimer);
     clearTimeout(state.reloadTimer);
@@ -364,6 +464,7 @@
       state.laserRaf = null;
     }
     state.laserPts = [];
+    state.touchPts.clear();
     state.open = false;
     state.activeStroke = null;
     state.activePointerId = null;
@@ -371,6 +472,16 @@
     e.loading.hidden = true;
     e.modal.hidden = true;
     document.body.style.overflow = '';
+  }
+
+  function twoFingerMetrics() {
+    const arr = Array.from(state.touchPts.values());
+    const dx = arr[1].x - arr[0].x;
+    const dy = arr[1].y - arr[0].y;
+    return {
+      dist: Math.max(10, Math.hypot(dx, dy)),
+      mid: { x: (arr[0].x + arr[1].x) / 2, y: (arr[0].y + arr[1].y) / 2 },
+    };
   }
 
   function bind() {
@@ -419,7 +530,44 @@
       if (e.iframe.src && e.iframe.src !== 'about:blank') hideLoading();
     });
 
-    // Manual Submit ("सबमिट करें") -> save, exit fullscreen, close reader, trigger callback
+    // Zoom Buttons & Presets Popover
+    e.zoomOutBtn?.addEventListener('click', () => {
+      closeZoomMenu();
+      applyZoom(state.zoom - ZOOM_STEP);
+    });
+    e.zoomInBtn?.addEventListener('click', () => {
+      closeZoomMenu();
+      applyZoom(state.zoom + ZOOM_STEP);
+    });
+    e.zoomResetBtn?.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      const willOpen = e.zoomMenu.hidden;
+      e.zoomMenu.hidden = !willOpen;
+      e.zoomResetBtn.setAttribute('aria-expanded', String(willOpen));
+    });
+    e.zoomMenu?.querySelectorAll('[data-zoom]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const val = parseFloat(btn.getAttribute('data-zoom')) || 1;
+        applyZoom(val);
+        closeZoomMenu();
+      })
+    );
+    document.addEventListener('click', (ev) => {
+      if (!e.zoomMenu || e.zoomMenu.hidden) return;
+      if (!e.zoomMenu.contains(ev.target) && ev.target !== e.zoomResetBtn) {
+        closeZoomMenu();
+      }
+    });
+
+    // Desktop Ctrl/Cmd + Wheel Zoom
+    e.wrap?.addEventListener('wheel', (ev) => {
+      if (!state.open || !(ev.ctrlKey || ev.metaKey)) return;
+      ev.preventDefault();
+      const delta = ev.deltaY < 0 ? 0.15 : -0.15;
+      applyZoom(state.zoom + delta, ev.clientX, ev.clientY);
+    }, { passive: false });
+
+    // Manual Submit ("सबमिट करें")
     e.submitBtn.addEventListener('click', () => {
       const payload = {
         itemId: state.itemId,
@@ -432,10 +580,28 @@
       if (cb) cb(payload);
     });
 
-    // Pointer Events (S Pen, Touch, Mouse)
+    // Pointer Events (S Pen / Touch drawing + 2-finger pinch-to-zoom & pan)
     e.canvas.addEventListener('pointerdown', (ev) => {
-      if (!state.annotateOpen || !state.drawOn || state.activePointerId !== null) return;
+      if (!state.annotateOpen || !state.drawOn) return;
       ev.preventDefault();
+
+      if (ev.pointerType === 'touch') {
+        state.touchPts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+        if (state.touchPts.size === 2) {
+          // Cancel single-finger accidental stroke when entering 2-finger pinch/pan
+          state.activeStroke = null;
+          state.activePointerId = null;
+          const m = twoFingerMetrics();
+          state.pinchStartDist = m.dist;
+          state.pinchStartZoom = state.zoom;
+          state.pinchLastMid = m.mid;
+          redraw();
+          return;
+        }
+        if (state.touchPts.size > 2) return;
+      }
+
+      if (state.activePointerId !== null) return;
       state.activePointerId = ev.pointerId;
       try { e.canvas.setPointerCapture(ev.pointerId); } catch (_) {}
       const pt = normPt(ev);
@@ -453,6 +619,22 @@
     });
 
     e.canvas.addEventListener('pointermove', (ev) => {
+      if (ev.pointerType === 'touch' && state.touchPts.has(ev.pointerId)) {
+        state.touchPts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+        if (state.touchPts.size === 2 && state.pinchStartDist > 0) {
+          ev.preventDefault();
+          const m = twoFingerMetrics();
+          const ratio = m.dist / state.pinchStartDist;
+          applyZoom(state.pinchStartZoom * ratio, m.mid.x, m.mid.y);
+          if (state.pinchLastMid) {
+            e.wrap.scrollLeft -= m.mid.x - state.pinchLastMid.x;
+            e.wrap.scrollTop -= m.mid.y - state.pinchLastMid.y;
+          }
+          state.pinchLastMid = m.mid;
+          return;
+        }
+      }
+
       if (state.activePointerId !== ev.pointerId || !state.activeStroke) return;
       ev.preventDefault();
       const pt = normPt(ev);
@@ -465,6 +647,13 @@
     });
 
     function endPtr(ev) {
+      if (ev.pointerType === 'touch') {
+        state.touchPts.delete(ev.pointerId);
+        if (state.touchPts.size < 2) {
+          state.pinchStartDist = 0;
+          state.pinchLastMid = null;
+        }
+      }
       if (state.activePointerId !== ev.pointerId) return;
       try { e.canvas.releasePointerCapture(ev.pointerId); } catch (_) {}
       const s = state.activeStroke;
@@ -501,28 +690,50 @@
 
     window.addEventListener('resize', redraw);
     window.addEventListener('keydown', (ev) => {
-      if (ev.key !== 'Escape' || !state.open) return;
-      if (state.isFullscreen) {
+      if (!state.open) return;
+      if ((ev.ctrlKey || ev.metaKey) && (ev.key === '+' || ev.key === '=')) {
         ev.preventDefault();
-        exitFs();
-      } else {
-        closeReader();
+        applyZoom(state.zoom + ZOOM_STEP);
+        return;
+      }
+      if ((ev.ctrlKey || ev.metaKey) && ev.key === '-') {
+        ev.preventDefault();
+        applyZoom(state.zoom - ZOOM_STEP);
+        return;
+      }
+      if ((ev.ctrlKey || ev.metaKey) && ev.key === '0') {
+        ev.preventDefault();
+        applyZoom(1);
+        return;
+      }
+      if (ev.key === 'Escape') {
+        if (e.zoomMenu && !e.zoomMenu.hidden) {
+          ev.preventDefault();
+          closeZoomMenu();
+        } else if (state.isFullscreen) {
+          ev.preventDefault();
+          exitFs();
+        } else {
+          closeReader();
+        }
       }
     }, true);
 
-    if (typeof ResizeObserver === 'function' && e.wrap) {
+    if (typeof ResizeObserver === 'function' && e.stage) {
       state.resizeObs = new ResizeObserver(redraw);
-      state.resizeObs.observe(e.wrap);
+      state.resizeObs.observe(e.stage);
     }
   }
 
   window.MEDSUTRA_READER = {
     open: function (opts) { bind(); openReader(opts); },
     close: closeReader,
+    setZoom: function (z) { applyZoom(z); },
     getState: function () {
       return {
         open: state.open,
         itemId: state.itemId,
+        zoom: state.zoom,
         isFullscreen: state.isFullscreen,
         annotateOpen: state.annotateOpen,
         sessionSeconds: state.sessionSeconds,

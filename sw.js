@@ -1,14 +1,14 @@
-/* MedSutra Core — Offline-First Service Worker v10 (evicts all legacy caches) */
-const CACHE_NAME = 'medsutra-core-v10';
+/* MedSutra Core — Offline-First Service Worker v11 (evicts all legacy caches) */
+const CACHE_NAME = 'medsutra-core-v11';
 
 const PRECACHE_URLS = [
   './',
   './index.html',
-  './hub.css?v=10',
-  './pdf_viewer.js?v=10',
-  './hub.js?v=10',
-  './chapter_runtime.js?v=10',
-  './catalog.json?v=10',
+  './hub.css?v=11',
+  './pdf_viewer.js?v=11',
+  './hub.js?v=11',
+  './chapter_runtime.js?v=11',
+  './catalog.json?v=11',
   './manifest.json',
   './assets/favicon.svg',
   './assets/icon_192.png',
