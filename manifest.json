@@ -1,14 +1,14 @@
 {
-  "name": "NEET Study Hub",
-  "short_name": "NEET Hub",
-  "description": "Offline-ready study hub for CCH, NEET, and MBBS with chapter previews, CBT tests, SonicBook audio, localStorage progress tracking, and hi-IN/en-IN TTS.",
+  "name": "MedSutra Core",
+  "short_name": "MedSutra",
+  "description": "MedSutra Core — Midnight Indigo offline-ready study hub for CCH, NEET, and MBBS with Annotate, active reading timer, and manual Submit tracker.",
   "lang": "hi-IN",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#070d10",
-  "theme_color": "#070d10",
+  "background_color": "#06060d",
+  "theme_color": "#06060d",
   "icons": [
     {
       "src": "./assets/icon_192.png",

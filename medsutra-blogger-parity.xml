@@ -1,0 +1,2129 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:js='false' lang='hi' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta charset='UTF-8'/>
+  <meta content='width=device-width, initial-scale=1.0, viewport-fit=cover' name='viewport'/>
+  <meta content='#06060d' name='theme-color'/>
+  <title>MedSutra Core</title>
+  <b:skin><![CDATA[
+/* MedSutra Core — Midnight Indigo (#06060d) with Violet & Cyan Accents */
+:root {
+  --bg: #06060d;
+  --surface: #0c0d1b;
+  --surface-2: #121428;
+  --surface-hover: #181a33;
+  --border: #1e2140;
+  --border-strong: #2c315a;
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --dim: #64748b;
+  --violet: #8b5cf6;
+  --violet-soft: rgba(139, 92, 246, 0.16);
+  --cyan: #22d3ee;
+  --cyan-dark: #0891b2;
+  --cyan-soft: rgba(34, 211, 238, 0.14);
+  --rose: #fb7185;
+  --amber: #fbbf24;
+  --nav-h: 64px;
+  --radius: 15px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Devanagari", "Kohinoor Devanagari", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font: inherit; }
+[hidden] { display: none !important; }
+
+/* Strict Top Bar: logo + MedSutra Core + Resume */
+.ms-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(6, 6, 13, 0.9);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.ms-topbar-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 11px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ms-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ms-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  flex-shrink: 0;
+}
+
+.ms-brand-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.ms-resume-btn {
+  flex-shrink: 0;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 211, 238, 0.38);
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(34, 211, 238, 0.22));
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.ms-resume-btn:hover {
+  border-color: var(--cyan);
+  transform: translateY(-1px);
+}
+
+/* Main Workspace */
+.ms-main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 16px calc(var(--nav-h) + 34px);
+}
+
+.ms-view {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Marks Tracker Card */
+.ms-marks-card {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.14), rgba(34, 211, 238, 0.08));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ms-marks-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 3px;
+}
+
+.ms-marks-value {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.ms-marks-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.ms-marks-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--violet-soft);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  color: #ddd6fe;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Headings */
+.ms-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 2px 2px -4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Home Track Cards */
+.ms-tracks-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ms-track-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+}
+
+.ms-track-card:hover {
+  border-color: var(--violet);
+  background: var(--surface-hover);
+  transform: translateY(-1px);
+}
+
+.ms-track-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.ms-track-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--violet-soft);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  color: #c4b5fd;
+}
+
+.ms-track-icon.is-cyan {
+  background: var(--cyan-soft);
+  border-color: rgba(34, 211, 238, 0.35);
+  color: var(--cyan);
+}
+
+.ms-track-title {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.ms-track-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.ms-chevron {
+  color: var(--dim);
+  flex-shrink: 0;
+}
+
+/* NEET 6 Section Chips */
+.ms-sec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ms-sec-chip {
+  padding: 10px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+
+.ms-sec-chip:hover {
+  border-color: var(--violet);
+  color: var(--ink);
+}
+
+.ms-sec-chip.is-active {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(34, 211, 238, 0.2));
+  border-color: var(--cyan);
+  color: #fff;
+}
+
+/* Chapter Rows */
+.ms-chapter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.ms-chapter-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.ms-chapter-row:hover {
+  border-color: var(--cyan);
+  background: var(--surface-hover);
+}
+
+.ms-ch-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.ms-ch-code {
+  min-width: 52px;
+  height: 40px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--violet-soft);
+  border: 1px solid rgba(139, 92, 246, 0.32);
+  color: #ddd6fe;
+  font-size: 12.5px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.ms-ch-info { min-width: 0; }
+
+.ms-ch-title {
+  font-size: 15.5px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.ms-ch-meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ms-ch-meta strong {
+  color: var(--cyan);
+}
+
+/* Chapter Detail Back Row + "क्लास नोट्स" Folder */
+.ms-inline-back {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ms-inline-back:hover {
+  border-color: var(--cyan);
+}
+
+.ms-chapter-banner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+
+.ms-chapter-banner h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.ms-chapter-banner-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ms-badge-cyan {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--cyan-soft);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  color: var(--cyan);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.ms-badge-violet {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--violet-soft);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  color: #ddd6fe;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+/* Openable "क्लास नोट्स" Folder */
+.ms-folder {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.ms-folder-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border: none;
+  background: var(--surface-2);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+}
+
+.ms-folder-head:hover {
+  background: var(--surface-hover);
+}
+
+.ms-folder-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ms-folder-title {
+  font-size: 15.5px;
+  font-weight: 800;
+}
+
+.ms-folder-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ms-folder-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  border-top: 1px solid var(--border);
+}
+
+.ms-item-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.ms-item-row:hover {
+  border-color: var(--violet);
+  background: var(--surface-2);
+}
+
+.ms-item-main { min-width: 0; flex: 1; }
+
+.ms-item-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ms-item-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.ms-item-right {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  font-size: 11.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ms-item-count {
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+.ms-item-count.is-zero {
+  color: var(--dim);
+  font-weight: 600;
+}
+
+.ms-type-pill {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--violet-soft);
+  color: #c4b5fd;
+  margin-right: 6px;
+}
+
+.ms-type-pill.is-pdf {
+  background: var(--cyan-soft);
+  color: var(--cyan);
+}
+
+.ms-type-pill.is-lecture {
+  background: rgba(251, 113, 133, 0.16);
+  color: var(--rose);
+}
+
+.ms-empty {
+  padding: 28px 18px;
+  text-align: center;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  font-size: 13.5px;
+}
+
+/* Fixed Bottom Bar: ONLY 4 tabs (Home | CCH | NEET | MBBS) */
+.ms-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: rgba(6, 6, 13, 0.95);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.ms-bottom-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: var(--nav-h);
+}
+
+.ms-nav-btn {
+  position: relative;
+  border: none;
+  background: transparent;
+  color: var(--dim);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ms-nav-btn.is-active {
+  color: var(--cyan);
+}
+
+.ms-nav-ind {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, var(--violet), var(--cyan));
+  transition: width 0.18s ease;
+}
+
+.ms-nav-btn.is-active .ms-nav-ind {
+  width: 40px;
+}
+
+/* Reader Overlay */
+.ms-reader-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  padding: 12px;
+  background: rgba(3, 3, 8, 0.88);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ms-reader-backdrop.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  padding: 0 !important;
+  background: var(--bg);
+}
+
+.ms-reader-shell {
+  width: 100%;
+  max-width: 1080px;
+  height: min(93vh, 93dvh);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+}
+
+.ms-reader-backdrop.is-fullscreen .ms-reader-shell {
+  max-width: none;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  border: none;
+  border-radius: 0;
+}
+
+.ms-reader-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  min-height: 50px;
+}
+
+.ms-reader-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.ms-reader-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 750;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ms-reader-right {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.ms-rbtn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 33px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ms-rbtn:hover {
+  border-color: var(--cyan);
+}
+
+.ms-rbtn.is-active {
+  background: var(--violet-soft);
+  border-color: var(--violet);
+  color: #e9d5ff;
+}
+
+.ms-rbtn-accent {
+  background: linear-gradient(135deg, var(--violet), var(--cyan-dark));
+  border-color: transparent;
+  color: #fff;
+}
+
+/* Annotate Toolbar */
+.ms-ann-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  background: #090a16;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.ms-abtn {
+  flex-shrink: 0;
+  height: 29px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ms-abtn.is-active {
+  background: var(--cyan-soft);
+  border-color: var(--cyan);
+  color: #cffafe;
+}
+
+.ms-abtn-draw.is-active {
+  background: var(--cyan-dark);
+  border-color: var(--cyan);
+  color: #fff;
+}
+
+.ms-abtn-clear {
+  color: #fda4af;
+  border-color: rgba(251, 113, 133, 0.35);
+}
+
+.ms-color-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.ms-cdot {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.ms-cdot.is-active {
+  border-color: #fff;
+  transform: scale(1.12);
+}
+
+/* Reader Stage */
+.ms-reader-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  background: #04040a;
+}
+
+.ms-reader-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #080914;
+}
+
+.ms-ann-canvas,
+.ms-laser-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  touch-action: auto;
+}
+
+.ms-ann-canvas.is-drawing {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.ms-reader-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(6, 6, 13, 0.88);
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.ms-spinner {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 3px solid rgba(139, 92, 246, 0.25);
+  border-top-color: var(--cyan);
+  animation: ms-spin 0.8s linear infinite;
+}
+
+@keyframes ms-spin { to { transform: rotate(360deg); } }
+
+/* Reader Footer: timer + compact right-aligned "सबमिट करें" */
+.ms-reader-footer {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.ms-timer-pill {
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--cyan);
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ms-submit-btn {
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, var(--violet), var(--cyan-dark));
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.ms-submit-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.95;
+}
+
+/* Fullscreen Congratulations Overlay */
+.ms-congrats {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(6, 6, 13, 0.94);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.ms-congrats-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 30px 24px;
+  border-radius: 20px;
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  background: linear-gradient(160deg, #0e1026, #080914);
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.ms-congrats-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--cyan-soft);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  color: var(--cyan);
+  font-size: 11.5px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.ms-congrats-card h2 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.ms-congrats-card p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.ms-congrats-meta {
+  font-size: 13px;
+  color: #ddd6fe;
+  margin-bottom: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ms-congrats-btn {
+  width: 100%;
+  padding: 12px 16px;
+}
+
+@media (min-width: 680px) {
+  .ms-tracks-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ms-track-card { flex-direction: column; align-items: flex-start; min-height: 146px; }
+  .ms-track-card .ms-chevron { align-self: flex-end; margin-top: auto; }
+}
+
+@media (max-width: 560px) {
+  .ms-sec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ms-reader-backdrop { padding: 0; }
+  .ms-reader-shell { max-width: none; width: 100vw; height: 100dvh; border: none; border-radius: 0; }
+  .ms-reader-bar { padding: 7px 8px; gap: 6px; }
+  .ms-rbtn { padding: 0 8px; font-size: 11.5px; height: 31px; }
+  .ms-reader-title { font-size: 12.5px; }
+}
+
+  ]]></b:skin>
+</head>
+<body>
+  <b:section id='main' showaddelement='no'/>
+  <!-- Strict Top Bar: ONLY logo + "MedSutra Core" + "Resume" -->
+  <header class="ms-topbar">
+    <div class="ms-topbar-inner">
+      <div class="ms-brand">
+        <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0d1f'/%3E%3Cpath d='M16 44V20l16 14 16-14v24' fill='none' stroke='%2322d3ee' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" alt="MedSutra Core" width="32" height="32" class="ms-logo"/>
+        <h1 class="ms-brand-title">MedSutra Core</h1>
+      </div>
+      <button id="resumeTopBtn" class="ms-resume-btn" type="button">Resume</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="ms-main">
+    <div id="appView" class="ms-view" aria-live="polite">
+      <div class="ms-empty">लोड हो रहा है...</div>
+    </div>
+  </main>
+
+  <!-- Fixed Bottom Bar: ONLY 4 tabs (Home | CCH | NEET | MBBS) -->
+  <nav class="ms-bottom-nav" aria-label="Tracks navigation">
+    <div class="ms-bottom-inner">
+      <button class="ms-nav-btn is-active" type="button" data-nav="home">
+        <span class="ms-nav-ind"></span>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9.5"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="ms-nav-btn" type="button" data-nav="cch">
+        <span class="ms-nav-ind"></span>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 3v6c0 5-3.4 9.5-7 11-3.6-1.5-7-6-7-11V5l7-3z"/><path d="M12 8v6M9 11h6"/></svg>
+        <span>CCH</span>
+      </button>
+      <button class="ms-nav-btn" type="button" data-nav="neet">
+        <span class="ms-nav-ind"></span>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c0 5 10 5 10 10s-10 5-10 10"/><path d="M17 3c0 5-10 5-10 10s10 5 10 10"/><path d="M8.5 7h7M8.5 17h7M7.2 12h9.6"/></svg>
+        <span>NEET</span>
+      </button>
+      <button class="ms-nav-btn" type="button" data-nav="mbbs">
+        <span class="ms-nav-ind"></span>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 008 0V3"/><path d="M10 13v2a5 5 0 0010 0v-2"/><circle cx="20" cy="11" r="2"/></svg>
+        <span>MBBS</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Single-Line Reader + Annotate + Reload + Full Screen + Manual Submit -->
+  <div id="readerModal" class="ms-reader-backdrop" hidden='hidden' role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div id="readerShell" class="ms-reader-shell">
+      <div class="ms-reader-bar">
+        <div class="ms-reader-left">
+          <button id="readerBackBtn" class="ms-rbtn" type="button" aria-label="Back">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            <span>Back</span>
+          </button>
+          <h2 id="readerTitle" class="ms-reader-title">Reader</h2>
+        </div>
+        <div class="ms-reader-right">
+          <button id="readerAnnotateBtn" class="ms-rbtn" type="button" aria-pressed="false">Annotate</button>
+          <button id="readerReloadBtn" class="ms-rbtn" type="button">Reload</button>
+          <button id="readerFullscreenBtn" class="ms-rbtn ms-rbtn-accent" type="button" aria-pressed="false">Full Screen</button>
+        </div>
+      </div>
+
+      <!-- Annotate Toolbar: DRAW toggle, 5 color dots, Pen, Hi, Laser (~2.2s), Erase, Undo, Clear -->
+      <div id="annotateToolbar" class="ms-ann-bar" hidden='hidden' role="toolbar" aria-label="Annotate tools">
+        <button id="drawToggleBtn" class="ms-abtn ms-abtn-draw is-active" type="button" aria-pressed="true">DRAW</button>
+        <div class="ms-color-row" role="group" aria-label="Ink colors">
+          <button class="ms-cdot is-active" type="button" data-color="#22d3ee" style="background:#22d3ee" aria-label="Cyan"></button>
+          <button class="ms-cdot" type="button" data-color="#a78bfa" style="background:#a78bfa" aria-label="Violet"></button>
+          <button class="ms-cdot" type="button" data-color="#fb7185" style="background:#fb7185" aria-label="Rose"></button>
+          <button class="ms-cdot" type="button" data-color="#fbbf24" style="background:#fbbf24" aria-label="Amber"></button>
+          <button class="ms-cdot" type="button" data-color="#f8fafc" style="background:#f8fafc" aria-label="White"></button>
+        </div>
+        <button class="ms-abtn is-active" type="button" data-tool="pen">Pen</button>
+        <button class="ms-abtn" type="button" data-tool="highlighter">Hi</button>
+        <button class="ms-abtn" type="button" data-tool="laser">Laser</button>
+        <button class="ms-abtn" type="button" data-tool="erase">Erase</button>
+        <button id="annUndoBtn" class="ms-abtn" type="button">Undo</button>
+        <button id="annClearBtn" class="ms-abtn ms-abtn-clear" type="button">Clear</button>
+      </div>
+
+      <!-- Reader Stage -->
+      <div id="readerWrap" class="ms-reader-wrap">
+        <iframe id="readerIframe" title="MedSutra Reader" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen='allowfullscreen' loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <canvas id="annotateCanvas" class="ms-ann-canvas" aria-label="Annotation layer"></canvas>
+        <canvas id="laserCanvas" class="ms-laser-canvas" aria-hidden="true"></canvas>
+        <div id="readerLoading" class="ms-reader-loading" hidden='hidden'>
+          <div class="ms-spinner" aria-hidden="true"></div>
+          <span>लोड हो रहा है...</span>
+        </div>
+      </div>
+
+      <!-- Reader Footer: visible reading timer + compact right-aligned "सबमिट करें" -->
+      <div class="ms-reader-footer">
+        <div class="ms-timer-pill" id="readerTimerPill">00:00</div>
+        <button id="readerSubmitBtn" class="ms-submit-btn" type="button">सबमिट करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Congratulations Overlay -->
+  <div id="congratsOverlay" class="ms-congrats" hidden='hidden' role="dialog" aria-modal="true" aria-labelledby="congratsTitle">
+    <div class="ms-congrats-card">
+      <div class="ms-congrats-badge">अध्याय पूर्ण</div>
+      <h2 id="congratsTitle">बधाई हो! 🎉</h2>
+      <p id="congratsBody">आपने इस अध्याय के सभी आइटम पूरे कर लिए हैं।</p>
+      <div id="congratsMeta" class="ms-congrats-meta"></div>
+      <button id="congratsCloseBtn" class="ms-submit-btn ms-congrats-btn" type="button">वापस लौटें</button>
+    </div>
+  </div>
+  <script type='text/javascript'>//<![CDATA[
+window.__MEDSUTRA_CATALOG__ = {"version": 10, "appName": "MedSutra Core", "defaultNeetSection": "phy11", "neetSections": [{"id": "phy11", "label": "भौतिकी 11", "maxMarks": 90}, {"id": "chem11", "label": "रसायन विज्ञान 11", "maxMarks": 90}, {"id": "bio11", "label": "जीव विज्ञान 11", "maxMarks": 180}, {"id": "phy12", "label": "भौतिकी 12", "maxMarks": 90}, {"id": "chem12", "label": "रसायन विज्ञान 12", "maxMarks": 90}, {"id": "bio12", "label": "जीव विज्ञान 12", "maxMarks": 180}], "tracks": {"cch": {"id": "cch", "title": "CCH", "subtitle": "Basic Life Sciences", "chapters": [{"id": "cch-449", "code": "449", "title": "Human Anatomy and Physiology", "subtitle": "Basic Life Sciences", "items": [{"id": "cch-449-linelens", "title": "LineLens", "subtitle": "Line-by-line Notes", "type": "tool", "url": "./Chapters/cch_01_human_anatomy_and_physiology/ncert_flow.html"}, {"id": "cch-449-memokey", "title": "MemoKey", "subtitle": "Revision Cards", "type": "tool", "url": "./Chapters/cch_01_human_anatomy_and_physiology/memokey_flow.html"}, {"id": "cch-449-sonicbook", "title": "SonicBook", "subtitle": "Audio Guide", "type": "tool", "url": "./Chapters/cch_01_human_anatomy_and_physiology/chapter_sonic_book.html"}, {"id": "cch-449-lecture", "title": "Human Anatomy and Physiology", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/RVhl3r012SU"}]}]}, "neet": {"id": "neet", "title": "NEET", "subtitle": "720 अंक लक्ष्य • 6 अनुभाग", "chapters": [{"id": "neet-bio-01", "section": "bio11", "code": "CH01", "title": "जीव जगत", "subtitle": "The Living World", "items": [{"id": "neet-bio-01-biocode", "title": "BioCode", "subtitle": "Concept Notes", "type": "tool", "url": "./Chapters/01_jeev_jagat/bio_hack_flow.html"}, {"id": "neet-bio-01-sonicbook", "title": "SonicBook", "subtitle": "Audio Guide", "type": "tool", "url": "./Chapters/01_jeev_jagat/chapter_sonic_book.html"}, {"id": "neet-bio-01-examarena", "title": "ExamArena", "subtitle": "Practice Test", "type": "tool", "url": "./Chapters/01_jeev_jagat/cbt_flow.html"}, {"id": "neet-bio-01-linelens", "title": "LineLens", "subtitle": "NCERT Line-by-Line", "type": "tool", "url": "./Chapters/01_jeev_jagat/ncert_flow.html"}, {"id": "neet-bio-01-memokey", "title": "MemoKey", "subtitle": "Revision Cards", "type": "tool", "url": "./Chapters/01_jeev_jagat/memokey_flow.html"}, {"id": "neet-bio-01-pyqvault", "title": "PYQVault", "subtitle": "PYQ Bank", "type": "tool", "url": "./Chapters/01_jeev_jagat/pyq_vault.html"}, {"id": "neet-bio-01-ncertvault", "title": "NcertVault", "subtitle": "NCERT PDF", "type": "pdf", "url": "https://drive.google.com/file/d/1ni0JSvOzHLNy4-wp_rVwsqjK5frbYFN5/preview"}, {"id": "neet-bio-01-notecraft", "title": "NoteCraft", "subtitle": "Class Notes PDF", "type": "pdf", "url": "https://drive.google.com/file/d/1Tg2AI_WH2Dp42HWTF9ovi9N8_udJlsS4/preview"}, {"id": "neet-bio-01-biocodesol", "title": "BioCodeSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1l3F9RdntkEDZQhnlx7LL-QQtheWQ6ZLS/preview"}, {"id": "neet-bio-01-examarenasol", "title": "ExamArenaSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1x_8yDKd3c83bB6bwXFo1Q-Cfvnl4eQRF/preview"}, {"id": "neet-bio-01-pyqvaultsol", "title": "PYQVaultSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1aNtQIFNyDOSgHDcSNlpYWT6ZHMjLjAyz/preview"}, {"id": "neet-bio-01-lec-lbl", "title": "NCERT Line by Line", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/Ob7phHg4Tu0"}, {"id": "neet-bio-01-lec-podcast", "title": "Podcast", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/-f-a0XgN5bY"}, {"id": "neet-bio-01-lec-oneshot", "title": "One Shot", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/KMsANhsyFKU"}]}, {"id": "neet-bio-02", "section": "bio11", "code": "CH02", "title": "जीव जगत का वर्गीकरण", "subtitle": "Biological Classification", "items": [{"id": "neet-bio-02-biocode", "title": "BioCode", "subtitle": "Concept Notes", "type": "tool", "url": "./Chapters/02_jeev_jagat_ka_vargikaran/bio_hack_flow.html"}, {"id": "neet-bio-02-sonicbook", "title": "SonicBook", "subtitle": "Audio Guide", "type": "tool", "url": "./Chapters/02_jeev_jagat_ka_vargikaran/chapter_sonic_book.html"}, {"id": "neet-bio-02-examarena", "title": "ExamArena", "subtitle": "Practice Test", "type": "tool", "url": "./Chapters/02_jeev_jagat_ka_vargikaran/cbt_flow.html"}, {"id": "neet-bio-02-linelens", "title": "LineLens", "subtitle": "NCERT Line-by-Line", "type": "tool", "url": "./Chapters/02_jeev_jagat_ka_vargikaran/ncert_flow.html"}, {"id": "neet-bio-02-memokey", "title": "MemoKey", "subtitle": "Revision Cards", "type": "tool", "url": "./Chapters/02_jeev_jagat_ka_vargikaran/memokey_flow.html"}, {"id": "neet-bio-02-pyqvault", "title": "PYQVault", "subtitle": "PYQ Bank", "type": "tool", "url": "./Chapters/02_jeev_jagat_ka_vargikaran/pyq_vault.html"}, {"id": "neet-bio-02-ncertvault", "title": "NcertVault", "subtitle": "NCERT PDF", "type": "pdf", "url": "https://drive.google.com/file/d/1Lu0nWOBMlLFjifaB0IIQIdM_ckZeqxVy/preview"}, {"id": "neet-bio-02-notecraft", "title": "NoteCraft", "subtitle": "Class Notes PDF", "type": "pdf", "url": "https://drive.google.com/file/d/18b6nTAtvMuKVvq2f8bCJzWgxTzwqUzil/preview"}, {"id": "neet-bio-02-biocodesol", "title": "BioCodeSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1TUwF_W47QO3ZAlDOKzanMRIPW7B0UIRt/preview"}, {"id": "neet-bio-02-examarenasol", "title": "ExamArenaSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1ulOFkXgSpsf-WHitZXlYCjt8zb635rk9/preview"}, {"id": "neet-bio-02-pyqvaultsol", "title": "PYQVaultSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1400C9M0L-AuwwVC5DtZEeqk5mJgvFSA3/preview"}, {"id": "neet-bio-02-lec-lbl", "title": "NCERT Line by Line", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/jemg21wH9vk"}, {"id": "neet-bio-02-lec-podcast", "title": "Podcast", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/bQ4WIHMx3AI"}, {"id": "neet-bio-02-lec-oneshot", "title": "One Shot", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/TBKhPo7rcoY"}]}, {"id": "neet-bio-03", "section": "bio11", "code": "CH03", "title": "वनस्पति जगत", "subtitle": "Plant Kingdom", "items": [{"id": "neet-bio-03-biocode", "title": "BioCode", "subtitle": "Concept Notes", "type": "tool", "url": "./Chapters/03_vanaspati_jagat/bio_hack_flow.html"}, {"id": "neet-bio-03-sonicbook", "title": "SonicBook", "subtitle": "Audio Guide", "type": "tool", "url": "./Chapters/03_vanaspati_jagat/chapter_sonic_book.html"}, {"id": "neet-bio-03-examarena", "title": "ExamArena", "subtitle": "Practice Test", "type": "tool", "url": "./Chapters/03_vanaspati_jagat/cbt_flow.html"}, {"id": "neet-bio-03-linelens", "title": "LineLens", "subtitle": "NCERT Line-by-Line", "type": "tool", "url": "./Chapters/03_vanaspati_jagat/ncert_flow.html"}, {"id": "neet-bio-03-memokey", "title": "MemoKey", "subtitle": "Revision Cards", "type": "tool", "url": "./Chapters/03_vanaspati_jagat/memokey_flow.html"}, {"id": "neet-bio-03-pyqvault", "title": "PYQVault", "subtitle": "PYQ Bank", "type": "tool", "url": "./Chapters/03_vanaspati_jagat/pyq_vault.html"}, {"id": "neet-bio-03-ncertvault", "title": "NcertVault", "subtitle": "NCERT PDF", "type": "pdf", "url": "https://drive.google.com/file/d/1nYtyXEKBgLhgnGOq_BqzRXbHkVvEabR3/preview"}, {"id": "neet-bio-03-notecraft", "title": "NoteCraft", "subtitle": "Class Notes PDF", "type": "pdf", "url": "https://drive.google.com/file/d/1JfdFENEkXvTnCjmweYMl3TmHnQrQ_NlY/preview"}, {"id": "neet-bio-03-biocodesol", "title": "BioCodeSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1CvF_Py1M2p28xE72kdlXATNZiXjPK_Ws/preview"}, {"id": "neet-bio-03-examarenasol", "title": "ExamArenaSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1HIg4QqyTKoA0jmNCYN_vF18sLU2BzEEA/preview"}, {"id": "neet-bio-03-pyqvaultsol", "title": "PYQVaultSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1hKRQMkIvb5KHrsiyhbR-m2Vl28Ps9R7i/preview"}, {"id": "neet-bio-03-lec-lbl", "title": "NCERT Line by Line", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/-DF8zl2SqPU"}, {"id": "neet-bio-03-lec-podcast", "title": "Podcast", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/TUHQ6nYz_is"}, {"id": "neet-bio-03-lec-oneshot", "title": "One Shot", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/QXITSKxpxqA"}]}, {"id": "neet-bio-04", "section": "bio11", "code": "CH04", "title": "प्राणी जगत", "subtitle": "Animal Kingdom", "items": [{"id": "neet-bio-04-biocode", "title": "BioCode", "subtitle": "Concept Notes", "type": "tool", "url": "./Chapters/04_prani_jagat/bio_hack_flow.html"}, {"id": "neet-bio-04-sonicbook", "title": "SonicBook", "subtitle": "Audio Guide", "type": "tool", "url": "./Chapters/04_prani_jagat/chapter_sonic_book.html"}, {"id": "neet-bio-04-examarena", "title": "ExamArena", "subtitle": "Practice Test", "type": "tool", "url": "./Chapters/04_prani_jagat/cbt_flow.html"}, {"id": "neet-bio-04-linelens", "title": "LineLens", "subtitle": "NCERT Line-by-Line", "type": "tool", "url": "./Chapters/04_prani_jagat/ncert_flow.html"}, {"id": "neet-bio-04-memokey", "title": "MemoKey", "subtitle": "Revision Cards", "type": "tool", "url": "./Chapters/04_prani_jagat/memokey_flow.html"}, {"id": "neet-bio-04-pyqvault", "title": "PYQVault", "subtitle": "PYQ Bank", "type": "tool", "url": "./Chapters/04_prani_jagat/pyq_vault.html"}, {"id": "neet-bio-04-ncertvault", "title": "NcertVault", "subtitle": "NCERT PDF", "type": "pdf", "url": "https://drive.google.com/file/d/118JDF_Axtpb-vd38IveLy2Q2FWG1_tdX/preview"}, {"id": "neet-bio-04-biocodesol", "title": "BioCodeSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1spmKBm4RR3P6AG1w2f5aZDi4CM-qTDR8/preview"}, {"id": "neet-bio-04-examarenasol", "title": "ExamArenaSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1NsRiCDFNbTAHwi3Lv3kZbJ8MSCioJCm3/preview"}, {"id": "neet-bio-04-pyqvaultsol", "title": "PYQVaultSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1jrjUBsvTkYvkWcU0TSVUKKFuaVP1fYtj/preview"}, {"id": "neet-bio-04-lec-mindmap", "title": "Mind Map", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/i3d0FgFfGw8"}, {"id": "neet-bio-04-lec-lbl", "title": "NCERT Line by Line", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/xVUxkMdovus"}, {"id": "neet-bio-04-lec-oneshot", "title": "One Shot", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/-ZLjAIHR9hM"}]}, {"id": "neet-bio-20", "section": "bio12", "code": "CH20", "title": "पुष्पी पादपों में लैंगिक जनन", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-20-pdf", "title": "पुष्पी पादपों में लैंगिक जनन", "subtitle": "CH20 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1fEev1_bPQ-G_iXjDugKDaJITW1o3tsyf/preview"}]}, {"id": "neet-bio-21", "section": "bio12", "code": "CH21", "title": "मानव जनन", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-21-pdf", "title": "मानव जनन", "subtitle": "CH21 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1zGz6a1x-kQb7d36gM4umNLSTDyB3BUFS/preview"}]}, {"id": "neet-bio-22", "section": "bio12", "code": "CH22", "title": "जनन स्वास्थ्य", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-22-pdf", "title": "जनन स्वास्थ्य", "subtitle": "CH22 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/177JCneP88YLZBbXUBfAgCSoqJw2dOATn/preview"}]}, {"id": "neet-bio-23", "section": "bio12", "code": "CH23", "title": "वंशागति तथा विविधता के सिद्धांत", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-23-pdf", "title": "वंशागति तथा विविधता के सिद्धांत", "subtitle": "CH23 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1mpxhTO_ISRdmxifJpfAqd8RZ7cIOW33f/preview"}]}, {"id": "neet-bio-24", "section": "bio12", "code": "CH24", "title": "वंशागति के आण्विक आधार", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-24-pdf", "title": "वंशागति के आण्विक आधार", "subtitle": "CH24 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1OX5xQKuwlp02g5gQfXd12bgK8FvobcdM/preview"}]}, {"id": "neet-bio-25", "section": "bio12", "code": "CH25", "title": "विकास", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-25-pdf", "title": "विकास", "subtitle": "CH25 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/12-HnxSO84CSKwmtG5mztuluGV2K7kVm6/preview"}]}, {"id": "neet-bio-26", "section": "bio12", "code": "CH26", "title": "मानव स्वास्थ्य तथा रोग", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-26-pdf", "title": "मानव स्वास्थ्य तथा रोग", "subtitle": "CH26 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1HSREWK7IZUdFoZ4E06R16pyK1owEy_Y5/preview"}]}, {"id": "neet-bio-27", "section": "bio12", "code": "CH27", "title": "मानव कल्याण में सूक्ष्मजीव", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-27-pdf", "title": "मानव कल्याण में सूक्ष्मजीव", "subtitle": "CH27 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1DcCfesLDgWaRHOp4rTCwjVd6nsYj7Lss/preview"}]}, {"id": "neet-bio-28", "section": "bio12", "code": "CH28", "title": "जैव प्रौद्योगिकी — सिद्धांत व प्रक्रम", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-28-pdf", "title": "जैव प्रौद्योगिकी — सिद्धांत व प्रक्रम", "subtitle": "CH28 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1kZ5jGhS01muIUUmr7HP4LYn4zUCR_zLr/preview"}]}, {"id": "neet-bio-29", "section": "bio12", "code": "CH29", "title": "जैव प्रौद्योगिकी एवं उसके उपयोग", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-29-pdf", "title": "जैव प्रौद्योगिकी एवं उसके उपयोग", "subtitle": "CH29 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/17SoY529PAm58R3ChOgcwdfJ04Ouw4oex/preview"}]}, {"id": "neet-bio-30", "section": "bio12", "code": "CH30", "title": "जीव और समष्टियाँ", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-30-pdf", "title": "जीव और समष्टियाँ", "subtitle": "CH30 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1mKtlpk86puhp-j29gRQJlvhaPlAS8RIm/preview"}]}, {"id": "neet-bio-31", "section": "bio12", "code": "CH31", "title": "पारितंत्र", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-31-pdf", "title": "पारितंत्र", "subtitle": "CH31 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1Sie6Q9fFO5JWC5zWIPGJHO5QFU_wJCUv/preview"}]}, {"id": "neet-bio-32", "section": "bio12", "code": "CH32", "title": "जैव-विविधता एवं संरक्षण", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-32-pdf", "title": "जैव-विविधता एवं संरक्षण", "subtitle": "CH32 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1Ypfgg4SbJL1LE31wzquWnnc1mdv9RoBj/preview"}]}]}, "mbbs": {"id": "mbbs", "title": "MBBS", "subtitle": "Anatomy • Year 1", "chapters": [{"id": "mbbs-01", "code": "CH01", "title": "Osteology of Head and Neck", "subtitle": "Anatomy", "items": [{"id": "mbbs-01-sonicbook", "title": "SonicBook", "subtitle": "Audio Guide", "type": "tool", "url": "./Chapters/mbbs_01_osteology_of_head_and_neck/chapter_sonic_book.html"}, {"id": "mbbs-01-sonicnotes", "title": "SonicNotes", "subtitle": "Concept Notes", "type": "tool", "url": "./Chapters/mbbs_01_osteology_of_head_and_neck/bio_hack_flow.html"}, {"id": "mbbs-01-lecture", "title": "Osteology of Head and Neck", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/XhJytwUZX18"}]}]}}};
+/* MedSutra Core — Reader, Annotate, Reload, Full Screen & Active Reading Timer
+ * - Single-line reader bar: Back + title | Annotate, Reload, Full Screen
+ * - Annotate toolbar: DRAW toggle, 5 color dots, Pen, Hi, ~2.2s non-saved Laser, Erase, Undo, Clear
+ * - Full Screen: requestFullscreen() + fixed inset-0 z-[9999] CSS fallback
+ * - Active visible reading seconds timer (pauses when visibilitychange === 'hidden')
+ * - Manual Submit ("सबमिट करें") triggers tracker save via callback
+ */
+(function () {
+  'use strict';
+
+  const ANN_PREFIX = 'medsutra_ann_v1:';
+  const LASER_LIFE_MS = 2200; // ~2.2s non-saved Laser trail
+  const LOAD_TIMEOUT_MS = 3500;
+
+  let els = null;
+  let onSubmitCb = null;
+
+  const state = {
+    open: false,
+    itemId: '',
+    chapterId: '',
+    url: '',
+    isFullscreen: false,
+    nativeFsActive: false,
+    nativeEnteredAt: 0,
+    annotateOpen: false,
+    drawOn: true,
+    tool: 'pen', // 'pen' | 'highlighter' | 'laser' | 'erase'
+    color: '#22d3ee',
+    strokes: [],
+    activeStroke: null,
+    activePointerId: null,
+    laserPts: [],
+    laserRaf: null,
+    sessionSeconds: 0,
+    timerId: null,
+    loadTimer: null,
+    reloadTimer: null,
+    resizeObs: null,
+  };
+
+  function getEls() {
+    if (els) return els;
+    els = {
+      modal: document.getElementById('readerModal'),
+      backBtn: document.getElementById('readerBackBtn'),
+      title: document.getElementById('readerTitle'),
+      annotateBtn: document.getElementById('readerAnnotateBtn'),
+      reloadBtn: document.getElementById('readerReloadBtn'),
+      fsBtn: document.getElementById('readerFullscreenBtn'),
+      toolbar: document.getElementById('annotateToolbar'),
+      drawBtn: document.getElementById('drawToggleBtn'),
+      undoBtn: document.getElementById('annUndoBtn'),
+      clearBtn: document.getElementById('annClearBtn'),
+      wrap: document.getElementById('readerWrap'),
+      iframe: document.getElementById('readerIframe'),
+      canvas: document.getElementById('annotateCanvas'),
+      laserCanvas: document.getElementById('laserCanvas'),
+      loading: document.getElementById('readerLoading'),
+      timerPill: document.getElementById('readerTimerPill'),
+      submitBtn: document.getElementById('readerSubmitBtn'),
+    };
+    return els;
+  }
+
+  function fmtMMSS(sec) {
+    const s = Math.max(0, Math.floor(sec || 0));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const r = s % 60;
+    const mm = String(m).padStart(2, '0');
+    const rr = String(r).padStart(2, '0');
+    return h > 0 ? `${h}:${mm}:${rr}` : `${mm}:${rr}`;
+  }
+
+  function loadStrokes(id) {
+    if (!id) return [];
+    try {
+      const raw = window.localStorage.getItem(ANN_PREFIX + id);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveStrokes() {
+    if (!state.itemId) return;
+    try {
+      if (!state.strokes.length) window.localStorage.removeItem(ANN_PREFIX + state.itemId);
+      else window.localStorage.setItem(ANN_PREFIX + state.itemId, JSON.stringify(state.strokes));
+    } catch (_) {}
+  }
+
+  function showLoading() {
+    const e = getEls();
+    clearTimeout(state.loadTimer);
+    if (e.loading) e.loading.hidden = false;
+    state.loadTimer = window.setTimeout(hideLoading, LOAD_TIMEOUT_MS);
+  }
+
+  function hideLoading() {
+    const e = getEls();
+    clearTimeout(state.loadTimer);
+    state.loadTimer = null;
+    if (e.loading) e.loading.hidden = true;
+  }
+
+  function startTimer() {
+    stopTimer();
+    const e = getEls();
+    if (e.timerPill) e.timerPill.textContent = fmtMMSS(state.sessionSeconds);
+    state.timerId = window.setInterval(() => {
+      if (!state.open || document.visibilityState === 'hidden') return;
+      state.sessionSeconds += 1;
+      if (e.timerPill) e.timerPill.textContent = fmtMMSS(state.sessionSeconds);
+    }, 1000);
+  }
+
+  function stopTimer() {
+    if (state.timerId) {
+      window.clearInterval(state.timerId);
+      state.timerId = null;
+    }
+  }
+
+  function syncCanvas(c) {
+    const rect = c.getBoundingClientRect();
+    const w = Math.max(1, Math.round(rect.width));
+    const h = Math.max(1, Math.round(rect.height));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    const tw = Math.round(w * dpr);
+    const th = Math.round(h * dpr);
+    if (c.width !== tw || c.height !== th) {
+      c.width = tw;
+      c.height = th;
+    }
+    return { w, h, dpr };
+  }
+
+  function paintStroke(ctx, stroke, w, h) {
+    const pts = stroke.pts;
+    if (!pts || !pts.length) return;
+    ctx.save();
+    const isHi = stroke.tool === 'highlighter';
+    ctx.globalAlpha = isHi ? 0.34 : 1;
+    ctx.strokeStyle = stroke.color;
+    ctx.fillStyle = stroke.color;
+    ctx.lineCap = isHi ? 'butt' : 'round';
+    ctx.lineJoin = 'round';
+    const baseW = isHi ? 16 : 2.8;
+
+    if (pts.length === 1) {
+      ctx.beginPath();
+      ctx.arc(pts[0].x * w, pts[0].y * h, (baseW * (pts[0].p || 1)) / 2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      return;
+    }
+
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x * w, pts[0].y * h);
+    let sumP = 0;
+    for (let i = 1; i < pts.length; i++) {
+      sumP += pts[i].p || 1;
+      const mx = ((pts[i - 1].x + pts[i].x) / 2) * w;
+      const my = ((pts[i - 1].y + pts[i].y) / 2) * h;
+      ctx.quadraticCurveTo(pts[i - 1].x * w, pts[i - 1].y * h, mx, my);
+    }
+    const last = pts[pts.length - 1];
+    ctx.lineTo(last.x * w, last.y * h);
+    ctx.lineWidth = isHi ? baseW : Math.max(1.4, baseW * (sumP / Math.max(1, pts.length - 1)));
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function redraw() {
+    const e = getEls();
+    if (!state.open || !e.canvas || !e.laserCanvas) return;
+    const { w, h, dpr } = syncCanvas(e.canvas);
+    syncCanvas(e.laserCanvas);
+    const ctx = e.canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    for (let i = 0; i < state.strokes.length; i++) paintStroke(ctx, state.strokes[i], w, h);
+    if (state.activeStroke && state.activeStroke.pts) paintStroke(ctx, state.activeStroke, w, h);
+  }
+
+  function laserFrame() {
+    const e = getEls();
+    if (!e.laserCanvas) return;
+    const { w, h, dpr } = syncCanvas(e.laserCanvas);
+    const ctx = e.laserCanvas.getContext('2d');
+    const now = performance.now();
+    state.laserPts = state.laserPts.filter((p) => now - p.t < LASER_LIFE_MS);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    for (let i = 1; i < state.laserPts.length; i++) {
+      const a = state.laserPts[i - 1];
+      const b = state.laserPts[i];
+      if (b.brk || a.t > b.t) continue;
+      const alpha = Math.max(0, 1 - (now - b.t) / LASER_LIFE_MS);
+      ctx.save();
+      ctx.strokeStyle = `rgba(34, 211, 238, ${alpha.toFixed(3)})`;
+      ctx.shadowColor = 'rgba(139, 92, 246, 0.95)';
+      ctx.shadowBlur = 14 * alpha;
+      ctx.lineWidth = Math.max(1.5, 5.5 * alpha);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(a.x * w, a.y * h);
+      ctx.lineTo(b.x * w, b.y * h);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    if (state.laserPts.length) {
+      const head = state.laserPts[state.laserPts.length - 1];
+      const a = Math.max(0, 1 - (now - head.t) / LASER_LIFE_MS);
+      ctx.save();
+      ctx.fillStyle = `rgba(255, 255, 255, ${a.toFixed(3)})`;
+      ctx.shadowColor = 'rgba(34, 211, 238, 1)';
+      ctx.shadowBlur = 18;
+      ctx.beginPath();
+      ctx.arc(head.x * w, head.y * h, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      state.laserRaf = window.requestAnimationFrame(laserFrame);
+    } else {
+      state.laserRaf = null;
+    }
+  }
+
+  function pushLaser(x, y, brk) {
+    state.laserPts.push({ x, y, t: performance.now(), brk: Boolean(brk) });
+    if (!state.laserRaf) state.laserRaf = window.requestAnimationFrame(laserFrame);
+  }
+
+  function normPt(ev) {
+    const rect = getEls().canvas.getBoundingClientRect();
+    const x = Math.max(0, Math.min(1, (ev.clientX - rect.left) / Math.max(1, rect.width)));
+    const y = Math.max(0, Math.min(1, (ev.clientY - rect.top) / Math.max(1, rect.height)));
+    const p = ev.pointerType === 'pen' && ev.pressure > 0 ? 0.5 + ev.pressure * 1.15 : 1;
+    return { x, y, p };
+  }
+
+  function eraseAt(nx, ny) {
+    const tolSq = 0.028 * 0.028;
+    const prev = state.strokes.length;
+    state.strokes = state.strokes.filter((s) =>
+      !s.pts.some((pt) => (pt.x - nx) ** 2 + (pt.y - ny) ** 2 <= tolSq)
+    );
+    if (state.strokes.length !== prev) {
+      redraw();
+      saveStrokes();
+    }
+  }
+
+  function syncToolbar() {
+    const e = getEls();
+    e.annotateBtn.classList.toggle('is-active', state.annotateOpen);
+    e.annotateBtn.setAttribute('aria-pressed', String(state.annotateOpen));
+    e.toolbar.hidden = !state.annotateOpen;
+    e.drawBtn.classList.toggle('is-active', state.drawOn);
+    e.drawBtn.setAttribute('aria-pressed', String(state.drawOn));
+    e.toolbar.querySelectorAll('[data-tool]').forEach((b) =>
+      b.classList.toggle('is-active', b.getAttribute('data-tool') === state.tool)
+    );
+    e.toolbar.querySelectorAll('[data-color]').forEach((c) =>
+      c.classList.toggle('is-active', c.getAttribute('data-color') === state.color)
+    );
+    const active = state.annotateOpen && state.drawOn;
+    e.canvas.classList.toggle('is-drawing', active);
+    e.canvas.style.pointerEvents = active ? 'auto' : 'none';
+  }
+
+  function syncFullscreen() {
+    const e = getEls();
+    e.modal.classList.toggle('is-fullscreen', state.isFullscreen);
+    e.fsBtn.setAttribute('aria-pressed', String(state.isFullscreen));
+    e.fsBtn.textContent = state.isFullscreen ? 'Exit Full Screen' : 'Full Screen';
+    window.requestAnimationFrame(redraw);
+    window.setTimeout(redraw, 100);
+  }
+
+  function enterFs() {
+    const e = getEls();
+    state.isFullscreen = true;
+    state.nativeEnteredAt = Date.now();
+    syncFullscreen();
+    try {
+      const canNative = Boolean(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+      if (canNative && e.modal.requestFullscreen && !document.fullscreenElement) {
+        e.modal.requestFullscreen().then(() => {
+          state.nativeFsActive = true;
+          state.nativeEnteredAt = Date.now();
+        }).catch(() => {
+          state.nativeFsActive = false;
+        });
+      }
+    } catch (_) {
+      state.nativeFsActive = false;
+    }
+  }
+
+  function exitFs() {
+    const hadNative = state.nativeFsActive;
+    state.isFullscreen = false;
+    state.nativeFsActive = false;
+    state.nativeEnteredAt = 0;
+    syncFullscreen();
+    if (!hadNative && !document.fullscreenElement) return;
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    } catch (_) {}
+  }
+
+  function reload() {
+    const e = getEls();
+    if (!state.url) return;
+    clearTimeout(state.reloadTimer);
+    showLoading();
+    e.iframe.src = 'about:blank';
+    state.reloadTimer = window.setTimeout(() => {
+      if (state.open && state.url) e.iframe.src = state.url;
+    }, 60);
+  }
+
+  function openReader(opts) {
+    const e = getEls();
+    state.open = true;
+    state.itemId = opts.itemId;
+    state.chapterId = opts.chapterId;
+    state.url = opts.url;
+    state.sessionSeconds = 0;
+    state.activeStroke = null;
+    state.activePointerId = null;
+    state.strokes = loadStrokes(opts.itemId);
+    onSubmitCb = typeof opts.onSubmit === 'function' ? opts.onSubmit : null;
+
+    e.title.textContent = opts.title || 'Reader';
+    e.modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    syncToolbar();
+    syncFullscreen();
+    showLoading();
+    e.iframe.src = opts.url;
+    startTimer();
+    window.requestAnimationFrame(redraw);
+  }
+
+  function closeReader() {
+    const e = getEls();
+    if (!state.open) return;
+    if (state.isFullscreen) exitFs();
+    stopTimer();
+    clearTimeout(state.loadTimer);
+    clearTimeout(state.reloadTimer);
+    if (state.laserRaf) {
+      window.cancelAnimationFrame(state.laserRaf);
+      state.laserRaf = null;
+    }
+    state.laserPts = [];
+    state.open = false;
+    state.activeStroke = null;
+    state.activePointerId = null;
+    e.iframe.src = 'about:blank';
+    e.loading.hidden = true;
+    e.modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function bind() {
+    const e = getEls();
+    if (!e.modal || e.modal.__msBound) return;
+    e.modal.__msBound = true;
+
+    e.backBtn.addEventListener('click', closeReader);
+    e.reloadBtn.addEventListener('click', reload);
+    e.fsBtn.addEventListener('click', () => (state.isFullscreen ? exitFs() : enterFs()));
+    e.annotateBtn.addEventListener('click', () => {
+      state.annotateOpen = !state.annotateOpen;
+      if (state.annotateOpen) state.drawOn = true;
+      syncToolbar();
+      redraw();
+    });
+    e.drawBtn.addEventListener('click', () => {
+      state.drawOn = !state.drawOn;
+      syncToolbar();
+    });
+    e.toolbar.querySelectorAll('[data-tool]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        state.tool = btn.getAttribute('data-tool');
+        state.drawOn = true;
+        syncToolbar();
+      })
+    );
+    e.toolbar.querySelectorAll('[data-color]').forEach((c) =>
+      c.addEventListener('click', () => {
+        state.color = c.getAttribute('data-color');
+        syncToolbar();
+      })
+    );
+    e.undoBtn.addEventListener('click', () => {
+      if (!state.strokes.length) return;
+      state.strokes.pop();
+      redraw();
+      saveStrokes();
+    });
+    e.clearBtn.addEventListener('click', () => {
+      state.strokes = [];
+      redraw();
+      saveStrokes();
+    });
+    e.iframe.addEventListener('load', () => {
+      if (e.iframe.src && e.iframe.src !== 'about:blank') hideLoading();
+    });
+
+    // Manual Submit ("सबमिट करें") -> save, exit fullscreen, close reader, trigger callback
+    e.submitBtn.addEventListener('click', () => {
+      const payload = {
+        itemId: state.itemId,
+        chapterId: state.chapterId,
+        durationSeconds: Math.max(1, state.sessionSeconds),
+      };
+      const cb = onSubmitCb;
+      exitFs();
+      closeReader();
+      if (cb) cb(payload);
+    });
+
+    // Pointer Events (S Pen, Touch, Mouse)
+    e.canvas.addEventListener('pointerdown', (ev) => {
+      if (!state.annotateOpen || !state.drawOn || state.activePointerId !== null) return;
+      ev.preventDefault();
+      state.activePointerId = ev.pointerId;
+      try { e.canvas.setPointerCapture(ev.pointerId); } catch (_) {}
+      const pt = normPt(ev);
+      const tool = ev.pointerType === 'pen' && (ev.buttons === 32 || ev.button === 5) ? 'erase' : state.tool;
+      if (tool === 'erase') {
+        state.activeStroke = { tool: '__erase__' };
+        eraseAt(pt.x, pt.y);
+      } else if (tool === 'laser') {
+        state.activeStroke = { tool: '__laser__' };
+        pushLaser(pt.x, pt.y, true);
+      } else {
+        state.activeStroke = { tool, color: state.color, pts: [pt] };
+        redraw();
+      }
+    });
+
+    e.canvas.addEventListener('pointermove', (ev) => {
+      if (state.activePointerId !== ev.pointerId || !state.activeStroke) return;
+      ev.preventDefault();
+      const pt = normPt(ev);
+      if (state.activeStroke.tool === '__erase__') eraseAt(pt.x, pt.y);
+      else if (state.activeStroke.tool === '__laser__') pushLaser(pt.x, pt.y, false);
+      else {
+        state.activeStroke.pts.push(pt);
+        redraw();
+      }
+    });
+
+    function endPtr(ev) {
+      if (state.activePointerId !== ev.pointerId) return;
+      try { e.canvas.releasePointerCapture(ev.pointerId); } catch (_) {}
+      const s = state.activeStroke;
+      state.activeStroke = null;
+      state.activePointerId = null;
+      if (s && s.pts && s.pts.length) {
+        state.strokes.push(s);
+        redraw();
+        saveStrokes();
+      }
+    }
+    e.canvas.addEventListener('pointerup', endPtr);
+    e.canvas.addEventListener('pointercancel', endPtr);
+
+    document.addEventListener('fullscreenchange', () => {
+      const native = Boolean(document.fullscreenElement);
+      if (native) {
+        state.nativeFsActive = true;
+        state.nativeEnteredAt = Date.now();
+        if (!state.isFullscreen) {
+          state.isFullscreen = true;
+          syncFullscreen();
+        }
+      } else if (state.nativeFsActive) {
+        const elapsed = Date.now() - state.nativeEnteredAt;
+        state.nativeFsActive = false;
+        if (elapsed > 1200) {
+          state.isFullscreen = false;
+          syncFullscreen();
+        }
+      }
+      window.requestAnimationFrame(redraw);
+    });
+
+    window.addEventListener('resize', redraw);
+    window.addEventListener('keydown', (ev) => {
+      if (ev.key !== 'Escape' || !state.open) return;
+      if (state.isFullscreen) {
+        ev.preventDefault();
+        exitFs();
+      } else {
+        closeReader();
+      }
+    }, true);
+
+    if (typeof ResizeObserver === 'function' && e.wrap) {
+      state.resizeObs = new ResizeObserver(redraw);
+      state.resizeObs.observe(e.wrap);
+    }
+  }
+
+  window.MEDSUTRA_READER = {
+    open: function (opts) { bind(); openReader(opts); },
+    close: closeReader,
+    getState: function () {
+      return {
+        open: state.open,
+        itemId: state.itemId,
+        isFullscreen: state.isFullscreen,
+        annotateOpen: state.annotateOpen,
+        sessionSeconds: state.sessionSeconds,
+        strokeCount: state.strokes.length,
+      };
+    },
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+})();
+
+/* MedSutra Core — Locked SPA Controller (Midnight Indigo)
+ * Single source of truth: ./catalog.json
+ * Manual Submit tracker key: localStorage["medsutra_auto_tracker_v1"]
+ * Zero pre-checked marks, zero auto-progress bars, zero add/delete runtime UI.
+ */
+(function () {
+  'use strict';
+
+  const TRACKER_KEY = 'medsutra_auto_tracker_v1';
+
+  let catalog = null;
+  let state = {
+    view: 'home', // 'home' | 'cch' | 'neet' | 'mbbs' | 'chapter'
+    neetSection: 'phy11', // Default active: भौतिकी 11
+    chapterTrack: 'neet',
+    chapterId: null,
+    folderOpen: true,
+  };
+
+  function readTracker() {
+    try {
+      const raw = window.localStorage.getItem(TRACKER_KEY);
+      const obj = raw ? JSON.parse(raw) : {};
+      return obj && typeof obj === 'object' ? obj : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function writeTracker(obj) {
+    try {
+      window.localStorage.setItem(TRACKER_KEY, JSON.stringify(obj));
+    } catch (_) {}
+  }
+
+  function fmtDur(sec) {
+    const s = Math.max(0, Math.floor(sec || 0));
+    if (s < 60) return `${s}s`;
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const r = s % 60;
+    return h > 0 ? `${h}h ${m}m` : `${m}m ${r}s`;
+  }
+
+  function getItemRec(tracker, itemId) {
+    const rec = tracker[itemId];
+    return rec && typeof rec === 'object' && rec.completed
+      ? rec
+      : { completed: false, durationSeconds: 0, completionCount: 0, history: [] };
+  }
+
+  function recordManualSubmit(itemId, chapterId, sessionSeconds) {
+    const tracker = readTracker();
+    const prev = tracker[itemId] && typeof tracker[itemId] === 'object' ? tracker[itemId] : {};
+    const now = new Date().toISOString();
+    const addSec = Math.max(1, Math.floor(sessionSeconds || 0));
+    const history = Array.isArray(prev.history) ? prev.history.slice() : [];
+    history.push({ submittedAt: now, durationSeconds: addSec });
+
+    tracker[itemId] = {
+      completed: true,
+      submittedAt: now,
+      durationSeconds: (prev.durationSeconds || 0) + addSec,
+      completionCount: (prev.completionCount || 0) + 1,
+      history,
+    };
+    tracker._lastOpened = { itemId, chapterId, trackId: state.chapterTrack, updatedAt: now };
+    writeTracker(tracker);
+    return tracker;
+  }
+
+  function recordLastOpened(itemId, chapterId, trackId) {
+    const tracker = readTracker();
+    tracker._lastOpened = { itemId, chapterId, trackId, updatedAt: new Date().toISOString() };
+    writeTracker(tracker);
+  }
+
+  function computeNeetMarks(tracker) {
+    if (!catalog) return { covered: 0, total: 720, completedChapters: 0, totalChapters: 0 };
+    const sections = catalog.neetSections || [];
+    const neetChapters = catalog.tracks.neet.chapters || [];
+    let covered = 0;
+    let completedChapters = 0;
+    let totalChapters = neetChapters.length;
+
+    sections.forEach((sec) => {
+      const chs = neetChapters.filter((c) => c.section === sec.id);
+      if (!chs.length) return;
+      let totalItems = 0;
+      let doneItems = 0;
+      chs.forEach((ch) => {
+        const its = ch.items || [];
+        totalItems += its.length;
+        const chDone = its.filter((it) => getItemRec(tracker, it.id).completed).length;
+        doneItems += chDone;
+        if (its.length > 0 && chDone === its.length) completedChapters += 1;
+      });
+      if (totalItems > 0) {
+        covered += (doneItems / totalItems) * (sec.maxMarks || 0);
+      }
+    });
+
+    return {
+      covered: Math.min(720, Math.round(covered)),
+      total: 720,
+      completedChapters,
+      totalChapters,
+    };
+  }
+
+  function findChapterById(chapterId) {
+    if (!catalog) return null;
+    for (const [trackId, tr] of Object.entries(catalog.tracks)) {
+      const ch = (tr.chapters || []).find((c) => c.id === chapterId);
+      if (ch) return { trackId, track: tr, chapter: ch };
+    }
+    return null;
+  }
+
+  function findItem(itemId) {
+    if (!catalog) return null;
+    for (const [trackId, tr] of Object.entries(catalog.tracks)) {
+      for (const ch of tr.chapters || []) {
+        const it = (ch.items || []).find((x) => x.id === itemId);
+        if (it) return { trackId, track: tr, chapter: ch, item: it };
+      }
+    }
+    return null;
+  }
+
+  function chevron() {
+    return `<svg class="ms-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>`;
+  }
+
+  function openItemReader(trackId, chapter, item) {
+    recordLastOpened(item.id, chapter.id, trackId);
+    window.MEDSUTRA_READER.open({
+      itemId: item.id,
+      chapterId: chapter.id,
+      title: item.title,
+      url: item.url,
+      onSubmit: ({ itemId, chapterId, durationSeconds }) => {
+        const tracker = recordManualSubmit(itemId, chapterId, durationSeconds);
+        render();
+        // Show fullscreen Congratulations if ALL items in this chapter are now completed
+        const allDone =
+          chapter.items.length > 0 &&
+          chapter.items.every((x) => getItemRec(tracker, x.id).completed);
+        if (allDone) {
+          const totalSec = chapter.items.reduce(
+            (sum, x) => sum + (getItemRec(tracker, x.id).durationSeconds || 0),
+            0
+          );
+          showCongrats(chapter, totalSec);
+        }
+      },
+    });
+  }
+
+  function showCongrats(chapter, totalSec) {
+    const ov = document.getElementById('congratsOverlay');
+    document.getElementById('congratsTitle').textContent = 'बधाई हो! 🎉';
+    document.getElementById('congratsBody').textContent = `आपने "${chapter.code} · ${chapter.title}" के सभी आइटम पूरे कर लिए हैं।`;
+    document.getElementById('congratsMeta').textContent = `कुल समय: ${fmtDur(totalSec)} • ${chapter.items.length}/${chapter.items.length} पूर्ण`;
+    ov.hidden = false;
+  }
+
+  function updateBottomNav() {
+    const active = state.view === 'chapter' ? state.chapterTrack : state.view;
+    document.querySelectorAll('.ms-nav-btn').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.getAttribute('data-nav') === active);
+    });
+  }
+
+  function renderHome(root) {
+    const tracker = readTracker();
+    const marks = computeNeetMarks(tracker);
+    const cchCount = catalog.tracks.cch.chapters.length;
+    const neetCount = catalog.tracks.neet.chapters.length;
+    const mbbsCount = catalog.tracks.mbbs.chapters.length;
+
+    root.innerHTML = `
+      <section class="ms-marks-card">
+        <div>
+          <div class="ms-marks-kicker">NEET Live Tracker</div>
+          <div class="ms-marks-value">${marks.covered} / 720 अंक कवर (अनुमानित)</div>
+          <div class="ms-marks-sub">सभी 6 अनुभागों से सिंक • ${marks.completedChapters}/${marks.totalChapters} अध्याय पूर्ण</div>
+        </div>
+        <span class="ms-marks-chip">${marks.covered} / 720</span>
+      </section>
+
+      <div class="ms-section-head"><span>Tracks</span><span>MedSutra Core</span></div>
+      <div class="ms-tracks-grid">
+        <button class="ms-track-card" type="button" data-open-track="cch">
+          <div class="ms-track-left">
+            <span class="ms-track-icon is-cyan">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 3v6c0 5-3.4 9.5-7 11-3.6-1.5-7-6-7-11V5l7-3z"/><path d="M12 8v6M9 11h6"/></svg>
+            </span>
+            <div>
+              <div class="ms-track-title">CCH</div>
+              <div class="ms-track-sub">449 · ${cchCount} अध्याय</div>
+            </div>
+          </div>
+          ${chevron()}
+        </button>
+
+        <button class="ms-track-card" type="button" data-open-track="neet">
+          <div class="ms-track-left">
+            <span class="ms-track-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c0 5 10 5 10 10s-10 5-10 10"/><path d="M17 3c0 5-10 5-10 10s10 5 10 10"/><path d="M8.5 7h7M8.5 17h7M7.2 12h9.6"/></svg>
+            </span>
+            <div>
+              <div class="ms-track-title">NEET</div>
+              <div class="ms-track-sub">6 अनुभाग · ${neetCount} अध्याय</div>
+            </div>
+          </div>
+          ${chevron()}
+        </button>
+
+        <button class="ms-track-card" type="button" data-open-track="mbbs">
+          <div class="ms-track-left">
+            <span class="ms-track-icon is-cyan">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 008 0V3"/><path d="M10 13v2a5 5 0 0010 0v-2"/><circle cx="20" cy="11" r="2"/></svg>
+            </span>
+            <div>
+              <div class="ms-track-title">MBBS</div>
+              <div class="ms-track-sub">Anatomy · ${mbbsCount} अध्याय</div>
+            </div>
+          </div>
+          ${chevron()}
+        </button>
+      </div>
+    `;
+
+    root.querySelectorAll('[data-open-track]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        state.view = btn.getAttribute('data-open-track');
+        render();
+      })
+    );
+  }
+
+  function renderSimpleTrack(root, trackId) {
+    const tr = catalog.tracks[trackId];
+    const tracker = readTracker();
+    let html = `
+      <div class="ms-section-head"><span>${tr.title}</span><span>${tr.subtitle}</span></div>
+      <div class="ms-chapter-list" id="chList"></div>
+    `;
+    root.innerHTML = html;
+    const list = document.getElementById('chList');
+
+    (tr.chapters || []).forEach((ch) => {
+      const done = ch.items.filter((x) => getItemRec(tracker, x.id).completed).length;
+      const rem = ch.items.length - done;
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'ms-chapter-row';
+      row.innerHTML = `
+        <div class="ms-ch-left">
+          <span class="ms-ch-code">${ch.code}</span>
+          <div class="ms-ch-info">
+            <div class="ms-ch-title">${ch.code} · ${ch.title}</div>
+            <div class="ms-ch-meta"><strong>${done}/${ch.items.length}</strong> पूर्ण • बाक़ी: ${rem}</div>
+          </div>
+        </div>
+        ${chevron()}
+      `;
+      row.addEventListener('click', () => {
+        state.view = 'chapter';
+        state.chapterTrack = trackId;
+        state.chapterId = ch.id;
+        state.folderOpen = true;
+        render();
+      });
+      list.appendChild(row);
+    });
+  }
+
+  function renderNeet(root) {
+    const tracker = readTracker();
+    const marks = computeNeetMarks(tracker);
+    const sections = catalog.neetSections || [];
+    const activeSecObj = sections.find((s) => s.id === state.neetSection) || sections[0];
+    const chs = catalog.tracks.neet.chapters.filter((c) => c.section === state.neetSection);
+
+    let html = `
+      <section class="ms-marks-card">
+        <div>
+          <div class="ms-marks-kicker">NEET Tracker</div>
+          <div class="ms-marks-value">${marks.covered} / 720 अंक कवर (अनुमानित)</div>
+          <div class="ms-marks-sub">${activeSecObj.label} • ${chs.length} अध्याय</div>
+        </div>
+        <span class="ms-marks-chip">${marks.covered} / 720</span>
+      </section>
+
+      <div class="ms-sec-grid" role="tablist" aria-label="NEET 6 Sections">
+        ${sections
+          .map(
+            (s) =>
+              `<button class="ms-sec-chip${s.id === state.neetSection ? ' is-active' : ''}" type="button" role="tab" aria-selected="${s.id === state.neetSection}" data-sec="${s.id}">${s.label}</button>`
+          )
+          .join('')}
+      </div>
+
+      <div class="ms-section-head"><span>${activeSecObj.label}</span><span>${chs.length} अध्याय</span></div>
+      <div class="ms-chapter-list" id="neetChList"></div>
+    `;
+    root.innerHTML = html;
+
+    root.querySelectorAll('[data-sec]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        state.neetSection = btn.getAttribute('data-sec');
+        render();
+      })
+    );
+
+    const list = document.getElementById('neetChList');
+    if (!chs.length) {
+      list.innerHTML = `<div class="ms-empty">${activeSecObj.label} — अभी कोई अध्याय नहीं जोड़ा गया है। नए अध्याय केवल Antigravity से जोड़े जाएंगे।</div>`;
+      return;
+    }
+
+    chs.forEach((ch) => {
+      const done = ch.items.filter((x) => getItemRec(tracker, x.id).completed).length;
+      const rem = ch.items.length - done;
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'ms-chapter-row';
+      row.innerHTML = `
+        <div class="ms-ch-left">
+          <span class="ms-ch-code">${ch.code}</span>
+          <div class="ms-ch-info">
+            <div class="ms-ch-title">${ch.code} · ${ch.title}</div>
+            <div class="ms-ch-meta"><strong>${done}/${ch.items.length}</strong> पूर्ण • बाक़ी: ${rem}</div>
+          </div>
+        </div>
+        ${chevron()}
+      `;
+      row.addEventListener('click', () => {
+        state.view = 'chapter';
+        state.chapterTrack = 'neet';
+        state.chapterId = ch.id;
+        state.folderOpen = true;
+        render();
+      });
+      list.appendChild(row);
+    });
+  }
+
+  function renderChapter(root) {
+    const found = findChapterById(state.chapterId);
+    if (!found) {
+      state.view = 'home';
+      render();
+      return;
+    }
+    const { trackId, track, chapter } = found;
+    const tracker = readTracker();
+    const totalItems = chapter.items.length;
+    const doneItems = chapter.items.filter((x) => getItemRec(tracker, x.id).completed).length;
+    const remaining = totalItems - doneItems;
+    const totalSec = chapter.items.reduce(
+      (sum, x) => sum + (getItemRec(tracker, x.id).durationSeconds || 0),
+      0
+    );
+
+    root.innerHTML = `
+      <button id="chBackBtn" class="ms-inline-back" type="button">← ${track.title}</button>
+
+      <section class="ms-chapter-banner">
+        <h2>${chapter.code} · ${chapter.title}</h2>
+        <div class="ms-chapter-banner-meta">
+          <span class="ms-badge-violet">${doneItems}/${totalItems} पूर्ण</span>
+          <span class="ms-badge-cyan">बाक़ी: ${remaining}</span>
+          <span>कुल समय: ${fmtDur(totalSec)}</span>
+        </div>
+      </section>
+
+      <section class="ms-folder">
+        <button id="folderToggleBtn" class="ms-folder-head" type="button" aria-expanded="${state.folderOpen}">
+          <div class="ms-folder-left">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+            <span class="ms-folder-title">क्लास नोट्स</span>
+          </div>
+          <div class="ms-folder-stats">
+            <span>${doneItems}/${totalItems} पूर्ण</span>
+            <span>• बाक़ी: ${remaining}</span>
+            <span>${state.folderOpen ? '▾' : '▸'}</span>
+          </div>
+        </button>
+        <div id="folderBody" class="ms-folder-body" ${state.folderOpen ? '' : 'hidden'}></div>
+      </section>
+    `;
+
+    document.getElementById('chBackBtn').addEventListener('click', () => {
+      state.view = trackId;
+      render();
+    });
+    document.getElementById('folderToggleBtn').addEventListener('click', () => {
+      state.folderOpen = !state.folderOpen;
+      render();
+    });
+
+    const body = document.getElementById('folderBody');
+    chapter.items.forEach((it) => {
+      const rec = getItemRec(tracker, it.id);
+      const pillCls =
+        it.type === 'pdf'
+          ? 'ms-type-pill is-pdf'
+          : it.type === 'lecture'
+          ? 'ms-type-pill is-lecture'
+          : 'ms-type-pill';
+      const pillTxt = it.type === 'pdf' ? 'PDF' : it.type === 'lecture' ? 'LECTURE' : 'TOOL';
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ms-item-row';
+      btn.innerHTML = `
+        <div class="ms-item-main">
+          <div class="ms-item-title"><span class="${pillCls}">${pillTxt}</span>${it.title}</div>
+          <div class="ms-item-sub">${it.subtitle}</div>
+        </div>
+        <div class="ms-item-right">
+          <span class="ms-item-count${rec.completionCount ? '' : ' is-zero'}">${rec.completionCount}× पूर्ण</span>
+          <span>${fmtDur(rec.durationSeconds)}</span>
+        </div>
+      `;
+      btn.addEventListener('click', () => openItemReader(trackId, chapter, it));
+      body.appendChild(btn);
+    });
+  }
+
+  function render() {
+    updateBottomNav();
+    const root = document.getElementById('appView');
+    if (!root || !catalog) return;
+    if (state.view === 'home') renderHome(root);
+    else if (state.view === 'cch') renderSimpleTrack(root, 'cch');
+    else if (state.view === 'neet') renderNeet(root);
+    else if (state.view === 'mbbs') renderSimpleTrack(root, 'mbbs');
+    else if (state.view === 'chapter') renderChapter(root);
+  }
+
+  function bindGlobal() {
+    document.querySelectorAll('.ms-nav-btn').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        state.view = btn.getAttribute('data-nav');
+        render();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      })
+    );
+
+    document.getElementById('resumeTopBtn')?.addEventListener('click', () => {
+      const tracker = readTracker();
+      const last = tracker._lastOpened;
+      if (last && last.itemId) {
+        const found = findItem(last.itemId);
+        if (found) {
+          state.view = 'chapter';
+          state.chapterTrack = found.trackId;
+          state.chapterId = found.chapter.id;
+          state.folderOpen = true;
+          render();
+          openItemReader(found.trackId, found.chapter, found.item);
+          return;
+        }
+      }
+      state.view = 'neet';
+      state.neetSection = 'bio12';
+      render();
+    });
+
+    document.getElementById('congratsCloseBtn')?.addEventListener('click', () => {
+      document.getElementById('congratsOverlay').hidden = true;
+    });
+  }
+
+  async function init() {
+    bindGlobal();
+    try {
+      catalog = window.__MEDSUTRA_CATALOG__;
+      state.neetSection = catalog.defaultNeetSection || 'phy11';
+      render();
+    } catch (_) {
+      document.getElementById('appView').innerHTML =
+        '<div class="ms-empty">कैटलॉग लोड नहीं हो सका। कृपया HTTP / GitHub Pages से खोलें।</div>';
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+//]]></script>
+</body>
+</html>

@@ -1,20 +1,19 @@
-/* NEET Study Hub — Offline-First Service Worker v3 (GitHub Pages sub-path safe) */
-const CACHE_NAME = 'neet-study-hub-v3';
+/* MedSutra Core — Offline-First Service Worker v10 (evicts all legacy caches) */
+const CACHE_NAME = 'medsutra-core-v10';
 
 const PRECACHE_URLS = [
   './',
   './index.html',
-  './hub.css?v=3',
-  './pdf_viewer.js?v=3',
-  './hub.js?v=3',
-  './chapter_runtime.js?v=3',
-  './catalog.json',
+  './hub.css?v=10',
+  './pdf_viewer.js?v=10',
+  './hub.js?v=10',
+  './chapter_runtime.js?v=10',
+  './catalog.json?v=10',
   './manifest.json',
   './assets/favicon.svg',
   './assets/icon_192.png',
   './assets/icon_512.png',
 
-  /* NEET Chapters (CH01-CH04) */
   './Chapters/01_jeev_jagat/cbt_flow.html',
   './Chapters/01_jeev_jagat/pyq_vault.html',
   './Chapters/01_jeev_jagat/bio_hack_flow.html',
@@ -43,12 +42,10 @@ const PRECACHE_URLS = [
   './Chapters/04_prani_jagat/memokey_flow.html',
   './Chapters/04_prani_jagat/chapter_sonic_book.html',
 
-  /* CCH Track */
   './Chapters/cch_01_human_anatomy_and_physiology/ncert_flow.html',
   './Chapters/cch_01_human_anatomy_and_physiology/memokey_flow.html',
   './Chapters/cch_01_human_anatomy_and_physiology/chapter_sonic_book.html',
 
-  /* MBBS Track */
   './Chapters/mbbs_01_osteology_of_head_and_neck/chapter_sonic_book.html',
   './Chapters/mbbs_01_osteology_of_head_and_neck/bio_hack_flow.html'
 ];
@@ -78,11 +75,10 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
-
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  const isNavOrData =
+  const isNetworkFirst =
     req.mode === 'navigate' ||
     url.pathname.endsWith('.html') ||
     url.pathname.endsWith('.json') ||
@@ -90,7 +86,7 @@ self.addEventListener('fetch', (event) => {
     url.pathname.endsWith('.js') ||
     url.pathname.endsWith('/');
 
-  if (isNavOrData) {
+  if (isNetworkFirst) {
     event.respondWith(
       fetch(req)
         .then((res) => {
@@ -123,10 +119,4 @@ self.addEventListener('fetch', (event) => {
       });
     })
   );
-});
-
-self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
-  }
 });

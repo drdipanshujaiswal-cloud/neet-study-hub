@@ -1,792 +1,754 @@
 {
-  "version": 4,
-  "tracks": [
+  "version": 10,
+  "appName": "MedSutra Core",
+  "defaultNeetSection": "phy11",
+  "neetSections": [
     {
+      "id": "phy11",
+      "label": "भौतिकी 11",
+      "maxMarks": 90
+    },
+    {
+      "id": "chem11",
+      "label": "रसायन विज्ञान 11",
+      "maxMarks": 90
+    },
+    {
+      "id": "bio11",
+      "label": "जीव विज्ञान 11",
+      "maxMarks": 180
+    },
+    {
+      "id": "phy12",
+      "label": "भौतिकी 12",
+      "maxMarks": 90
+    },
+    {
+      "id": "chem12",
+      "label": "रसायन विज्ञान 12",
+      "maxMarks": 90
+    },
+    {
+      "id": "bio12",
+      "label": "जीव विज्ञान 12",
+      "maxMarks": 180
+    }
+  ],
+  "tracks": {
+    "cch": {
       "id": "cch",
       "title": "CCH",
-      "subtitle": "449 · 1 CHAPTER · 1 LIVE",
-      "track_label": "Basic Life Sciences",
-      "icon": "shield",
-      "accent": "teal",
-      "badge": "449",
-      "chapter_count": 1,
-      "live_count": 1,
+      "subtitle": "Basic Life Sciences",
       "chapters": [
         {
-          "id": "cch_01_human_anatomy_and_physiology",
+          "id": "cch-449",
           "code": "449",
-          "subject": "Basic Life Sciences",
-          "title_hi": "Human Anatomy and Physiology",
-          "title_en": "Track: Basic Life Sciences",
-          "status": "LIVE",
-          "questions": [
+          "title": "Human Anatomy and Physiology",
+          "subtitle": "Basic Life Sciences",
+          "items": [
             {
-              "id": "linelens",
+              "id": "cch-449-linelens",
               "title": "LineLens",
-              "subtitle": "NCERT line-by-line",
-              "color": "amber",
-              "btn": "Open Preview",
-              "file": "ncert_flow.html",
-              "path": "./Chapters/cch_01_human_anatomy_and_physiology/ncert_flow.html",
-              "external_url": "https://drdipanshujaiswal-cloud.github.io/1.-Human-Anatomy-and-Physiology/Human_Anatomy_and_Physiology_LineLens.html",
-              "flow": "NCERT_FLOW",
-              "size_kb": 92
+              "subtitle": "Line-by-line Notes",
+              "type": "tool",
+              "url": "./Chapters/cch_01_human_anatomy_and_physiology/ncert_flow.html"
             },
             {
-              "id": "memokey",
+              "id": "cch-449-memokey",
               "title": "MemoKey",
-              "subtitle": "Revision cards",
-              "color": "green",
-              "btn": "Open Preview",
-              "file": "memokey_flow.html",
-              "path": "./Chapters/cch_01_human_anatomy_and_physiology/memokey_flow.html",
-              "external_url": "https://drdipanshujaiswal-cloud.github.io/1.-Human-Anatomy-and-Physiology/Human_Anatomy_and_Physiology_MemoKey.html",
-              "flow": "NCERT_FLOW",
-              "size_kb": 42
+              "subtitle": "Revision Cards",
+              "type": "tool",
+              "url": "./Chapters/cch_01_human_anatomy_and_physiology/memokey_flow.html"
             },
             {
-              "id": "sonicbook",
+              "id": "cch-449-sonicbook",
               "title": "SonicBook",
-              "subtitle": "Audio guide",
-              "color": "blue",
-              "btn": "Open Preview",
-              "file": "chapter_sonic_book.html",
-              "path": "./Chapters/cch_01_human_anatomy_and_physiology/chapter_sonic_book.html",
-              "external_url": "https://drdipanshujaiswal-cloud.github.io/1.-Human-Anatomy-and-Physiology/Human_Anatomy_and_Physiology_sonic_book.html",
-              "flow": "BOOK_FLOW",
-              "size_kb": 287
-            }
-          ],
-          "books": [
-            {
-              "id": "ncertvault",
-              "title": "NcertVault",
-              "subtitle": "Reference PDF",
-              "color": "teal",
-              "btn": "Open Preview",
-              "url": "",
-              "slot_hint": "PENDING — Google Drive PDF link जल्द जोड़ें"
+              "subtitle": "Audio Guide",
+              "type": "tool",
+              "url": "./Chapters/cch_01_human_anatomy_and_physiology/chapter_sonic_book.html"
             },
             {
-              "id": "notecraft",
-              "title": "NoteCraft",
-              "subtitle": "Class notes",
-              "color": "blue",
-              "btn": "Open Preview",
-              "url": "",
-              "slot_hint": "PENDING — Google Drive PDF link जल्द जोड़ें"
-            }
-          ],
-          "lectures": [
-            {
-              "id": "hap_lecture",
+              "id": "cch-449-lecture",
               "title": "Human Anatomy and Physiology",
               "subtitle": "Lecture",
-              "color": "crimson",
-              "btn": "Open Lecture",
+              "type": "lecture",
               "url": "https://www.youtube.com/embed/RVhl3r012SU"
             }
           ]
         }
       ]
     },
-    {
+    "neet": {
       "id": "neet",
       "title": "NEET",
-      "subtitle": "4 CHAPTERS · 4 LIVE",
-      "track_label": "Biology",
-      "icon": "dna",
-      "accent": "teal",
-      "badge": "UG",
-      "chapter_count": 4,
-      "live_count": 4,
-      "filters": [
-        "All Tracks",
-        "Biology",
-        "Physics",
-        "Chemistry"
-      ],
+      "subtitle": "720 अंक लक्ष्य • 6 अनुभाग",
       "chapters": [
         {
-          "id": "01_jeev_jagat",
+          "id": "neet-bio-01",
+          "section": "bio11",
           "code": "CH01",
-          "subject": "Biology",
-          "title_hi": "जीव जगत",
-          "title_en": "The Living World",
-          "status": "LIVE",
-          "questions": [
+          "title": "जीव जगत",
+          "subtitle": "The Living World",
+          "items": [
             {
-              "id": "biocode",
+              "id": "neet-bio-01-biocode",
               "title": "BioCode",
-              "subtitle": "Concept notes",
-              "color": "teal",
-              "btn": "Open Preview",
-              "file": "bio_hack_flow.html",
-              "path": "./Chapters/01_jeev_jagat/bio_hack_flow.html",
-              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH01/CH01_Jeev_Jagat_BioCode.html",
-              "flow": "BIO_HACK_FLOW",
-              "size_kb": 87
+              "subtitle": "Concept Notes",
+              "type": "tool",
+              "url": "./Chapters/01_jeev_jagat/bio_hack_flow.html"
             },
             {
-              "id": "sonicbook",
+              "id": "neet-bio-01-sonicbook",
               "title": "SonicBook",
-              "subtitle": "Audio guide",
-              "color": "blue",
-              "btn": "Open Preview",
-              "file": "chapter_sonic_book.html",
-              "path": "./Chapters/01_jeev_jagat/chapter_sonic_book.html",
-              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH01/CH01_Jeev_Jagat_SonicBook.html",
-              "flow": "BOOK_FLOW",
-              "size_kb": 97
+              "subtitle": "Audio Guide",
+              "type": "tool",
+              "url": "./Chapters/01_jeev_jagat/chapter_sonic_book.html"
             },
             {
-              "id": "examarena",
+              "id": "neet-bio-01-examarena",
               "title": "ExamArena",
-              "subtitle": "Practice test",
-              "color": "purple",
-              "btn": "Open Preview",
-              "file": "cbt_flow.html",
-              "path": "./Chapters/01_jeev_jagat/cbt_flow.html",
-              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH01/CH01_Jeev_Jagat_ExamArena.html",
-              "flow": "CBT_FLOW",
-              "size_kb": 221
+              "subtitle": "Practice Test",
+              "type": "tool",
+              "url": "./Chapters/01_jeev_jagat/cbt_flow.html"
             },
             {
-              "id": "linelens",
+              "id": "neet-bio-01-linelens",
               "title": "LineLens",
-              "subtitle": "NCERT line-by-line",
-              "color": "amber",
-              "btn": "Open Preview",
-              "file": "ncert_flow.html",
-              "path": "./Chapters/01_jeev_jagat/ncert_flow.html",
-              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH01/CH01_Jeev_Jagat_LineLens.html",
-              "flow": "NCERT_FLOW",
-              "size_kb": 56
+              "subtitle": "NCERT Line-by-Line",
+              "type": "tool",
+              "url": "./Chapters/01_jeev_jagat/ncert_flow.html"
             },
             {
-              "id": "memokey",
+              "id": "neet-bio-01-memokey",
               "title": "MemoKey",
-              "subtitle": "Revision cards",
-              "color": "green",
-              "btn": "Open Preview",
-              "file": "memokey_flow.html",
-              "path": "./Chapters/01_jeev_jagat/memokey_flow.html",
-              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH01/CH01_Jeev_Jagat_MemoKey.html",
-              "flow": "NCERT_FLOW",
-              "size_kb": 55
+              "subtitle": "Revision Cards",
+              "type": "tool",
+              "url": "./Chapters/01_jeev_jagat/memokey_flow.html"
             },
             {
-              "id": "pyqvault",
+              "id": "neet-bio-01-pyqvault",
               "title": "PYQVault",
-              "subtitle": "PYQ bank",
-              "color": "crimson",
-              "btn": "Open Preview",
-              "file": "pyq_vault.html",
-              "path": "./Chapters/01_jeev_jagat/pyq_vault.html",
-              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH01/CH01_Jeev_Jagat_PYQVault.html",
-              "flow": "CBT_FLOW",
-              "size_kb": 62
-            }
-          ],
-          "books": [
+              "subtitle": "PYQ Bank",
+              "type": "tool",
+              "url": "./Chapters/01_jeev_jagat/pyq_vault.html"
+            },
             {
-              "id": "ncertvault",
+              "id": "neet-bio-01-ncertvault",
               "title": "NcertVault",
               "subtitle": "NCERT PDF",
-              "color": "teal",
-              "btn": "Open Preview",
+              "type": "pdf",
               "url": "https://drive.google.com/file/d/1ni0JSvOzHLNy4-wp_rVwsqjK5frbYFN5/preview"
             },
             {
-              "id": "notecraft",
+              "id": "neet-bio-01-notecraft",
               "title": "NoteCraft",
-              "subtitle": "Class notes",
-              "color": "blue",
-              "btn": "Open Preview",
+              "subtitle": "Class Notes PDF",
+              "type": "pdf",
               "url": "https://drive.google.com/file/d/1Tg2AI_WH2Dp42HWTF9ovi9N8_udJlsS4/preview"
             },
             {
-              "id": "biocodesol",
+              "id": "neet-bio-01-biocodesol",
               "title": "BioCodeSol",
-              "subtitle": "PDF solution",
-              "color": "green",
-              "btn": "Open Preview",
+              "subtitle": "PDF Solution",
+              "type": "pdf",
               "url": "https://drive.google.com/file/d/1l3F9RdntkEDZQhnlx7LL-QQtheWQ6ZLS/preview"
             },
             {
-              "id": "examarenasol",
+              "id": "neet-bio-01-examarenasol",
               "title": "ExamArenaSol",
-              "subtitle": "PDF solution",
-              "color": "purple",
-              "btn": "Open Preview",
+              "subtitle": "PDF Solution",
+              "type": "pdf",
               "url": "https://drive.google.com/file/d/1x_8yDKd3c83bB6bwXFo1Q-Cfvnl4eQRF/preview"
             },
             {
-              "id": "pyqvaultsol",
+              "id": "neet-bio-01-pyqvaultsol",
               "title": "PYQVaultSol",
-              "subtitle": "PDF solution",
-              "color": "crimson",
-              "btn": "Open Preview",
+              "subtitle": "PDF Solution",
+              "type": "pdf",
               "url": "https://drive.google.com/file/d/1aNtQIFNyDOSgHDcSNlpYWT6ZHMjLjAyz/preview"
-            }
-          ],
-          "lectures": [
+            },
             {
-              "id": "ncert_lbl",
+              "id": "neet-bio-01-lec-lbl",
               "title": "NCERT Line by Line",
               "subtitle": "Lecture",
-              "color": "crimson",
-              "btn": "Open Lecture",
+              "type": "lecture",
               "url": "https://www.youtube.com/embed/Ob7phHg4Tu0"
             },
             {
-              "id": "podcast",
+              "id": "neet-bio-01-lec-podcast",
               "title": "Podcast",
               "subtitle": "Lecture",
-              "color": "blue",
-              "btn": "Open Lecture",
+              "type": "lecture",
               "url": "https://www.youtube.com/embed/-f-a0XgN5bY"
             },
             {
-              "id": "one_shot",
+              "id": "neet-bio-01-lec-oneshot",
               "title": "One Shot",
               "subtitle": "Lecture",
-              "color": "purple",
-              "btn": "Open Lecture",
+              "type": "lecture",
               "url": "https://www.youtube.com/embed/KMsANhsyFKU"
             }
           ]
         },
         {
-          "id": "02_jeev_jagat_ka_vargikaran",
+          "id": "neet-bio-02",
+          "section": "bio11",
           "code": "CH02",
-          "subject": "Biology",
-          "title_hi": "जीव जगत का वर्गीकरण",
-          "title_en": "Biological Classification",
-          "status": "LIVE",
-          "questions": [
+          "title": "जीव जगत का वर्गीकरण",
+          "subtitle": "Biological Classification",
+          "items": [
             {
-              "id": "biocode",
+              "id": "neet-bio-02-biocode",
               "title": "BioCode",
-              "subtitle": "Concept notes",
-              "color": "teal",
-              "btn": "Open Preview",
-              "file": "bio_hack_flow.html",
-              "path": "./Chapters/02_jeev_jagat_ka_vargikaran/bio_hack_flow.html",
-              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH02/CH02_Jeev_Jagat_Ka_Vargikaran_BioCode.html",
-              "flow": "BIO_HACK_FLOW",
-              "size_kb": 302
+              "subtitle": "Concept Notes",
+              "type": "tool",
+              "url": "./Chapters/02_jeev_jagat_ka_vargikaran/bio_hack_flow.html"
             },
             {
-              "id": "sonicbook",
+              "id": "neet-bio-02-sonicbook",
               "title": "SonicBook",
-              "subtitle": "Audio guide",
-              "color": "blue",
-              "btn": "Open Preview",
-              "file": "chapter_sonic_book.html",
-              "path": "./Chapters/02_jeev_jagat_ka_vargikaran/chapter_sonic_book.html",
-              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH02/CH02_Jeev_Jagat_Ka_Vargikaran_SonicBook.html",
-              "flow": "BOOK_FLOW",
-              "size_kb": 141
+              "subtitle": "Audio Guide",
+              "type": "tool",
+              "url": "./Chapters/02_jeev_jagat_ka_vargikaran/chapter_sonic_book.html"
             },
             {
-              "id": "examarena",
+              "id": "neet-bio-02-examarena",
               "title": "ExamArena",
-              "subtitle": "Practice test",
-              "color": "purple",
-              "btn": "Open Preview",
-              "file": "cbt_flow.html",
-              "path": "./Chapters/02_jeev_jagat_ka_vargikaran/cbt_flow.html",
-              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH02/CH02_Jeev_Jagat_Ka_Vargikaran_ExamArena.html",
-              "flow": "CBT_FLOW",
-              "size_kb": 292
+              "subtitle": "Practice Test",
+              "type": "tool",
+              "url": "./Chapters/02_jeev_jagat_ka_vargikaran/cbt_flow.html"
             },
             {
-              "id": "linelens",
+              "id": "neet-bio-02-linelens",
               "title": "LineLens",
-              "subtitle": "NCERT line-by-line",
-              "color": "amber",
-              "btn": "Open Preview",
-              "file": "ncert_flow.html",
-              "path": "./Chapters/02_jeev_jagat_ka_vargikaran/ncert_flow.html",
-              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH02/CH02_Jeev_Jagat_Ka_Vargikaran_LineLens.html",
-              "flow": "NCERT_FLOW",
-              "size_kb": 95
+              "subtitle": "NCERT Line-by-Line",
+              "type": "tool",
+              "url": "./Chapters/02_jeev_jagat_ka_vargikaran/ncert_flow.html"
             },
             {
-              "id": "memokey",
+              "id": "neet-bio-02-memokey",
               "title": "MemoKey",
-              "subtitle": "Revision cards",
-              "color": "green",
-              "btn": "Open Preview",
-              "file": "memokey_flow.html",
-              "path": "./Chapters/02_jeev_jagat_ka_vargikaran/memokey_flow.html",
-              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH02/CH02_Jeev_Jagat_Ka_Vargikaran_MemoKey.html",
-              "flow": "NCERT_FLOW",
-              "size_kb": 93
+              "subtitle": "Revision Cards",
+              "type": "tool",
+              "url": "./Chapters/02_jeev_jagat_ka_vargikaran/memokey_flow.html"
             },
             {
-              "id": "pyqvault",
+              "id": "neet-bio-02-pyqvault",
               "title": "PYQVault",
-              "subtitle": "PYQ bank",
-              "color": "crimson",
-              "btn": "Open Preview",
-              "file": "pyq_vault.html",
-              "path": "./Chapters/02_jeev_jagat_ka_vargikaran/pyq_vault.html",
-              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH02/CH02_Jeev_Jagat_Ka_Vargikaran_PYQVault.html",
-              "flow": "CBT_FLOW",
-              "size_kb": 185
-            }
-          ],
-          "books": [
+              "subtitle": "PYQ Bank",
+              "type": "tool",
+              "url": "./Chapters/02_jeev_jagat_ka_vargikaran/pyq_vault.html"
+            },
             {
-              "id": "ncertvault",
+              "id": "neet-bio-02-ncertvault",
               "title": "NcertVault",
               "subtitle": "NCERT PDF",
-              "color": "teal",
-              "btn": "Open Preview",
+              "type": "pdf",
               "url": "https://drive.google.com/file/d/1Lu0nWOBMlLFjifaB0IIQIdM_ckZeqxVy/preview"
             },
             {
-              "id": "notecraft",
+              "id": "neet-bio-02-notecraft",
               "title": "NoteCraft",
-              "subtitle": "Class notes",
-              "color": "blue",
-              "btn": "Open Preview",
+              "subtitle": "Class Notes PDF",
+              "type": "pdf",
               "url": "https://drive.google.com/file/d/18b6nTAtvMuKVvq2f8bCJzWgxTzwqUzil/preview"
             },
             {
-              "id": "biocodesol",
+              "id": "neet-bio-02-biocodesol",
               "title": "BioCodeSol",
-              "subtitle": "PDF solution",
-              "color": "green",
-              "btn": "Open Preview",
+              "subtitle": "PDF Solution",
+              "type": "pdf",
               "url": "https://drive.google.com/file/d/1TUwF_W47QO3ZAlDOKzanMRIPW7B0UIRt/preview"
             },
             {
-              "id": "examarenasol",
+              "id": "neet-bio-02-examarenasol",
               "title": "ExamArenaSol",
-              "subtitle": "PDF solution",
-              "color": "purple",
-              "btn": "Open Preview",
+              "subtitle": "PDF Solution",
+              "type": "pdf",
               "url": "https://drive.google.com/file/d/1ulOFkXgSpsf-WHitZXlYCjt8zb635rk9/preview"
             },
             {
-              "id": "pyqvaultsol",
+              "id": "neet-bio-02-pyqvaultsol",
               "title": "PYQVaultSol",
-              "subtitle": "PDF solution",
-              "color": "crimson",
-              "btn": "Open Preview",
+              "subtitle": "PDF Solution",
+              "type": "pdf",
               "url": "https://drive.google.com/file/d/1400C9M0L-AuwwVC5DtZEeqk5mJgvFSA3/preview"
-            }
-          ],
-          "lectures": [
+            },
             {
-              "id": "ncert_lbl",
+              "id": "neet-bio-02-lec-lbl",
               "title": "NCERT Line by Line",
               "subtitle": "Lecture",
-              "color": "crimson",
-              "btn": "Open Lecture",
+              "type": "lecture",
               "url": "https://www.youtube.com/embed/jemg21wH9vk"
             },
             {
-              "id": "podcast",
+              "id": "neet-bio-02-lec-podcast",
               "title": "Podcast",
               "subtitle": "Lecture",
-              "color": "blue",
-              "btn": "Open Lecture",
+              "type": "lecture",
               "url": "https://www.youtube.com/embed/bQ4WIHMx3AI"
             },
             {
-              "id": "one_shot",
+              "id": "neet-bio-02-lec-oneshot",
               "title": "One Shot",
               "subtitle": "Lecture",
-              "color": "purple",
-              "btn": "Open Lecture",
+              "type": "lecture",
               "url": "https://www.youtube.com/embed/TBKhPo7rcoY"
             }
           ]
         },
         {
-          "id": "03_vanaspati_jagat",
+          "id": "neet-bio-03",
+          "section": "bio11",
           "code": "CH03",
-          "subject": "Biology",
-          "title_hi": "वनस्पति जगत",
-          "title_en": "Plant Kingdom",
-          "status": "LIVE",
-          "questions": [
+          "title": "वनस्पति जगत",
+          "subtitle": "Plant Kingdom",
+          "items": [
             {
-              "id": "biocode",
+              "id": "neet-bio-03-biocode",
               "title": "BioCode",
-              "subtitle": "Concept notes",
-              "color": "teal",
-              "btn": "Open Preview",
-              "file": "bio_hack_flow.html",
-              "path": "./Chapters/03_vanaspati_jagat/bio_hack_flow.html",
-              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH03/Plant_Kingdom_BioCode.html",
-              "flow": "BIO_HACK_FLOW",
-              "size_kb": 273
+              "subtitle": "Concept Notes",
+              "type": "tool",
+              "url": "./Chapters/03_vanaspati_jagat/bio_hack_flow.html"
             },
             {
-              "id": "sonicbook",
+              "id": "neet-bio-03-sonicbook",
               "title": "SonicBook",
-              "subtitle": "Audio guide",
-              "color": "blue",
-              "btn": "Open Preview",
-              "file": "chapter_sonic_book.html",
-              "path": "./Chapters/03_vanaspati_jagat/chapter_sonic_book.html",
-              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH03/Plant_Kingdom_sonicbook.html",
-              "flow": "BOOK_FLOW",
-              "size_kb": 121
+              "subtitle": "Audio Guide",
+              "type": "tool",
+              "url": "./Chapters/03_vanaspati_jagat/chapter_sonic_book.html"
             },
             {
-              "id": "examarena",
+              "id": "neet-bio-03-examarena",
               "title": "ExamArena",
-              "subtitle": "Practice test",
-              "color": "purple",
-              "btn": "Open Preview",
-              "file": "cbt_flow.html",
-              "path": "./Chapters/03_vanaspati_jagat/cbt_flow.html",
-              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH03/Plant_Kingdom_ExamArena.html",
-              "flow": "CBT_FLOW",
-              "size_kb": 278
+              "subtitle": "Practice Test",
+              "type": "tool",
+              "url": "./Chapters/03_vanaspati_jagat/cbt_flow.html"
             },
             {
-              "id": "linelens",
+              "id": "neet-bio-03-linelens",
               "title": "LineLens",
-              "subtitle": "NCERT line-by-line",
-              "color": "amber",
-              "btn": "Open Preview",
-              "file": "ncert_flow.html",
-              "path": "./Chapters/03_vanaspati_jagat/ncert_flow.html",
-              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH03/Plant_Kingdom_LineLens.html",
-              "flow": "NCERT_FLOW",
-              "size_kb": 86
+              "subtitle": "NCERT Line-by-Line",
+              "type": "tool",
+              "url": "./Chapters/03_vanaspati_jagat/ncert_flow.html"
             },
             {
-              "id": "memokey",
+              "id": "neet-bio-03-memokey",
               "title": "MemoKey",
-              "subtitle": "Revision cards",
-              "color": "green",
-              "btn": "Open Preview",
-              "file": "memokey_flow.html",
-              "path": "./Chapters/03_vanaspati_jagat/memokey_flow.html",
-              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH03/Plant_Kingdom_MemoKey.html",
-              "flow": "NCERT_FLOW",
-              "size_kb": 63
+              "subtitle": "Revision Cards",
+              "type": "tool",
+              "url": "./Chapters/03_vanaspati_jagat/memokey_flow.html"
             },
             {
-              "id": "pyqvault",
+              "id": "neet-bio-03-pyqvault",
               "title": "PYQVault",
-              "subtitle": "PYQ bank",
-              "color": "crimson",
-              "btn": "Open Preview",
-              "file": "pyq_vault.html",
-              "path": "./Chapters/03_vanaspati_jagat/pyq_vault.html",
-              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH03/Plant_Kingdom_PYQVault.html",
-              "flow": "CBT_FLOW",
-              "size_kb": 150
-            }
-          ],
-          "books": [
+              "subtitle": "PYQ Bank",
+              "type": "tool",
+              "url": "./Chapters/03_vanaspati_jagat/pyq_vault.html"
+            },
             {
-              "id": "ncertvault",
+              "id": "neet-bio-03-ncertvault",
               "title": "NcertVault",
               "subtitle": "NCERT PDF",
-              "color": "teal",
-              "btn": "Open Preview",
+              "type": "pdf",
               "url": "https://drive.google.com/file/d/1nYtyXEKBgLhgnGOq_BqzRXbHkVvEabR3/preview"
             },
             {
-              "id": "notecraft",
+              "id": "neet-bio-03-notecraft",
               "title": "NoteCraft",
-              "subtitle": "Class notes",
-              "color": "blue",
-              "btn": "Open Preview",
+              "subtitle": "Class Notes PDF",
+              "type": "pdf",
               "url": "https://drive.google.com/file/d/1JfdFENEkXvTnCjmweYMl3TmHnQrQ_NlY/preview"
             },
             {
-              "id": "biocodesol",
+              "id": "neet-bio-03-biocodesol",
               "title": "BioCodeSol",
-              "subtitle": "PDF solution",
-              "color": "green",
-              "btn": "Open Preview",
+              "subtitle": "PDF Solution",
+              "type": "pdf",
               "url": "https://drive.google.com/file/d/1CvF_Py1M2p28xE72kdlXATNZiXjPK_Ws/preview"
             },
             {
-              "id": "examarenasol",
+              "id": "neet-bio-03-examarenasol",
               "title": "ExamArenaSol",
-              "subtitle": "PDF solution",
-              "color": "purple",
-              "btn": "Open Preview",
+              "subtitle": "PDF Solution",
+              "type": "pdf",
               "url": "https://drive.google.com/file/d/1HIg4QqyTKoA0jmNCYN_vF18sLU2BzEEA/preview"
             },
             {
-              "id": "pyqvaultsol",
+              "id": "neet-bio-03-pyqvaultsol",
               "title": "PYQVaultSol",
-              "subtitle": "PDF solution",
-              "color": "crimson",
-              "btn": "Open Preview",
+              "subtitle": "PDF Solution",
+              "type": "pdf",
               "url": "https://drive.google.com/file/d/1hKRQMkIvb5KHrsiyhbR-m2Vl28Ps9R7i/preview"
-            }
-          ],
-          "lectures": [
+            },
             {
-              "id": "ncert_lbl",
+              "id": "neet-bio-03-lec-lbl",
               "title": "NCERT Line by Line",
               "subtitle": "Lecture",
-              "color": "crimson",
-              "btn": "Open Lecture",
+              "type": "lecture",
               "url": "https://www.youtube.com/embed/-DF8zl2SqPU"
             },
             {
-              "id": "podcast",
+              "id": "neet-bio-03-lec-podcast",
               "title": "Podcast",
               "subtitle": "Lecture",
-              "color": "blue",
-              "btn": "Open Lecture",
+              "type": "lecture",
               "url": "https://www.youtube.com/embed/TUHQ6nYz_is"
             },
             {
-              "id": "one_shot",
+              "id": "neet-bio-03-lec-oneshot",
               "title": "One Shot",
               "subtitle": "Lecture",
-              "color": "purple",
-              "btn": "Open Lecture",
+              "type": "lecture",
               "url": "https://www.youtube.com/embed/QXITSKxpxqA"
             }
           ]
         },
         {
-          "id": "04_prani_jagat",
+          "id": "neet-bio-04",
+          "section": "bio11",
           "code": "CH04",
-          "subject": "Biology",
-          "title_hi": "प्राणी जगत",
-          "title_en": "Animal Kingdom",
-          "status": "LIVE",
-          "questions": [
+          "title": "प्राणी जगत",
+          "subtitle": "Animal Kingdom",
+          "items": [
             {
-              "id": "biocode",
+              "id": "neet-bio-04-biocode",
               "title": "BioCode",
-              "subtitle": "Concept notes",
-              "color": "teal",
-              "btn": "Open Preview",
-              "file": "bio_hack_flow.html",
-              "path": "./Chapters/04_prani_jagat/bio_hack_flow.html",
-              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH04/Biology_Animal_Kingdom_BioCode.html",
-              "flow": "BIO_HACK_FLOW",
-              "size_kb": 241
+              "subtitle": "Concept Notes",
+              "type": "tool",
+              "url": "./Chapters/04_prani_jagat/bio_hack_flow.html"
             },
             {
-              "id": "sonicbook",
+              "id": "neet-bio-04-sonicbook",
               "title": "SonicBook",
-              "subtitle": "Audio guide",
-              "color": "blue",
-              "btn": "Open Preview",
-              "file": "chapter_sonic_book.html",
-              "path": "./Chapters/04_prani_jagat/chapter_sonic_book.html",
-              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH04/Animal_Kingdom_sonic_book.html",
-              "flow": "BOOK_FLOW",
-              "size_kb": 146
+              "subtitle": "Audio Guide",
+              "type": "tool",
+              "url": "./Chapters/04_prani_jagat/chapter_sonic_book.html"
             },
             {
-              "id": "examarena",
+              "id": "neet-bio-04-examarena",
               "title": "ExamArena",
-              "subtitle": "Practice test",
-              "color": "purple",
-              "btn": "Open Preview",
-              "file": "cbt_flow.html",
-              "path": "./Chapters/04_prani_jagat/cbt_flow.html",
-              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH04/Animal_Kingdom_ExamArena.html",
-              "flow": "CBT_FLOW",
-              "size_kb": 104
+              "subtitle": "Practice Test",
+              "type": "tool",
+              "url": "./Chapters/04_prani_jagat/cbt_flow.html"
             },
             {
-              "id": "linelens",
+              "id": "neet-bio-04-linelens",
               "title": "LineLens",
-              "subtitle": "NCERT line-by-line",
-              "color": "amber",
-              "btn": "Open Preview",
-              "file": "ncert_flow.html",
-              "path": "./Chapters/04_prani_jagat/ncert_flow.html",
-              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH04/Animal_Kingdom_LineLens.html",
-              "flow": "NCERT_FLOW",
-              "size_kb": 41
+              "subtitle": "NCERT Line-by-Line",
+              "type": "tool",
+              "url": "./Chapters/04_prani_jagat/ncert_flow.html"
             },
             {
-              "id": "memokey",
+              "id": "neet-bio-04-memokey",
               "title": "MemoKey",
-              "subtitle": "Revision cards",
-              "color": "green",
-              "btn": "Open Preview",
-              "file": "memokey_flow.html",
-              "path": "./Chapters/04_prani_jagat/memokey_flow.html",
-              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH04/Animal_Kingdom_MemoKey.html",
-              "flow": "NCERT_FLOW",
-              "size_kb": 38
+              "subtitle": "Revision Cards",
+              "type": "tool",
+              "url": "./Chapters/04_prani_jagat/memokey_flow.html"
             },
             {
-              "id": "pyqvault",
+              "id": "neet-bio-04-pyqvault",
               "title": "PYQVault",
-              "subtitle": "PYQ bank",
-              "color": "crimson",
-              "btn": "Open Preview",
-              "file": "pyq_vault.html",
-              "path": "./Chapters/04_prani_jagat/pyq_vault.html",
-              "external_url": "https://drdipanshujaiswal-cloud.github.io/CH04/Animal_Kingdom_PYQVault.html",
-              "flow": "CBT_FLOW",
-              "size_kb": 48
-            }
-          ],
-          "books": [
+              "subtitle": "PYQ Bank",
+              "type": "tool",
+              "url": "./Chapters/04_prani_jagat/pyq_vault.html"
+            },
             {
-              "id": "ncertvault",
+              "id": "neet-bio-04-ncertvault",
               "title": "NcertVault",
               "subtitle": "NCERT PDF",
-              "color": "teal",
-              "btn": "Open Preview",
+              "type": "pdf",
               "url": "https://drive.google.com/file/d/118JDF_Axtpb-vd38IveLy2Q2FWG1_tdX/preview"
             },
             {
-              "id": "notecraft",
-              "title": "NoteCraft",
-              "subtitle": "Class notes",
-              "color": "blue",
-              "btn": "Open Preview",
-              "url": "",
-              "flagged_url": "https://drive.google.com/file/d/1PgK4R_c_Nd8AdG1_pJNagExKq8eQK7q/preview",
-              "slot_hint": "HTTP 404 detected on Google Drive ID 1PgK4R_c_Nd8AdG1_pJNagExKq8eQK7q — नया valid share link जोड़ें"
-            },
-            {
-              "id": "biocodesol",
+              "id": "neet-bio-04-biocodesol",
               "title": "BioCodeSol",
-              "subtitle": "PDF solution",
-              "color": "green",
-              "btn": "Open Preview",
+              "subtitle": "PDF Solution",
+              "type": "pdf",
               "url": "https://drive.google.com/file/d/1spmKBm4RR3P6AG1w2f5aZDi4CM-qTDR8/preview"
             },
             {
-              "id": "examarenasol",
+              "id": "neet-bio-04-examarenasol",
               "title": "ExamArenaSol",
-              "subtitle": "PDF solution",
-              "color": "purple",
-              "btn": "Open Preview",
+              "subtitle": "PDF Solution",
+              "type": "pdf",
               "url": "https://drive.google.com/file/d/1NsRiCDFNbTAHwi3Lv3kZbJ8MSCioJCm3/preview"
             },
             {
-              "id": "pyqvaultsol",
+              "id": "neet-bio-04-pyqvaultsol",
               "title": "PYQVaultSol",
-              "subtitle": "PDF solution",
-              "color": "crimson",
-              "btn": "Open Preview",
+              "subtitle": "PDF Solution",
+              "type": "pdf",
               "url": "https://drive.google.com/file/d/1jrjUBsvTkYvkWcU0TSVUKKFuaVP1fYtj/preview"
-            }
-          ],
-          "lectures": [
+            },
             {
-              "id": "mind_map",
+              "id": "neet-bio-04-lec-mindmap",
               "title": "Mind Map",
               "subtitle": "Lecture",
-              "color": "teal",
-              "btn": "Open Lecture",
+              "type": "lecture",
               "url": "https://www.youtube.com/embed/i3d0FgFfGw8"
             },
             {
-              "id": "ncert_lbl",
+              "id": "neet-bio-04-lec-lbl",
               "title": "NCERT Line by Line",
               "subtitle": "Lecture",
-              "color": "crimson",
-              "btn": "Open Lecture",
+              "type": "lecture",
               "url": "https://www.youtube.com/embed/xVUxkMdovus"
             },
             {
-              "id": "one_shot",
+              "id": "neet-bio-04-lec-oneshot",
               "title": "One Shot",
               "subtitle": "Lecture",
-              "color": "purple",
-              "btn": "Open Lecture",
+              "type": "lecture",
               "url": "https://www.youtube.com/embed/-ZLjAIHR9hM"
+            }
+          ]
+        },
+        {
+          "id": "neet-bio-20",
+          "section": "bio12",
+          "code": "CH20",
+          "title": "पुष्पी पादपों में लैंगिक जनन",
+          "subtitle": "Class 12 Biology • Read-Only PDF",
+          "items": [
+            {
+              "id": "neet-bio-20-pdf",
+              "title": "पुष्पी पादपों में लैंगिक जनन",
+              "subtitle": "CH20 • क्लास नोट्स PDF (/preview)",
+              "type": "pdf",
+              "url": "https://drive.google.com/file/d/1fEev1_bPQ-G_iXjDugKDaJITW1o3tsyf/preview"
+            }
+          ]
+        },
+        {
+          "id": "neet-bio-21",
+          "section": "bio12",
+          "code": "CH21",
+          "title": "मानव जनन",
+          "subtitle": "Class 12 Biology • Read-Only PDF",
+          "items": [
+            {
+              "id": "neet-bio-21-pdf",
+              "title": "मानव जनन",
+              "subtitle": "CH21 • क्लास नोट्स PDF (/preview)",
+              "type": "pdf",
+              "url": "https://drive.google.com/file/d/1zGz6a1x-kQb7d36gM4umNLSTDyB3BUFS/preview"
+            }
+          ]
+        },
+        {
+          "id": "neet-bio-22",
+          "section": "bio12",
+          "code": "CH22",
+          "title": "जनन स्वास्थ्य",
+          "subtitle": "Class 12 Biology • Read-Only PDF",
+          "items": [
+            {
+              "id": "neet-bio-22-pdf",
+              "title": "जनन स्वास्थ्य",
+              "subtitle": "CH22 • क्लास नोट्स PDF (/preview)",
+              "type": "pdf",
+              "url": "https://drive.google.com/file/d/177JCneP88YLZBbXUBfAgCSoqJw2dOATn/preview"
+            }
+          ]
+        },
+        {
+          "id": "neet-bio-23",
+          "section": "bio12",
+          "code": "CH23",
+          "title": "वंशागति तथा विविधता के सिद्धांत",
+          "subtitle": "Class 12 Biology • Read-Only PDF",
+          "items": [
+            {
+              "id": "neet-bio-23-pdf",
+              "title": "वंशागति तथा विविधता के सिद्धांत",
+              "subtitle": "CH23 • क्लास नोट्स PDF (/preview)",
+              "type": "pdf",
+              "url": "https://drive.google.com/file/d/1mpxhTO_ISRdmxifJpfAqd8RZ7cIOW33f/preview"
+            }
+          ]
+        },
+        {
+          "id": "neet-bio-24",
+          "section": "bio12",
+          "code": "CH24",
+          "title": "वंशागति के आण्विक आधार",
+          "subtitle": "Class 12 Biology • Read-Only PDF",
+          "items": [
+            {
+              "id": "neet-bio-24-pdf",
+              "title": "वंशागति के आण्विक आधार",
+              "subtitle": "CH24 • क्लास नोट्स PDF (/preview)",
+              "type": "pdf",
+              "url": "https://drive.google.com/file/d/1OX5xQKuwlp02g5gQfXd12bgK8FvobcdM/preview"
+            }
+          ]
+        },
+        {
+          "id": "neet-bio-25",
+          "section": "bio12",
+          "code": "CH25",
+          "title": "विकास",
+          "subtitle": "Class 12 Biology • Read-Only PDF",
+          "items": [
+            {
+              "id": "neet-bio-25-pdf",
+              "title": "विकास",
+              "subtitle": "CH25 • क्लास नोट्स PDF (/preview)",
+              "type": "pdf",
+              "url": "https://drive.google.com/file/d/12-HnxSO84CSKwmtG5mztuluGV2K7kVm6/preview"
+            }
+          ]
+        },
+        {
+          "id": "neet-bio-26",
+          "section": "bio12",
+          "code": "CH26",
+          "title": "मानव स्वास्थ्य तथा रोग",
+          "subtitle": "Class 12 Biology • Read-Only PDF",
+          "items": [
+            {
+              "id": "neet-bio-26-pdf",
+              "title": "मानव स्वास्थ्य तथा रोग",
+              "subtitle": "CH26 • क्लास नोट्स PDF (/preview)",
+              "type": "pdf",
+              "url": "https://drive.google.com/file/d/1HSREWK7IZUdFoZ4E06R16pyK1owEy_Y5/preview"
+            }
+          ]
+        },
+        {
+          "id": "neet-bio-27",
+          "section": "bio12",
+          "code": "CH27",
+          "title": "मानव कल्याण में सूक्ष्मजीव",
+          "subtitle": "Class 12 Biology • Read-Only PDF",
+          "items": [
+            {
+              "id": "neet-bio-27-pdf",
+              "title": "मानव कल्याण में सूक्ष्मजीव",
+              "subtitle": "CH27 • क्लास नोट्स PDF (/preview)",
+              "type": "pdf",
+              "url": "https://drive.google.com/file/d/1DcCfesLDgWaRHOp4rTCwjVd6nsYj7Lss/preview"
+            }
+          ]
+        },
+        {
+          "id": "neet-bio-28",
+          "section": "bio12",
+          "code": "CH28",
+          "title": "जैव प्रौद्योगिकी — सिद्धांत व प्रक्रम",
+          "subtitle": "Class 12 Biology • Read-Only PDF",
+          "items": [
+            {
+              "id": "neet-bio-28-pdf",
+              "title": "जैव प्रौद्योगिकी — सिद्धांत व प्रक्रम",
+              "subtitle": "CH28 • क्लास नोट्स PDF (/preview)",
+              "type": "pdf",
+              "url": "https://drive.google.com/file/d/1kZ5jGhS01muIUUmr7HP4LYn4zUCR_zLr/preview"
+            }
+          ]
+        },
+        {
+          "id": "neet-bio-29",
+          "section": "bio12",
+          "code": "CH29",
+          "title": "जैव प्रौद्योगिकी एवं उसके उपयोग",
+          "subtitle": "Class 12 Biology • Read-Only PDF",
+          "items": [
+            {
+              "id": "neet-bio-29-pdf",
+              "title": "जैव प्रौद्योगिकी एवं उसके उपयोग",
+              "subtitle": "CH29 • क्लास नोट्स PDF (/preview)",
+              "type": "pdf",
+              "url": "https://drive.google.com/file/d/17SoY529PAm58R3ChOgcwdfJ04Ouw4oex/preview"
+            }
+          ]
+        },
+        {
+          "id": "neet-bio-30",
+          "section": "bio12",
+          "code": "CH30",
+          "title": "जीव और समष्टियाँ",
+          "subtitle": "Class 12 Biology • Read-Only PDF",
+          "items": [
+            {
+              "id": "neet-bio-30-pdf",
+              "title": "जीव और समष्टियाँ",
+              "subtitle": "CH30 • क्लास नोट्स PDF (/preview)",
+              "type": "pdf",
+              "url": "https://drive.google.com/file/d/1mKtlpk86puhp-j29gRQJlvhaPlAS8RIm/preview"
+            }
+          ]
+        },
+        {
+          "id": "neet-bio-31",
+          "section": "bio12",
+          "code": "CH31",
+          "title": "पारितंत्र",
+          "subtitle": "Class 12 Biology • Read-Only PDF",
+          "items": [
+            {
+              "id": "neet-bio-31-pdf",
+              "title": "पारितंत्र",
+              "subtitle": "CH31 • क्लास नोट्स PDF (/preview)",
+              "type": "pdf",
+              "url": "https://drive.google.com/file/d/1Sie6Q9fFO5JWC5zWIPGJHO5QFU_wJCUv/preview"
+            }
+          ]
+        },
+        {
+          "id": "neet-bio-32",
+          "section": "bio12",
+          "code": "CH32",
+          "title": "जैव-विविधता एवं संरक्षण",
+          "subtitle": "Class 12 Biology • Read-Only PDF",
+          "items": [
+            {
+              "id": "neet-bio-32-pdf",
+              "title": "जैव-विविधता एवं संरक्षण",
+              "subtitle": "CH32 • क्लास नोट्स PDF (/preview)",
+              "type": "pdf",
+              "url": "https://drive.google.com/file/d/1Ypfgg4SbJL1LE31wzquWnnc1mdv9RoBj/preview"
             }
           ]
         }
       ]
     },
-    {
+    "mbbs": {
       "id": "mbbs",
       "title": "MBBS",
-      "subtitle": "1 CHAPTER · 1 LIVE",
-      "track_label": "Anatomy",
-      "icon": "stethoscope",
-      "accent": "teal",
-      "badge": "1st Yr",
-      "chapter_count": 1,
-      "live_count": 1,
+      "subtitle": "Anatomy • Year 1",
       "chapters": [
         {
-          "id": "mbbs_01_osteology_of_head_and_neck",
+          "id": "mbbs-01",
           "code": "CH01",
-          "subject": "Anatomy",
-          "title_hi": "Osteology of Head and Neck",
-          "title_en": "Track: Anatomy • Year 1",
-          "status": "LIVE",
-          "questions": [
+          "title": "Osteology of Head and Neck",
+          "subtitle": "Anatomy",
+          "items": [
             {
-              "id": "sonicbook",
+              "id": "mbbs-01-sonicbook",
               "title": "SonicBook",
-              "subtitle": "Audio guide",
-              "color": "blue",
-              "btn": "Open Preview",
-              "file": "chapter_sonic_book.html",
-              "path": "./Chapters/mbbs_01_osteology_of_head_and_neck/chapter_sonic_book.html",
-              "external_url": "https://drdipanshujaiswal-cloud.github.io/MBBS1/Osteology_of_Head_and_NeckSonicBook.html",
-              "flow": "BOOK_FLOW",
-              "size_kb": 117
+              "subtitle": "Audio Guide",
+              "type": "tool",
+              "url": "./Chapters/mbbs_01_osteology_of_head_and_neck/chapter_sonic_book.html"
             },
             {
-              "id": "sonicnotes",
+              "id": "mbbs-01-sonicnotes",
               "title": "SonicNotes",
-              "subtitle": "Concept notes",
-              "color": "teal",
-              "btn": "Open Preview",
-              "file": "bio_hack_flow.html",
-              "path": "./Chapters/mbbs_01_osteology_of_head_and_neck/bio_hack_flow.html",
-              "external_url": "https://drdipanshujaiswal-cloud.github.io/MBBS1/Osteology_of_Head_and_NeckSonicNotes.html",
-              "flow": "BIO_HACK_FLOW",
-              "size_kb": 41
-            }
-          ],
-          "books": [
-            {
-              "id": "ncertvault",
-              "title": "NcertVault",
-              "subtitle": "Reference PDF",
-              "color": "teal",
-              "btn": "Open Preview",
-              "url": "",
-              "slot_hint": "PENDING — Google Drive PDF link जल्द जोड़ें"
+              "subtitle": "Concept Notes",
+              "type": "tool",
+              "url": "./Chapters/mbbs_01_osteology_of_head_and_neck/bio_hack_flow.html"
             },
             {
-              "id": "notecraft",
-              "title": "NoteCraft",
-              "subtitle": "Class notes",
-              "color": "blue",
-              "btn": "Open Preview",
-              "url": "",
-              "slot_hint": "PENDING — Google Drive PDF link जल्द जोड़ें"
-            }
-          ],
-          "lectures": [
-            {
-              "id": "osteology_lecture",
+              "id": "mbbs-01-lecture",
               "title": "Osteology of Head and Neck",
               "subtitle": "Lecture",
-              "color": "crimson",
-              "btn": "Open Lecture",
+              "type": "lecture",
               "url": "https://www.youtube.com/embed/XhJytwUZX18"
             }
           ]
         }
       ]
     }
-  ]
+  }
 }
