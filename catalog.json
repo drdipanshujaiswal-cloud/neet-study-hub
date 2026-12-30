@@ -1,87 +1,26 @@
 {
-  "version": 10,
+  "version": 13,
   "appName": "MedSutra Core",
-  "defaultNeetSection": "phy11",
+  "defaultNeetSection": "bio11",
   "neetSections": [
-    {
-      "id": "phy11",
-      "label": "भौतिकी 11",
-      "maxMarks": 90
-    },
-    {
-      "id": "chem11",
-      "label": "रसायन विज्ञान 11",
-      "maxMarks": 90
-    },
     {
       "id": "bio11",
       "label": "जीव विज्ञान 11",
+      "shortLabel": "कक्षा 11",
       "maxMarks": 180
-    },
-    {
-      "id": "phy12",
-      "label": "भौतिकी 12",
-      "maxMarks": 90
-    },
-    {
-      "id": "chem12",
-      "label": "रसायन विज्ञान 12",
-      "maxMarks": 90
     },
     {
       "id": "bio12",
       "label": "जीव विज्ञान 12",
+      "shortLabel": "कक्षा 12",
       "maxMarks": 180
     }
   ],
   "tracks": {
-    "cch": {
-      "id": "cch",
-      "title": "CCH",
-      "subtitle": "Basic Life Sciences",
-      "chapters": [
-        {
-          "id": "cch-449",
-          "code": "449",
-          "title": "Human Anatomy and Physiology",
-          "subtitle": "Basic Life Sciences",
-          "items": [
-            {
-              "id": "cch-449-linelens",
-              "title": "LineLens",
-              "subtitle": "Line-by-line Notes",
-              "type": "tool",
-              "url": "./Chapters/cch_01_human_anatomy_and_physiology/ncert_flow.html"
-            },
-            {
-              "id": "cch-449-memokey",
-              "title": "MemoKey",
-              "subtitle": "Revision Cards",
-              "type": "tool",
-              "url": "./Chapters/cch_01_human_anatomy_and_physiology/memokey_flow.html"
-            },
-            {
-              "id": "cch-449-sonicbook",
-              "title": "SonicBook",
-              "subtitle": "Audio Guide",
-              "type": "tool",
-              "url": "./Chapters/cch_01_human_anatomy_and_physiology/chapter_sonic_book.html"
-            },
-            {
-              "id": "cch-449-lecture",
-              "title": "Human Anatomy and Physiology",
-              "subtitle": "Lecture",
-              "type": "lecture",
-              "url": "https://www.youtube.com/embed/RVhl3r012SU"
-            }
-          ]
-        }
-      ]
-    },
     "neet": {
       "id": "neet",
-      "title": "NEET",
-      "subtitle": "720 अंक लक्ष्य • 6 अनुभाग",
+      "title": "NEET Biology",
+      "subtitle": "कक्षा 11 (CH01–CH04) • कक्षा 12 (13 PDF)",
       "chapters": [
         {
           "id": "neet-bio-01",
@@ -684,12 +623,12 @@
           "id": "neet-bio-31",
           "section": "bio12",
           "code": "CH31",
-          "title": "पारितंत्र",
+          "title": "पारितन्त्र",
           "subtitle": "Class 12 Biology • Read-Only PDF",
           "items": [
             {
               "id": "neet-bio-31-pdf",
-              "title": "पारितंत्र",
+              "title": "पारितन्त्र",
               "subtitle": "CH31 • क्लास नोट्स PDF (/preview)",
               "type": "pdf",
               "url": "https://drive.google.com/file/d/1Sie6Q9fFO5JWC5zWIPGJHO5QFU_wJCUv/preview"
@@ -709,42 +648,6 @@
               "subtitle": "CH32 • क्लास नोट्स PDF (/preview)",
               "type": "pdf",
               "url": "https://drive.google.com/file/d/1Ypfgg4SbJL1LE31wzquWnnc1mdv9RoBj/preview"
-            }
-          ]
-        }
-      ]
-    },
-    "mbbs": {
-      "id": "mbbs",
-      "title": "MBBS",
-      "subtitle": "Anatomy • Year 1",
-      "chapters": [
-        {
-          "id": "mbbs-01",
-          "code": "CH01",
-          "title": "Osteology of Head and Neck",
-          "subtitle": "Anatomy",
-          "items": [
-            {
-              "id": "mbbs-01-sonicbook",
-              "title": "SonicBook",
-              "subtitle": "Audio Guide",
-              "type": "tool",
-              "url": "./Chapters/mbbs_01_osteology_of_head_and_neck/chapter_sonic_book.html"
-            },
-            {
-              "id": "mbbs-01-sonicnotes",
-              "title": "SonicNotes",
-              "subtitle": "Concept Notes",
-              "type": "tool",
-              "url": "./Chapters/mbbs_01_osteology_of_head_and_neck/bio_hack_flow.html"
-            },
-            {
-              "id": "mbbs-01-lecture",
-              "title": "Osteology of Head and Neck",
-              "subtitle": "Lecture",
-              "type": "lecture",
-              "url": "https://www.youtube.com/embed/XhJytwUZX18"
             }
           ]
         }

@@ -1,14 +1,14 @@
-/* MedSutra Core — Offline-First Service Worker v12 (evicts all legacy caches) */
-const CACHE_NAME = 'medsutra-core-v12';
+/* MedSutra Core — Offline-First Service Worker v13 (evicts all legacy caches) */
+const CACHE_NAME = 'medsutra-core-v13';
 
 const PRECACHE_URLS = [
   './',
   './index.html',
-  './hub.css?v=12',
-  './pdf_viewer.js?v=12',
-  './hub.js?v=12',
-  './chapter_runtime.js?v=12',
-  './catalog.json?v=12',
+  './hub.css?v=13',
+  './pdf_viewer.js?v=13',
+  './hub.js?v=13',
+  './chapter_runtime.js?v=13',
+  './catalog.json?v=13',
   './manifest.json',
   './assets/favicon.svg',
   './assets/icon_192.png',
@@ -40,14 +40,7 @@ const PRECACHE_URLS = [
   './Chapters/04_prani_jagat/bio_hack_flow.html',
   './Chapters/04_prani_jagat/ncert_flow.html',
   './Chapters/04_prani_jagat/memokey_flow.html',
-  './Chapters/04_prani_jagat/chapter_sonic_book.html',
-
-  './Chapters/cch_01_human_anatomy_and_physiology/ncert_flow.html',
-  './Chapters/cch_01_human_anatomy_and_physiology/memokey_flow.html',
-  './Chapters/cch_01_human_anatomy_and_physiology/chapter_sonic_book.html',
-
-  './Chapters/mbbs_01_osteology_of_head_and_neck/chapter_sonic_book.html',
-  './Chapters/mbbs_01_osteology_of_head_and_neck/bio_hack_flow.html'
+  './Chapters/04_prani_jagat/chapter_sonic_book.html'
 ];
 
 self.addEventListener('install', (event) => {

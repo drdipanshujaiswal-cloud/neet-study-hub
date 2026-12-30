@@ -244,10 +244,10 @@ button { font: inherit; }
   flex-shrink: 0;
 }
 
-/* NEET 6 Section Chips */
+/* Biology Section Chips (Class 11 / Class 12) */
 .ms-sec-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -553,7 +553,7 @@ button { font: inherit; }
   font-size: 13.5px;
 }
 
-/* Fixed Bottom Bar: ONLY 4 tabs (Home | CCH | NEET | MBBS) */
+/* Fixed Bottom Bar: ONLY 3 tabs (Home | कक्षा 11 | कक्षा 12) */
 .ms-bottom-nav {
   position: fixed;
   bottom: 0;
@@ -570,7 +570,7 @@ button { font: inherit; }
   max-width: 960px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   height: var(--nav-h);
 }
 
@@ -1127,7 +1127,7 @@ button { font: inherit; }
 }
 
 @media (min-width: 680px) {
-  .ms-tracks-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ms-tracks-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ms-track-card { flex-direction: column; align-items: flex-start; min-height: 146px; }
   .ms-track-card .ms-chevron { align-self: flex-end; margin-top: auto; }
 }

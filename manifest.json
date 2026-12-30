@@ -1,7 +1,7 @@
 {
   "name": "MedSutra Core",
   "short_name": "MedSutra",
-  "description": "MedSutra Core — Midnight Indigo offline-ready study hub for CCH, NEET, and MBBS with Annotate, active reading timer, and manual Submit tracker.",
+  "description": "MedSutra Core — Locked Midnight Indigo study hub for NEET Biology Class 11 (CH01–CH04) and Class 12 (13 PDFs) with Zoom, Annotate, active reading timer, and manual Submit tracker.",
   "lang": "hi-IN",
   "start_url": "./index.html",
   "scope": "./",
