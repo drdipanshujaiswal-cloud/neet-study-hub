@@ -1,46 +1,18 @@
-/* MedSutra Core — Offline-First Service Worker v13 (evicts all legacy caches) */
-const CACHE_NAME = 'medsutra-core-v13';
+/* MedSutra Core — Offline-First Service Worker v14 (evicts all legacy caches) */
+const CACHE_NAME = 'medsutra-core-v14';
 
 const PRECACHE_URLS = [
   './',
   './index.html',
-  './hub.css?v=13',
-  './pdf_viewer.js?v=13',
-  './hub.js?v=13',
-  './chapter_runtime.js?v=13',
-  './catalog.json?v=13',
+  './hub.css?v=14',
+  './pdf_viewer.js?v=14',
+  './hub.js?v=14',
+  './chapter_runtime.js?v=14',
+  './catalog.json?v=14',
   './manifest.json',
   './assets/favicon.svg',
   './assets/icon_192.png',
-  './assets/icon_512.png',
-
-  './Chapters/01_jeev_jagat/cbt_flow.html',
-  './Chapters/01_jeev_jagat/pyq_vault.html',
-  './Chapters/01_jeev_jagat/bio_hack_flow.html',
-  './Chapters/01_jeev_jagat/ncert_flow.html',
-  './Chapters/01_jeev_jagat/memokey_flow.html',
-  './Chapters/01_jeev_jagat/chapter_sonic_book.html',
-
-  './Chapters/02_jeev_jagat_ka_vargikaran/cbt_flow.html',
-  './Chapters/02_jeev_jagat_ka_vargikaran/pyq_vault.html',
-  './Chapters/02_jeev_jagat_ka_vargikaran/bio_hack_flow.html',
-  './Chapters/02_jeev_jagat_ka_vargikaran/ncert_flow.html',
-  './Chapters/02_jeev_jagat_ka_vargikaran/memokey_flow.html',
-  './Chapters/02_jeev_jagat_ka_vargikaran/chapter_sonic_book.html',
-
-  './Chapters/03_vanaspati_jagat/cbt_flow.html',
-  './Chapters/03_vanaspati_jagat/pyq_vault.html',
-  './Chapters/03_vanaspati_jagat/bio_hack_flow.html',
-  './Chapters/03_vanaspati_jagat/ncert_flow.html',
-  './Chapters/03_vanaspati_jagat/memokey_flow.html',
-  './Chapters/03_vanaspati_jagat/chapter_sonic_book.html',
-
-  './Chapters/04_prani_jagat/cbt_flow.html',
-  './Chapters/04_prani_jagat/pyq_vault.html',
-  './Chapters/04_prani_jagat/bio_hack_flow.html',
-  './Chapters/04_prani_jagat/ncert_flow.html',
-  './Chapters/04_prani_jagat/memokey_flow.html',
-  './Chapters/04_prani_jagat/chapter_sonic_book.html'
+  './assets/icon_512.png'
 ];
 
 self.addEventListener('install', (event) => {

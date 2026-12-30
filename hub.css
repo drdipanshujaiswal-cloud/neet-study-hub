@@ -80,6 +80,38 @@ button { font: inherit; }
   white-space: nowrap;
 }
 
+.ms-top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ms-top-btn {
+  flex-shrink: 0;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.ms-top-btn:hover {
+  border-color: var(--violet);
+  background: var(--surface-hover);
+}
+
+.ms-top-btn.is-active {
+  border-color: rgba(34, 211, 238, 0.55);
+  color: var(--cyan);
+  background: var(--cyan-soft);
+}
+
 .ms-resume-btn {
   flex-shrink: 0;
   padding: 8px 15px;
@@ -244,7 +276,7 @@ button { font: inherit; }
   flex-shrink: 0;
 }
 
-/* Biology Section Chips (Class 11 / Class 12) */
+/* Biology Class 12 Section Chips */
 .ms-sec-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -553,7 +585,7 @@ button { font: inherit; }
   font-size: 13.5px;
 }
 
-/* Fixed Bottom Bar: ONLY 3 tabs (Home | कक्षा 11 | कक्षा 12) */
+/* Fixed Bottom Bar: ONLY [कक्षा 12] */
 .ms-bottom-nav {
   position: fixed;
   bottom: 0;
@@ -570,7 +602,7 @@ button { font: inherit; }
   max-width: 960px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr;
   height: var(--nav-h);
 }
 
@@ -1128,6 +1160,9 @@ button { font: inherit; }
 
 @media (min-width: 680px) {
   .ms-tracks-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ms-tracks-grid.is-single { grid-template-columns: 1fr; }
+  .ms-tracks-grid.is-single .ms-track-card { flex-direction: row; align-items: center; min-height: 0; }
+  .ms-tracks-grid.is-single .ms-track-card .ms-chevron { align-self: center; margin-top: 0; }
   .ms-track-card { flex-direction: column; align-items: flex-start; min-height: 146px; }
   .ms-track-card .ms-chevron { align-self: flex-end; margin-top: auto; }
 }

@@ -1,6 +1,6 @@
 /* MedSutra Core — Locked SPA Controller (Midnight Indigo)
  * Single source of truth: ./catalog.json
- * Locked scope: Class 11 (CH01–CH04) & Class 12 Biology (13 PDFs).
+ * Locked scope: ONLY Biology Class 12 (13 read-only /preview PDFs).
  * Manual Submit tracker key: localStorage["medsutra_auto_tracker_v1"]
  * Zero pre-checked marks, zero auto-progress bars, zero add/delete runtime UI.
  */
@@ -8,12 +8,14 @@
   'use strict';
 
   const TRACKER_KEY = 'medsutra_auto_tracker_v1';
+  const ZOOM_KEY = 'medsutra_zoom_v1';
+  const ANN_PREFIX = 'medsutra_ann_v1:';
+  const PURGE_FLAG = 'medsutra_v14_purged';
 
   let catalog = null;
   let state = {
-    view: 'home', // 'home' | 'bio11' | 'bio12' | 'chapter'
+    view: 'bio12', // Default active: जीव विज्ञान 12 ('bio12' | 'home' | 'chapter')
     chapterId: null,
-    chapterSection: 'bio11',
     folderOpen: true,
   };
 
@@ -30,6 +32,55 @@
   function writeTracker(obj) {
     try {
       window.localStorage.setItem(TRACKER_KEY, JSON.stringify(obj));
+    } catch (_) {}
+  }
+
+  // Evict any obsolete non-Class-12 keys from localStorage while keeping all Class 12 progress intact
+  function evictStaleLocalEntries() {
+    try {
+      const validItemIds = new Set();
+      allChapters().forEach((ch) => (ch.items || []).forEach((it) => validItemIds.add(it.id)));
+
+      const tracker = readTracker();
+      let changed = false;
+      Object.keys(tracker).forEach((k) => {
+        if (k === '_lastOpened') {
+          if (!tracker._lastOpened || !validItemIds.has(tracker._lastOpened.itemId)) {
+            delete tracker._lastOpened;
+            changed = true;
+          }
+        } else if (!validItemIds.has(k)) {
+          delete tracker[k];
+          changed = true;
+        }
+      });
+      if (changed) writeTracker(tracker);
+
+      const rawZoom = window.localStorage.getItem(ZOOM_KEY);
+      if (rawZoom) {
+        const z = JSON.parse(rawZoom);
+        if (z && typeof z === 'object') {
+          let zChanged = false;
+          Object.keys(z).forEach((k) => {
+            if (!validItemIds.has(k)) {
+              delete z[k];
+              zChanged = true;
+            }
+          });
+          if (zChanged) window.localStorage.setItem(ZOOM_KEY, JSON.stringify(z));
+        }
+      }
+
+      const toRemove = [];
+      for (let i = 0; i < window.localStorage.length; i++) {
+        const key = window.localStorage.key(i);
+        if (key && key.startsWith(ANN_PREFIX)) {
+          const itemId = key.slice(ANN_PREFIX.length);
+          if (!validItemIds.has(itemId)) toRemove.push(key);
+        }
+      }
+      toRemove.forEach((k) => window.localStorage.removeItem(k));
+      window.localStorage.setItem(PURGE_FLAG, '1');
     } catch (_) {}
   }
 
@@ -64,14 +115,14 @@
       completionCount: (prev.completionCount || 0) + 1,
       history,
     };
-    tracker._lastOpened = { itemId, chapterId, section: state.chapterSection, updatedAt: now };
+    tracker._lastOpened = { itemId, chapterId, section: 'bio12', updatedAt: now };
     writeTracker(tracker);
     return tracker;
   }
 
-  function recordLastOpened(itemId, chapterId, section) {
+  function recordLastOpened(itemId, chapterId) {
     const tracker = readTracker();
-    tracker._lastOpened = { itemId, chapterId, section, updatedAt: new Date().toISOString() };
+    tracker._lastOpened = { itemId, chapterId, section: 'bio12', updatedAt: new Date().toISOString() };
     writeTracker(tracker);
   }
 
@@ -79,47 +130,34 @@
     return (catalog && catalog.tracks && catalog.tracks.neet && catalog.tracks.neet.chapters) || [];
   }
 
-  function computeNeetMarks(tracker) {
-    if (!catalog) return { covered: 0, total: 720, completedChapters: 0, totalChapters: 0 };
-    const sections = catalog.neetSections || [];
+  function computeMarks(tracker) {
     const chList = allChapters();
-    let covered = 0;
+    const maxMarks = (catalog && catalog.neetSections && catalog.neetSections[0] && catalog.neetSections[0].maxMarks) || 180;
+    let totalItems = 0;
+    let doneItems = 0;
     let completedChapters = 0;
-    const totalChapters = chList.length;
 
-    sections.forEach((sec) => {
-      const chs = chList.filter((c) => c.section === sec.id);
-      if (!chs.length) return;
-      let totalItems = 0;
-      let doneItems = 0;
-      chs.forEach((ch) => {
-        const its = ch.items || [];
-        totalItems += its.length;
-        const chDone = its.filter((it) => getItemRec(tracker, it.id).completed).length;
-        doneItems += chDone;
-        if (its.length > 0 && chDone === its.length) completedChapters += 1;
-      });
-      if (totalItems > 0) {
-        covered += (doneItems / totalItems) * (sec.maxMarks || 0);
-      }
+    chList.forEach((ch) => {
+      const its = ch.items || [];
+      totalItems += its.length;
+      const chDone = its.filter((it) => getItemRec(tracker, it.id).completed).length;
+      doneItems += chDone;
+      if (its.length > 0 && chDone === its.length) completedChapters += 1;
     });
 
+    const covered = totalItems > 0 ? Math.min(720, Math.round((doneItems / totalItems) * maxMarks)) : 0;
     return {
-      covered: Math.min(720, Math.round(covered)),
+      covered,
       total: 720,
+      doneItems,
+      totalItems,
       completedChapters,
-      totalChapters,
+      totalChapters: chList.length,
     };
   }
 
-  function getSectionMeta(sectionId) {
-    const sections = (catalog && catalog.neetSections) || [];
-    return sections.find((s) => s.id === sectionId) || sections[0] || { id: sectionId, label: sectionId, shortLabel: sectionId, maxMarks: 180 };
-  }
-
   function findChapterById(chapterId) {
-    const ch = allChapters().find((c) => c.id === chapterId);
-    return ch || null;
+    return allChapters().find((c) => c.id === chapterId) || null;
   }
 
   function findItem(itemId) {
@@ -135,7 +173,7 @@
   }
 
   function openItemReader(chapter, item) {
-    recordLastOpened(item.id, chapter.id, chapter.section);
+    recordLastOpened(item.id, chapter.id);
     window.MEDSUTRA_READER.open({
       itemId: item.id,
       chapterId: chapter.id,
@@ -161,60 +199,43 @@
   function showCongrats(chapter, totalSec) {
     const ov = document.getElementById('congratsOverlay');
     document.getElementById('congratsTitle').textContent = 'बधाई हो! 🎉';
-    document.getElementById('congratsBody').textContent = `आपने "${chapter.code} · ${chapter.title}" के सभी आइटम पूरे कर लिए हैं।`;
+    document.getElementById('congratsBody').textContent = `आपने "${chapter.code} · ${chapter.title}" पूरा कर लिया है।`;
     document.getElementById('congratsMeta').textContent = `कुल समय: ${fmtDur(totalSec)} • ${chapter.items.length}/${chapter.items.length} पूर्ण`;
     ov.hidden = false;
   }
 
-  function updateBottomNav() {
-    const active = state.view === 'chapter' ? state.chapterSection : state.view;
+  function updateNav() {
+    const homeBtn = document.getElementById('homeTopBtn');
+    if (homeBtn) homeBtn.classList.toggle('is-active', state.view === 'home');
     document.querySelectorAll('.ms-nav-btn').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.getAttribute('data-nav') === active);
+      btn.classList.toggle('is-active', btn.getAttribute('data-nav') === 'bio12' && state.view !== 'home');
     });
   }
 
   function renderHome(root) {
     const tracker = readTracker();
-    const marks = computeNeetMarks(tracker);
-    const chList = allChapters();
-    const bio11Chs = chList.filter((c) => c.section === 'bio11');
-    const bio12Chs = chList.filter((c) => c.section === 'bio12');
-    const bio11Done = bio11Chs.filter((c) => c.items.length > 0 && c.items.every((x) => getItemRec(tracker, x.id).completed)).length;
-    const bio12Done = bio12Chs.filter((c) => c.items.length > 0 && c.items.every((x) => getItemRec(tracker, x.id).completed)).length;
+    const marks = computeMarks(tracker);
 
     root.innerHTML = `
       <section class="ms-marks-card">
         <div>
-          <div class="ms-marks-kicker">NEET Biology Live Tracker</div>
+          <div class="ms-marks-kicker">Biology Class 12 Live Tracker</div>
           <div class="ms-marks-value">${marks.covered} / 720 अंक कवर (अनुमानित)</div>
-          <div class="ms-marks-sub">कक्षा 11 (CH01–CH04) एवं कक्षा 12 (13 PDF) से सिंक • ${marks.completedChapters}/${marks.totalChapters} अध्याय पूर्ण</div>
+          <div class="ms-marks-sub">जीव विज्ञान 12 • ${marks.completedChapters}/${marks.totalChapters} PDF पूर्ण</div>
         </div>
         <span class="ms-marks-chip">${marks.covered} / 720</span>
       </section>
 
-      <div class="ms-section-head"><span>Sections</span><span>MedSutra Core</span></div>
-      <div class="ms-tracks-grid">
-        <button class="ms-track-card" type="button" data-open-view="bio11">
-          <div class="ms-track-left">
-            <span class="ms-track-icon">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c0 5 10 5 10 10s-10 5-10 10"/><path d="M17 3c0 5-10 5-10 10s10 5 10 10"/><path d="M8.5 7h7M8.5 17h7M7.2 12h9.6"/></svg>
-            </span>
-            <div>
-              <div class="ms-track-title">जीव विज्ञान 11</div>
-              <div class="ms-track-sub">CH01–CH04 · ${bio11Done}/${bio11Chs.length} अध्याय पूर्ण</div>
-            </div>
-          </div>
-          ${chevron()}
-        </button>
-
-        <button class="ms-track-card" type="button" data-open-view="bio12">
+      <div class="ms-section-head"><span>Active Section</span><span>MedSutra Core</span></div>
+      <div class="ms-tracks-grid is-single">
+        <button class="ms-track-card" type="button" id="openBio12Card">
           <div class="ms-track-left">
             <span class="ms-track-icon is-cyan">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
             </span>
             <div>
               <div class="ms-track-title">जीव विज्ञान 12</div>
-              <div class="ms-track-sub">CH20–CH32 · ${bio12Done}/${bio12Chs.length} PDF पूर्ण</div>
+              <div class="ms-track-sub">CH20–CH32 · ${marks.completedChapters}/${marks.totalChapters} क्लास नोट्स PDF पूर्ण</div>
             </div>
           </div>
           ${chevron()}
@@ -222,58 +243,33 @@
       </div>
     `;
 
-    root.querySelectorAll('[data-open-view]').forEach((btn) =>
-      btn.addEventListener('click', () => {
-        state.view = btn.getAttribute('data-open-view');
-        render();
-        window.scrollTo({ top: 0, behavior: 'instant' });
-      })
-    );
+    document.getElementById('openBio12Card')?.addEventListener('click', () => {
+      state.view = 'bio12';
+      render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    });
   }
 
-  function renderSection(root, sectionId) {
+  function renderBio12(root) {
     const tracker = readTracker();
-    const marks = computeNeetMarks(tracker);
-    const sections = catalog.neetSections || [];
-    const activeSecObj = getSectionMeta(sectionId);
-    const chs = allChapters().filter((c) => c.section === sectionId);
+    const marks = computeMarks(tracker);
+    const chs = allChapters();
 
     root.innerHTML = `
       <section class="ms-marks-card">
         <div>
-          <div class="ms-marks-kicker">NEET Biology Tracker</div>
+          <div class="ms-marks-kicker">जीव विज्ञान 12</div>
           <div class="ms-marks-value">${marks.covered} / 720 अंक कवर (अनुमानित)</div>
-          <div class="ms-marks-sub">${activeSecObj.label} • ${chs.length} अध्याय</div>
+          <div class="ms-marks-sub">CH20–CH32 • ${marks.completedChapters}/${chs.length} क्लास नोट्स PDF पूर्ण</div>
         </div>
         <span class="ms-marks-chip">${marks.covered} / 720</span>
       </section>
 
-      <div class="ms-sec-grid" role="tablist" aria-label="Biology Sections">
-        ${sections
-          .map(
-            (s) =>
-              `<button class="ms-sec-chip${s.id === sectionId ? ' is-active' : ''}" type="button" role="tab" aria-selected="${s.id === sectionId}" data-sec="${s.id}">${s.label}</button>`
-          )
-          .join('')}
-      </div>
-
-      <div class="ms-section-head"><span>${activeSecObj.label}</span><span>${chs.length} अध्याय</span></div>
+      <div class="ms-section-head"><span>जीव विज्ञान 12</span><span>${chs.length} PDF</span></div>
       <div class="ms-chapter-list" id="chList"></div>
     `;
 
-    root.querySelectorAll('[data-sec]').forEach((btn) =>
-      btn.addEventListener('click', () => {
-        state.view = btn.getAttribute('data-sec');
-        render();
-      })
-    );
-
     const list = document.getElementById('chList');
-    if (!chs.length) {
-      list.innerHTML = `<div class="ms-empty">${activeSecObj.label} — अभी कोई अध्याय उपलब्ध नहीं है।</div>`;
-      return;
-    }
-
     chs.forEach((ch) => {
       const done = ch.items.filter((x) => getItemRec(tracker, x.id).completed).length;
       const rem = ch.items.length - done;
@@ -292,7 +288,6 @@
       `;
       row.addEventListener('click', () => {
         state.view = 'chapter';
-        state.chapterSection = ch.section;
         state.chapterId = ch.id;
         state.folderOpen = true;
         render();
@@ -305,11 +300,10 @@
   function renderChapter(root) {
     const chapter = findChapterById(state.chapterId);
     if (!chapter) {
-      state.view = 'home';
+      state.view = 'bio12';
       render();
       return;
     }
-    const secMeta = getSectionMeta(chapter.section);
     const tracker = readTracker();
     const totalItems = chapter.items.length;
     const doneItems = chapter.items.filter((x) => getItemRec(tracker, x.id).completed).length;
@@ -320,7 +314,7 @@
     );
 
     root.innerHTML = `
-      <button id="chBackBtn" class="ms-inline-back" type="button">← ${secMeta.label}</button>
+      <button id="chBackBtn" class="ms-inline-back" type="button">← जीव विज्ञान 12</button>
 
       <section class="ms-chapter-banner">
         <h2>${chapter.code} · ${chapter.title}</h2>
@@ -348,7 +342,7 @@
     `;
 
     document.getElementById('chBackBtn').addEventListener('click', () => {
-      state.view = chapter.section;
+      state.view = 'bio12';
       render();
     });
     document.getElementById('folderToggleBtn').addEventListener('click', () => {
@@ -359,20 +353,12 @@
     const body = document.getElementById('folderBody');
     chapter.items.forEach((it) => {
       const rec = getItemRec(tracker, it.id);
-      const pillCls =
-        it.type === 'pdf'
-          ? 'ms-type-pill is-pdf'
-          : it.type === 'lecture'
-          ? 'ms-type-pill is-lecture'
-          : 'ms-type-pill';
-      const pillTxt = it.type === 'pdf' ? 'PDF' : it.type === 'lecture' ? 'LECTURE' : 'TOOL';
-
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'ms-item-row';
       btn.innerHTML = `
         <div class="ms-item-main">
-          <div class="ms-item-title"><span class="${pillCls}">${pillTxt}</span>${it.title}</div>
+          <div class="ms-item-title"><span class="ms-type-pill is-pdf">PDF</span>${it.title}</div>
           <div class="ms-item-sub">${it.subtitle}</div>
         </div>
         <div class="ms-item-right">
@@ -386,19 +372,24 @@
   }
 
   function render() {
-    updateBottomNav();
+    updateNav();
     const root = document.getElementById('appView');
     if (!root || !catalog) return;
     if (state.view === 'home') renderHome(root);
-    else if (state.view === 'bio11') renderSection(root, 'bio11');
-    else if (state.view === 'bio12') renderSection(root, 'bio12');
     else if (state.view === 'chapter') renderChapter(root);
+    else renderBio12(root);
   }
 
   function bindGlobal() {
+    document.getElementById('homeTopBtn')?.addEventListener('click', () => {
+      state.view = 'home';
+      render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    });
+
     document.querySelectorAll('.ms-nav-btn').forEach((btn) =>
       btn.addEventListener('click', () => {
-        state.view = btn.getAttribute('data-nav');
+        state.view = 'bio12';
         render();
         window.scrollTo({ top: 0, behavior: 'instant' });
       })
@@ -411,7 +402,6 @@
         const found = findItem(last.itemId);
         if (found) {
           state.view = 'chapter';
-          state.chapterSection = found.chapter.section;
           state.chapterId = found.chapter.id;
           state.folderOpen = true;
           render();
@@ -431,8 +421,10 @@
   async function init() {
     bindGlobal();
     try {
-      const res = await fetch('./catalog.json?v=13', { cache: 'no-cache' });
+      const res = await fetch('./catalog.json?v=14', { cache: 'no-cache' });
       catalog = await res.json();
+      evictStaleLocalEntries();
+      state.view = 'bio12';
       render();
     } catch (_) {
       document.getElementById('appView').innerHTML =

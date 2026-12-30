@@ -89,6 +89,38 @@ button { font: inherit; }
   white-space: nowrap;
 }
 
+.ms-top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ms-top-btn {
+  flex-shrink: 0;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.ms-top-btn:hover {
+  border-color: var(--violet);
+  background: var(--surface-hover);
+}
+
+.ms-top-btn.is-active {
+  border-color: rgba(34, 211, 238, 0.55);
+  color: var(--cyan);
+  background: var(--cyan-soft);
+}
+
 .ms-resume-btn {
   flex-shrink: 0;
   padding: 8px 15px;
@@ -253,7 +285,7 @@ button { font: inherit; }
   flex-shrink: 0;
 }
 
-/* Biology Section Chips (Class 11 / Class 12) */
+/* Biology Class 12 Section Chips */
 .ms-sec-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -562,7 +594,7 @@ button { font: inherit; }
   font-size: 13.5px;
 }
 
-/* Fixed Bottom Bar: ONLY 3 tabs (Home | कक्षा 11 | कक्षा 12) */
+/* Fixed Bottom Bar: ONLY [कक्षा 12] */
 .ms-bottom-nav {
   position: fixed;
   bottom: 0;
@@ -579,7 +611,7 @@ button { font: inherit; }
   max-width: 960px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr;
   height: var(--nav-h);
 }
 
@@ -1137,6 +1169,9 @@ button { font: inherit; }
 
 @media (min-width: 680px) {
   .ms-tracks-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ms-tracks-grid.is-single { grid-template-columns: 1fr; }
+  .ms-tracks-grid.is-single .ms-track-card { flex-direction: row; align-items: center; min-height: 0; }
+  .ms-tracks-grid.is-single .ms-track-card .ms-chevron { align-self: center; margin-top: 0; }
   .ms-track-card { flex-direction: column; align-items: flex-start; min-height: 146px; }
   .ms-track-card .ms-chevron { align-self: flex-end; margin-top: auto; }
 }
@@ -1163,14 +1198,17 @@ button { font: inherit; }
 </head>
 <body>
   <b:section id='main' showaddelement='no'/>
-  <!-- Strict Top Bar: ONLY logo + "MedSutra Core" + "Resume" -->
+  <!-- Top Bar: logo + "MedSutra Core" + "Home" + "Resume" -->
   <header class="ms-topbar">
     <div class="ms-topbar-inner">
       <div class="ms-brand">
         <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0d1f'/%3E%3Cpath d='M16 44V20l16 14 16-14v24' fill='none' stroke='%2322d3ee' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" alt="MedSutra Core" width="32" height="32" class="ms-logo"/>
         <h1 class="ms-brand-title">MedSutra Core</h1>
       </div>
-      <button id="resumeTopBtn" class="ms-resume-btn" type="button">Resume</button>
+      <div class="ms-top-actions">
+        <button id="homeTopBtn" class="ms-top-btn" type="button">Home</button>
+        <button id="resumeTopBtn" class="ms-resume-btn" type="button">Resume</button>
+      </div>
     </div>
   </header>
 
@@ -1181,20 +1219,10 @@ button { font: inherit; }
     </div>
   </main>
 
-  <!-- Fixed Bottom Bar: ONLY Home | कक्षा 11 | कक्षा 12 -->
+  <!-- Fixed Bottom Bar: ONLY [कक्षा 12] -->
   <nav class="ms-bottom-nav" aria-label="Primary navigation">
     <div class="ms-bottom-inner">
-      <button class="ms-nav-btn is-active" type="button" data-nav="home">
-        <span class="ms-nav-ind"></span>
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9.5"/></svg>
-        <span>Home</span>
-      </button>
-      <button class="ms-nav-btn" type="button" data-nav="bio11">
-        <span class="ms-nav-ind"></span>
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c0 5 10 5 10 10s-10 5-10 10"/><path d="M17 3c0 5-10 5-10 10s10 5 10 10"/><path d="M8.5 7h7M8.5 17h7M7.2 12h9.6"/></svg>
-        <span>कक्षा 11</span>
-      </button>
-      <button class="ms-nav-btn" type="button" data-nav="bio12">
+      <button class="ms-nav-btn is-active" type="button" data-nav="bio12">
         <span class="ms-nav-ind"></span>
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
         <span>कक्षा 12</span>
@@ -1294,7 +1322,7 @@ button { font: inherit; }
     </div>
   </div>
   <script type='text/javascript'>//<![CDATA[
-window.__MEDSUTRA_CATALOG__ = {"version": 13, "appName": "MedSutra Core", "defaultNeetSection": "bio11", "neetSections": [{"id": "bio11", "label": "जीव विज्ञान 11", "shortLabel": "कक्षा 11", "maxMarks": 180}, {"id": "bio12", "label": "जीव विज्ञान 12", "shortLabel": "कक्षा 12", "maxMarks": 180}], "tracks": {"neet": {"id": "neet", "title": "NEET Biology", "subtitle": "कक्षा 11 (CH01–CH04) • कक्षा 12 (13 PDF)", "chapters": [{"id": "neet-bio-01", "section": "bio11", "code": "CH01", "title": "जीव जगत", "subtitle": "The Living World", "items": [{"id": "neet-bio-01-biocode", "title": "BioCode", "subtitle": "Concept Notes", "type": "tool", "url": "./Chapters/01_jeev_jagat/bio_hack_flow.html"}, {"id": "neet-bio-01-sonicbook", "title": "SonicBook", "subtitle": "Audio Guide", "type": "tool", "url": "./Chapters/01_jeev_jagat/chapter_sonic_book.html"}, {"id": "neet-bio-01-examarena", "title": "ExamArena", "subtitle": "Practice Test", "type": "tool", "url": "./Chapters/01_jeev_jagat/cbt_flow.html"}, {"id": "neet-bio-01-linelens", "title": "LineLens", "subtitle": "NCERT Line-by-Line", "type": "tool", "url": "./Chapters/01_jeev_jagat/ncert_flow.html"}, {"id": "neet-bio-01-memokey", "title": "MemoKey", "subtitle": "Revision Cards", "type": "tool", "url": "./Chapters/01_jeev_jagat/memokey_flow.html"}, {"id": "neet-bio-01-pyqvault", "title": "PYQVault", "subtitle": "PYQ Bank", "type": "tool", "url": "./Chapters/01_jeev_jagat/pyq_vault.html"}, {"id": "neet-bio-01-ncertvault", "title": "NcertVault", "subtitle": "NCERT PDF", "type": "pdf", "url": "https://drive.google.com/file/d/1ni0JSvOzHLNy4-wp_rVwsqjK5frbYFN5/preview"}, {"id": "neet-bio-01-notecraft", "title": "NoteCraft", "subtitle": "Class Notes PDF", "type": "pdf", "url": "https://drive.google.com/file/d/1Tg2AI_WH2Dp42HWTF9ovi9N8_udJlsS4/preview"}, {"id": "neet-bio-01-biocodesol", "title": "BioCodeSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1l3F9RdntkEDZQhnlx7LL-QQtheWQ6ZLS/preview"}, {"id": "neet-bio-01-examarenasol", "title": "ExamArenaSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1x_8yDKd3c83bB6bwXFo1Q-Cfvnl4eQRF/preview"}, {"id": "neet-bio-01-pyqvaultsol", "title": "PYQVaultSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1aNtQIFNyDOSgHDcSNlpYWT6ZHMjLjAyz/preview"}, {"id": "neet-bio-01-lec-lbl", "title": "NCERT Line by Line", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/Ob7phHg4Tu0"}, {"id": "neet-bio-01-lec-podcast", "title": "Podcast", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/-f-a0XgN5bY"}, {"id": "neet-bio-01-lec-oneshot", "title": "One Shot", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/KMsANhsyFKU"}]}, {"id": "neet-bio-02", "section": "bio11", "code": "CH02", "title": "जीव जगत का वर्गीकरण", "subtitle": "Biological Classification", "items": [{"id": "neet-bio-02-biocode", "title": "BioCode", "subtitle": "Concept Notes", "type": "tool", "url": "./Chapters/02_jeev_jagat_ka_vargikaran/bio_hack_flow.html"}, {"id": "neet-bio-02-sonicbook", "title": "SonicBook", "subtitle": "Audio Guide", "type": "tool", "url": "./Chapters/02_jeev_jagat_ka_vargikaran/chapter_sonic_book.html"}, {"id": "neet-bio-02-examarena", "title": "ExamArena", "subtitle": "Practice Test", "type": "tool", "url": "./Chapters/02_jeev_jagat_ka_vargikaran/cbt_flow.html"}, {"id": "neet-bio-02-linelens", "title": "LineLens", "subtitle": "NCERT Line-by-Line", "type": "tool", "url": "./Chapters/02_jeev_jagat_ka_vargikaran/ncert_flow.html"}, {"id": "neet-bio-02-memokey", "title": "MemoKey", "subtitle": "Revision Cards", "type": "tool", "url": "./Chapters/02_jeev_jagat_ka_vargikaran/memokey_flow.html"}, {"id": "neet-bio-02-pyqvault", "title": "PYQVault", "subtitle": "PYQ Bank", "type": "tool", "url": "./Chapters/02_jeev_jagat_ka_vargikaran/pyq_vault.html"}, {"id": "neet-bio-02-ncertvault", "title": "NcertVault", "subtitle": "NCERT PDF", "type": "pdf", "url": "https://drive.google.com/file/d/1Lu0nWOBMlLFjifaB0IIQIdM_ckZeqxVy/preview"}, {"id": "neet-bio-02-notecraft", "title": "NoteCraft", "subtitle": "Class Notes PDF", "type": "pdf", "url": "https://drive.google.com/file/d/18b6nTAtvMuKVvq2f8bCJzWgxTzwqUzil/preview"}, {"id": "neet-bio-02-biocodesol", "title": "BioCodeSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1TUwF_W47QO3ZAlDOKzanMRIPW7B0UIRt/preview"}, {"id": "neet-bio-02-examarenasol", "title": "ExamArenaSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1ulOFkXgSpsf-WHitZXlYCjt8zb635rk9/preview"}, {"id": "neet-bio-02-pyqvaultsol", "title": "PYQVaultSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1400C9M0L-AuwwVC5DtZEeqk5mJgvFSA3/preview"}, {"id": "neet-bio-02-lec-lbl", "title": "NCERT Line by Line", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/jemg21wH9vk"}, {"id": "neet-bio-02-lec-podcast", "title": "Podcast", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/bQ4WIHMx3AI"}, {"id": "neet-bio-02-lec-oneshot", "title": "One Shot", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/TBKhPo7rcoY"}]}, {"id": "neet-bio-03", "section": "bio11", "code": "CH03", "title": "वनस्पति जगत", "subtitle": "Plant Kingdom", "items": [{"id": "neet-bio-03-biocode", "title": "BioCode", "subtitle": "Concept Notes", "type": "tool", "url": "./Chapters/03_vanaspati_jagat/bio_hack_flow.html"}, {"id": "neet-bio-03-sonicbook", "title": "SonicBook", "subtitle": "Audio Guide", "type": "tool", "url": "./Chapters/03_vanaspati_jagat/chapter_sonic_book.html"}, {"id": "neet-bio-03-examarena", "title": "ExamArena", "subtitle": "Practice Test", "type": "tool", "url": "./Chapters/03_vanaspati_jagat/cbt_flow.html"}, {"id": "neet-bio-03-linelens", "title": "LineLens", "subtitle": "NCERT Line-by-Line", "type": "tool", "url": "./Chapters/03_vanaspati_jagat/ncert_flow.html"}, {"id": "neet-bio-03-memokey", "title": "MemoKey", "subtitle": "Revision Cards", "type": "tool", "url": "./Chapters/03_vanaspati_jagat/memokey_flow.html"}, {"id": "neet-bio-03-pyqvault", "title": "PYQVault", "subtitle": "PYQ Bank", "type": "tool", "url": "./Chapters/03_vanaspati_jagat/pyq_vault.html"}, {"id": "neet-bio-03-ncertvault", "title": "NcertVault", "subtitle": "NCERT PDF", "type": "pdf", "url": "https://drive.google.com/file/d/1nYtyXEKBgLhgnGOq_BqzRXbHkVvEabR3/preview"}, {"id": "neet-bio-03-notecraft", "title": "NoteCraft", "subtitle": "Class Notes PDF", "type": "pdf", "url": "https://drive.google.com/file/d/1JfdFENEkXvTnCjmweYMl3TmHnQrQ_NlY/preview"}, {"id": "neet-bio-03-biocodesol", "title": "BioCodeSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1CvF_Py1M2p28xE72kdlXATNZiXjPK_Ws/preview"}, {"id": "neet-bio-03-examarenasol", "title": "ExamArenaSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1HIg4QqyTKoA0jmNCYN_vF18sLU2BzEEA/preview"}, {"id": "neet-bio-03-pyqvaultsol", "title": "PYQVaultSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1hKRQMkIvb5KHrsiyhbR-m2Vl28Ps9R7i/preview"}, {"id": "neet-bio-03-lec-lbl", "title": "NCERT Line by Line", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/-DF8zl2SqPU"}, {"id": "neet-bio-03-lec-podcast", "title": "Podcast", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/TUHQ6nYz_is"}, {"id": "neet-bio-03-lec-oneshot", "title": "One Shot", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/QXITSKxpxqA"}]}, {"id": "neet-bio-04", "section": "bio11", "code": "CH04", "title": "प्राणी जगत", "subtitle": "Animal Kingdom", "items": [{"id": "neet-bio-04-biocode", "title": "BioCode", "subtitle": "Concept Notes", "type": "tool", "url": "./Chapters/04_prani_jagat/bio_hack_flow.html"}, {"id": "neet-bio-04-sonicbook", "title": "SonicBook", "subtitle": "Audio Guide", "type": "tool", "url": "./Chapters/04_prani_jagat/chapter_sonic_book.html"}, {"id": "neet-bio-04-examarena", "title": "ExamArena", "subtitle": "Practice Test", "type": "tool", "url": "./Chapters/04_prani_jagat/cbt_flow.html"}, {"id": "neet-bio-04-linelens", "title": "LineLens", "subtitle": "NCERT Line-by-Line", "type": "tool", "url": "./Chapters/04_prani_jagat/ncert_flow.html"}, {"id": "neet-bio-04-memokey", "title": "MemoKey", "subtitle": "Revision Cards", "type": "tool", "url": "./Chapters/04_prani_jagat/memokey_flow.html"}, {"id": "neet-bio-04-pyqvault", "title": "PYQVault", "subtitle": "PYQ Bank", "type": "tool", "url": "./Chapters/04_prani_jagat/pyq_vault.html"}, {"id": "neet-bio-04-ncertvault", "title": "NcertVault", "subtitle": "NCERT PDF", "type": "pdf", "url": "https://drive.google.com/file/d/118JDF_Axtpb-vd38IveLy2Q2FWG1_tdX/preview"}, {"id": "neet-bio-04-biocodesol", "title": "BioCodeSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1spmKBm4RR3P6AG1w2f5aZDi4CM-qTDR8/preview"}, {"id": "neet-bio-04-examarenasol", "title": "ExamArenaSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1NsRiCDFNbTAHwi3Lv3kZbJ8MSCioJCm3/preview"}, {"id": "neet-bio-04-pyqvaultsol", "title": "PYQVaultSol", "subtitle": "PDF Solution", "type": "pdf", "url": "https://drive.google.com/file/d/1jrjUBsvTkYvkWcU0TSVUKKFuaVP1fYtj/preview"}, {"id": "neet-bio-04-lec-mindmap", "title": "Mind Map", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/i3d0FgFfGw8"}, {"id": "neet-bio-04-lec-lbl", "title": "NCERT Line by Line", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/xVUxkMdovus"}, {"id": "neet-bio-04-lec-oneshot", "title": "One Shot", "subtitle": "Lecture", "type": "lecture", "url": "https://www.youtube.com/embed/-ZLjAIHR9hM"}]}, {"id": "neet-bio-20", "section": "bio12", "code": "CH20", "title": "पुष्पी पादपों में लैंगिक जनन", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-20-pdf", "title": "पुष्पी पादपों में लैंगिक जनन", "subtitle": "CH20 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1fEev1_bPQ-G_iXjDugKDaJITW1o3tsyf/preview"}]}, {"id": "neet-bio-21", "section": "bio12", "code": "CH21", "title": "मानव जनन", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-21-pdf", "title": "मानव जनन", "subtitle": "CH21 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1zGz6a1x-kQb7d36gM4umNLSTDyB3BUFS/preview"}]}, {"id": "neet-bio-22", "section": "bio12", "code": "CH22", "title": "जनन स्वास्थ्य", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-22-pdf", "title": "जनन स्वास्थ्य", "subtitle": "CH22 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/177JCneP88YLZBbXUBfAgCSoqJw2dOATn/preview"}]}, {"id": "neet-bio-23", "section": "bio12", "code": "CH23", "title": "वंशागति तथा विविधता के सिद्धांत", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-23-pdf", "title": "वंशागति तथा विविधता के सिद्धांत", "subtitle": "CH23 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1mpxhTO_ISRdmxifJpfAqd8RZ7cIOW33f/preview"}]}, {"id": "neet-bio-24", "section": "bio12", "code": "CH24", "title": "वंशागति के आण्विक आधार", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-24-pdf", "title": "वंशागति के आण्विक आधार", "subtitle": "CH24 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1OX5xQKuwlp02g5gQfXd12bgK8FvobcdM/preview"}]}, {"id": "neet-bio-25", "section": "bio12", "code": "CH25", "title": "विकास", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-25-pdf", "title": "विकास", "subtitle": "CH25 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/12-HnxSO84CSKwmtG5mztuluGV2K7kVm6/preview"}]}, {"id": "neet-bio-26", "section": "bio12", "code": "CH26", "title": "मानव स्वास्थ्य तथा रोग", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-26-pdf", "title": "मानव स्वास्थ्य तथा रोग", "subtitle": "CH26 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1HSREWK7IZUdFoZ4E06R16pyK1owEy_Y5/preview"}]}, {"id": "neet-bio-27", "section": "bio12", "code": "CH27", "title": "मानव कल्याण में सूक्ष्मजीव", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-27-pdf", "title": "मानव कल्याण में सूक्ष्मजीव", "subtitle": "CH27 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1DcCfesLDgWaRHOp4rTCwjVd6nsYj7Lss/preview"}]}, {"id": "neet-bio-28", "section": "bio12", "code": "CH28", "title": "जैव प्रौद्योगिकी — सिद्धांत व प्रक्रम", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-28-pdf", "title": "जैव प्रौद्योगिकी — सिद्धांत व प्रक्रम", "subtitle": "CH28 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1kZ5jGhS01muIUUmr7HP4LYn4zUCR_zLr/preview"}]}, {"id": "neet-bio-29", "section": "bio12", "code": "CH29", "title": "जैव प्रौद्योगिकी एवं उसके उपयोग", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-29-pdf", "title": "जैव प्रौद्योगिकी एवं उसके उपयोग", "subtitle": "CH29 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/17SoY529PAm58R3ChOgcwdfJ04Ouw4oex/preview"}]}, {"id": "neet-bio-30", "section": "bio12", "code": "CH30", "title": "जीव और समष्टियाँ", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-30-pdf", "title": "जीव और समष्टियाँ", "subtitle": "CH30 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1mKtlpk86puhp-j29gRQJlvhaPlAS8RIm/preview"}]}, {"id": "neet-bio-31", "section": "bio12", "code": "CH31", "title": "पारितन्त्र", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-31-pdf", "title": "पारितन्त्र", "subtitle": "CH31 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1Sie6Q9fFO5JWC5zWIPGJHO5QFU_wJCUv/preview"}]}, {"id": "neet-bio-32", "section": "bio12", "code": "CH32", "title": "जैव-विविधता एवं संरक्षण", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-32-pdf", "title": "जैव-विविधता एवं संरक्षण", "subtitle": "CH32 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1Ypfgg4SbJL1LE31wzquWnnc1mdv9RoBj/preview"}]}]}}};
+window.__MEDSUTRA_CATALOG__ = {"version": 14, "appName": "MedSutra Core", "defaultNeetSection": "bio12", "neetSections": [{"id": "bio12", "label": "जीव विज्ञान 12", "shortLabel": "कक्षा 12", "maxMarks": 180}], "tracks": {"neet": {"id": "neet", "title": "जीव विज्ञान 12", "subtitle": "कक्षा 12 • 13 क्लास नोट्स PDF", "chapters": [{"id": "neet-bio-20", "section": "bio12", "code": "CH20", "title": "पुष्पी पादपों में लैंगिक जनन", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-20-pdf", "title": "पुष्पी पादपों में लैंगिक जनन", "subtitle": "CH20 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1fEev1_bPQ-G_iXjDugKDaJITW1o3tsyf/preview"}]}, {"id": "neet-bio-21", "section": "bio12", "code": "CH21", "title": "मानव जनन", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-21-pdf", "title": "मानव जनन", "subtitle": "CH21 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1zGz6a1x-kQb7d36gM4umNLSTDyB3BUFS/preview"}]}, {"id": "neet-bio-22", "section": "bio12", "code": "CH22", "title": "जनन स्वास्थ्य", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-22-pdf", "title": "जनन स्वास्थ्य", "subtitle": "CH22 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/177JCneP88YLZBbXUBfAgCSoqJw2dOATn/preview"}]}, {"id": "neet-bio-23", "section": "bio12", "code": "CH23", "title": "वंशागति तथा विविधता के सिद्धांत", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-23-pdf", "title": "वंशागति तथा विविधता के सिद्धांत", "subtitle": "CH23 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1mpxhTO_ISRdmxifJpfAqd8RZ7cIOW33f/preview"}]}, {"id": "neet-bio-24", "section": "bio12", "code": "CH24", "title": "वंशागति के आण्विक आधार", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-24-pdf", "title": "वंशागति के आण्विक आधार", "subtitle": "CH24 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1OX5xQKuwlp02g5gQfXd12bgK8FvobcdM/preview"}]}, {"id": "neet-bio-25", "section": "bio12", "code": "CH25", "title": "विकास", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-25-pdf", "title": "विकास", "subtitle": "CH25 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/12-HnxSO84CSKwmtG5mztuluGV2K7kVm6/preview"}]}, {"id": "neet-bio-26", "section": "bio12", "code": "CH26", "title": "मानव स्वास्थ्य तथा रोग", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-26-pdf", "title": "मानव स्वास्थ्य तथा रोग", "subtitle": "CH26 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1HSREWK7IZUdFoZ4E06R16pyK1owEy_Y5/preview"}]}, {"id": "neet-bio-27", "section": "bio12", "code": "CH27", "title": "मानव कल्याण में सूक्ष्मजीव", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-27-pdf", "title": "मानव कल्याण में सूक्ष्मजीव", "subtitle": "CH27 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1DcCfesLDgWaRHOp4rTCwjVd6nsYj7Lss/preview"}]}, {"id": "neet-bio-28", "section": "bio12", "code": "CH28", "title": "जैव प्रौद्योगिकी — सिद्धांत व प्रक्रम", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-28-pdf", "title": "जैव प्रौद्योगिकी — सिद्धांत व प्रक्रम", "subtitle": "CH28 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1kZ5jGhS01muIUUmr7HP4LYn4zUCR_zLr/preview"}]}, {"id": "neet-bio-29", "section": "bio12", "code": "CH29", "title": "जैव प्रौद्योगिकी एवं उसके उपयोग", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-29-pdf", "title": "जैव प्रौद्योगिकी एवं उसके उपयोग", "subtitle": "CH29 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/17SoY529PAm58R3ChOgcwdfJ04Ouw4oex/preview"}]}, {"id": "neet-bio-30", "section": "bio12", "code": "CH30", "title": "जीव और समष्टियाँ", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-30-pdf", "title": "जीव और समष्टियाँ", "subtitle": "CH30 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1mKtlpk86puhp-j29gRQJlvhaPlAS8RIm/preview"}]}, {"id": "neet-bio-31", "section": "bio12", "code": "CH31", "title": "पारितन्त्र", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-31-pdf", "title": "पारितन्त्र", "subtitle": "CH31 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1Sie6Q9fFO5JWC5zWIPGJHO5QFU_wJCUv/preview"}]}, {"id": "neet-bio-32", "section": "bio12", "code": "CH32", "title": "जैव-विविधता एवं संरक्षण", "subtitle": "Class 12 Biology • Read-Only PDF", "items": [{"id": "neet-bio-32-pdf", "title": "जैव-विविधता एवं संरक्षण", "subtitle": "CH32 • क्लास नोट्स PDF (/preview)", "type": "pdf", "url": "https://drive.google.com/file/d/1Ypfgg4SbJL1LE31wzquWnnc1mdv9RoBj/preview"}]}]}}};
 
 /* MedSutra Core — Reader, Transform-Origin Top-Center Zoom, Annotate, Full Screen & Timer
  * - Single-line reader header (flex-wrap: nowrap): < Back | title | Zoom (−, 100%/presets, +, Fit W/P), Annotate, Reload, Full Screen
@@ -2199,7 +2227,7 @@ window.__MEDSUTRA_CATALOG__ = {"version": 13, "appName": "MedSutra Core", "defau
 
 /* MedSutra Core — Locked SPA Controller (Midnight Indigo)
  * Single source of truth: ./catalog.json
- * Locked scope: Class 11 (CH01–CH04) & Class 12 Biology (13 PDFs).
+ * Locked scope: ONLY Biology Class 12 (13 read-only /preview PDFs).
  * Manual Submit tracker key: localStorage["medsutra_auto_tracker_v1"]
  * Zero pre-checked marks, zero auto-progress bars, zero add/delete runtime UI.
  */
@@ -2207,12 +2235,14 @@ window.__MEDSUTRA_CATALOG__ = {"version": 13, "appName": "MedSutra Core", "defau
   'use strict';
 
   const TRACKER_KEY = 'medsutra_auto_tracker_v1';
+  const ZOOM_KEY = 'medsutra_zoom_v1';
+  const ANN_PREFIX = 'medsutra_ann_v1:';
+  const PURGE_FLAG = 'medsutra_v14_purged';
 
   let catalog = null;
   let state = {
-    view: 'home', // 'home' | 'bio11' | 'bio12' | 'chapter'
+    view: 'bio12', // Default active: जीव विज्ञान 12 ('bio12' | 'home' | 'chapter')
     chapterId: null,
-    chapterSection: 'bio11',
     folderOpen: true,
   };
 
@@ -2229,6 +2259,55 @@ window.__MEDSUTRA_CATALOG__ = {"version": 13, "appName": "MedSutra Core", "defau
   function writeTracker(obj) {
     try {
       window.localStorage.setItem(TRACKER_KEY, JSON.stringify(obj));
+    } catch (_) {}
+  }
+
+  // Evict any obsolete non-Class-12 keys from localStorage while keeping all Class 12 progress intact
+  function evictStaleLocalEntries() {
+    try {
+      const validItemIds = new Set();
+      allChapters().forEach((ch) => (ch.items || []).forEach((it) => validItemIds.add(it.id)));
+
+      const tracker = readTracker();
+      let changed = false;
+      Object.keys(tracker).forEach((k) => {
+        if (k === '_lastOpened') {
+          if (!tracker._lastOpened || !validItemIds.has(tracker._lastOpened.itemId)) {
+            delete tracker._lastOpened;
+            changed = true;
+          }
+        } else if (!validItemIds.has(k)) {
+          delete tracker[k];
+          changed = true;
+        }
+      });
+      if (changed) writeTracker(tracker);
+
+      const rawZoom = window.localStorage.getItem(ZOOM_KEY);
+      if (rawZoom) {
+        const z = JSON.parse(rawZoom);
+        if (z && typeof z === 'object') {
+          let zChanged = false;
+          Object.keys(z).forEach((k) => {
+            if (!validItemIds.has(k)) {
+              delete z[k];
+              zChanged = true;
+            }
+          });
+          if (zChanged) window.localStorage.setItem(ZOOM_KEY, JSON.stringify(z));
+        }
+      }
+
+      const toRemove = [];
+      for (let i = 0; i < window.localStorage.length; i++) {
+        const key = window.localStorage.key(i);
+        if (key && key.startsWith(ANN_PREFIX)) {
+          const itemId = key.slice(ANN_PREFIX.length);
+          if (!validItemIds.has(itemId)) toRemove.push(key);
+        }
+      }
+      toRemove.forEach((k) => window.localStorage.removeItem(k));
+      window.localStorage.setItem(PURGE_FLAG, '1');
     } catch (_) {}
   }
 
@@ -2263,14 +2342,14 @@ window.__MEDSUTRA_CATALOG__ = {"version": 13, "appName": "MedSutra Core", "defau
       completionCount: (prev.completionCount || 0) + 1,
       history,
     };
-    tracker._lastOpened = { itemId, chapterId, section: state.chapterSection, updatedAt: now };
+    tracker._lastOpened = { itemId, chapterId, section: 'bio12', updatedAt: now };
     writeTracker(tracker);
     return tracker;
   }
 
-  function recordLastOpened(itemId, chapterId, section) {
+  function recordLastOpened(itemId, chapterId) {
     const tracker = readTracker();
-    tracker._lastOpened = { itemId, chapterId, section, updatedAt: new Date().toISOString() };
+    tracker._lastOpened = { itemId, chapterId, section: 'bio12', updatedAt: new Date().toISOString() };
     writeTracker(tracker);
   }
 
@@ -2278,47 +2357,34 @@ window.__MEDSUTRA_CATALOG__ = {"version": 13, "appName": "MedSutra Core", "defau
     return (catalog && catalog.tracks && catalog.tracks.neet && catalog.tracks.neet.chapters) || [];
   }
 
-  function computeNeetMarks(tracker) {
-    if (!catalog) return { covered: 0, total: 720, completedChapters: 0, totalChapters: 0 };
-    const sections = catalog.neetSections || [];
+  function computeMarks(tracker) {
     const chList = allChapters();
-    let covered = 0;
+    const maxMarks = (catalog && catalog.neetSections && catalog.neetSections[0] && catalog.neetSections[0].maxMarks) || 180;
+    let totalItems = 0;
+    let doneItems = 0;
     let completedChapters = 0;
-    const totalChapters = chList.length;
 
-    sections.forEach((sec) => {
-      const chs = chList.filter((c) => c.section === sec.id);
-      if (!chs.length) return;
-      let totalItems = 0;
-      let doneItems = 0;
-      chs.forEach((ch) => {
-        const its = ch.items || [];
-        totalItems += its.length;
-        const chDone = its.filter((it) => getItemRec(tracker, it.id).completed).length;
-        doneItems += chDone;
-        if (its.length > 0 && chDone === its.length) completedChapters += 1;
-      });
-      if (totalItems > 0) {
-        covered += (doneItems / totalItems) * (sec.maxMarks || 0);
-      }
+    chList.forEach((ch) => {
+      const its = ch.items || [];
+      totalItems += its.length;
+      const chDone = its.filter((it) => getItemRec(tracker, it.id).completed).length;
+      doneItems += chDone;
+      if (its.length > 0 && chDone === its.length) completedChapters += 1;
     });
 
+    const covered = totalItems > 0 ? Math.min(720, Math.round((doneItems / totalItems) * maxMarks)) : 0;
     return {
-      covered: Math.min(720, Math.round(covered)),
+      covered,
       total: 720,
+      doneItems,
+      totalItems,
       completedChapters,
-      totalChapters,
+      totalChapters: chList.length,
     };
   }
 
-  function getSectionMeta(sectionId) {
-    const sections = (catalog && catalog.neetSections) || [];
-    return sections.find((s) => s.id === sectionId) || sections[0] || { id: sectionId, label: sectionId, shortLabel: sectionId, maxMarks: 180 };
-  }
-
   function findChapterById(chapterId) {
-    const ch = allChapters().find((c) => c.id === chapterId);
-    return ch || null;
+    return allChapters().find((c) => c.id === chapterId) || null;
   }
 
   function findItem(itemId) {
@@ -2334,7 +2400,7 @@ window.__MEDSUTRA_CATALOG__ = {"version": 13, "appName": "MedSutra Core", "defau
   }
 
   function openItemReader(chapter, item) {
-    recordLastOpened(item.id, chapter.id, chapter.section);
+    recordLastOpened(item.id, chapter.id);
     window.MEDSUTRA_READER.open({
       itemId: item.id,
       chapterId: chapter.id,
@@ -2360,60 +2426,43 @@ window.__MEDSUTRA_CATALOG__ = {"version": 13, "appName": "MedSutra Core", "defau
   function showCongrats(chapter, totalSec) {
     const ov = document.getElementById('congratsOverlay');
     document.getElementById('congratsTitle').textContent = 'बधाई हो! 🎉';
-    document.getElementById('congratsBody').textContent = `आपने "${chapter.code} · ${chapter.title}" के सभी आइटम पूरे कर लिए हैं।`;
+    document.getElementById('congratsBody').textContent = `आपने "${chapter.code} · ${chapter.title}" पूरा कर लिया है।`;
     document.getElementById('congratsMeta').textContent = `कुल समय: ${fmtDur(totalSec)} • ${chapter.items.length}/${chapter.items.length} पूर्ण`;
     ov.hidden = false;
   }
 
-  function updateBottomNav() {
-    const active = state.view === 'chapter' ? state.chapterSection : state.view;
+  function updateNav() {
+    const homeBtn = document.getElementById('homeTopBtn');
+    if (homeBtn) homeBtn.classList.toggle('is-active', state.view === 'home');
     document.querySelectorAll('.ms-nav-btn').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.getAttribute('data-nav') === active);
+      btn.classList.toggle('is-active', btn.getAttribute('data-nav') === 'bio12' && state.view !== 'home');
     });
   }
 
   function renderHome(root) {
     const tracker = readTracker();
-    const marks = computeNeetMarks(tracker);
-    const chList = allChapters();
-    const bio11Chs = chList.filter((c) => c.section === 'bio11');
-    const bio12Chs = chList.filter((c) => c.section === 'bio12');
-    const bio11Done = bio11Chs.filter((c) => c.items.length > 0 && c.items.every((x) => getItemRec(tracker, x.id).completed)).length;
-    const bio12Done = bio12Chs.filter((c) => c.items.length > 0 && c.items.every((x) => getItemRec(tracker, x.id).completed)).length;
+    const marks = computeMarks(tracker);
 
     root.innerHTML = `
       <section class="ms-marks-card">
         <div>
-          <div class="ms-marks-kicker">NEET Biology Live Tracker</div>
+          <div class="ms-marks-kicker">Biology Class 12 Live Tracker</div>
           <div class="ms-marks-value">${marks.covered} / 720 अंक कवर (अनुमानित)</div>
-          <div class="ms-marks-sub">कक्षा 11 (CH01–CH04) एवं कक्षा 12 (13 PDF) से सिंक • ${marks.completedChapters}/${marks.totalChapters} अध्याय पूर्ण</div>
+          <div class="ms-marks-sub">जीव विज्ञान 12 • ${marks.completedChapters}/${marks.totalChapters} PDF पूर्ण</div>
         </div>
         <span class="ms-marks-chip">${marks.covered} / 720</span>
       </section>
 
-      <div class="ms-section-head"><span>Sections</span><span>MedSutra Core</span></div>
-      <div class="ms-tracks-grid">
-        <button class="ms-track-card" type="button" data-open-view="bio11">
-          <div class="ms-track-left">
-            <span class="ms-track-icon">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c0 5 10 5 10 10s-10 5-10 10"/><path d="M17 3c0 5-10 5-10 10s10 5 10 10"/><path d="M8.5 7h7M8.5 17h7M7.2 12h9.6"/></svg>
-            </span>
-            <div>
-              <div class="ms-track-title">जीव विज्ञान 11</div>
-              <div class="ms-track-sub">CH01–CH04 · ${bio11Done}/${bio11Chs.length} अध्याय पूर्ण</div>
-            </div>
-          </div>
-          ${chevron()}
-        </button>
-
-        <button class="ms-track-card" type="button" data-open-view="bio12">
+      <div class="ms-section-head"><span>Active Section</span><span>MedSutra Core</span></div>
+      <div class="ms-tracks-grid is-single">
+        <button class="ms-track-card" type="button" id="openBio12Card">
           <div class="ms-track-left">
             <span class="ms-track-icon is-cyan">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
             </span>
             <div>
               <div class="ms-track-title">जीव विज्ञान 12</div>
-              <div class="ms-track-sub">CH20–CH32 · ${bio12Done}/${bio12Chs.length} PDF पूर्ण</div>
+              <div class="ms-track-sub">CH20–CH32 · ${marks.completedChapters}/${marks.totalChapters} क्लास नोट्स PDF पूर्ण</div>
             </div>
           </div>
           ${chevron()}
@@ -2421,58 +2470,33 @@ window.__MEDSUTRA_CATALOG__ = {"version": 13, "appName": "MedSutra Core", "defau
       </div>
     `;
 
-    root.querySelectorAll('[data-open-view]').forEach((btn) =>
-      btn.addEventListener('click', () => {
-        state.view = btn.getAttribute('data-open-view');
-        render();
-        window.scrollTo({ top: 0, behavior: 'instant' });
-      })
-    );
+    document.getElementById('openBio12Card')?.addEventListener('click', () => {
+      state.view = 'bio12';
+      render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    });
   }
 
-  function renderSection(root, sectionId) {
+  function renderBio12(root) {
     const tracker = readTracker();
-    const marks = computeNeetMarks(tracker);
-    const sections = catalog.neetSections || [];
-    const activeSecObj = getSectionMeta(sectionId);
-    const chs = allChapters().filter((c) => c.section === sectionId);
+    const marks = computeMarks(tracker);
+    const chs = allChapters();
 
     root.innerHTML = `
       <section class="ms-marks-card">
         <div>
-          <div class="ms-marks-kicker">NEET Biology Tracker</div>
+          <div class="ms-marks-kicker">जीव विज्ञान 12</div>
           <div class="ms-marks-value">${marks.covered} / 720 अंक कवर (अनुमानित)</div>
-          <div class="ms-marks-sub">${activeSecObj.label} • ${chs.length} अध्याय</div>
+          <div class="ms-marks-sub">CH20–CH32 • ${marks.completedChapters}/${chs.length} क्लास नोट्स PDF पूर्ण</div>
         </div>
         <span class="ms-marks-chip">${marks.covered} / 720</span>
       </section>
 
-      <div class="ms-sec-grid" role="tablist" aria-label="Biology Sections">
-        ${sections
-          .map(
-            (s) =>
-              `<button class="ms-sec-chip${s.id === sectionId ? ' is-active' : ''}" type="button" role="tab" aria-selected="${s.id === sectionId}" data-sec="${s.id}">${s.label}</button>`
-          )
-          .join('')}
-      </div>
-
-      <div class="ms-section-head"><span>${activeSecObj.label}</span><span>${chs.length} अध्याय</span></div>
+      <div class="ms-section-head"><span>जीव विज्ञान 12</span><span>${chs.length} PDF</span></div>
       <div class="ms-chapter-list" id="chList"></div>
     `;
 
-    root.querySelectorAll('[data-sec]').forEach((btn) =>
-      btn.addEventListener('click', () => {
-        state.view = btn.getAttribute('data-sec');
-        render();
-      })
-    );
-
     const list = document.getElementById('chList');
-    if (!chs.length) {
-      list.innerHTML = `<div class="ms-empty">${activeSecObj.label} — अभी कोई अध्याय उपलब्ध नहीं है।</div>`;
-      return;
-    }
-
     chs.forEach((ch) => {
       const done = ch.items.filter((x) => getItemRec(tracker, x.id).completed).length;
       const rem = ch.items.length - done;
@@ -2491,7 +2515,6 @@ window.__MEDSUTRA_CATALOG__ = {"version": 13, "appName": "MedSutra Core", "defau
       `;
       row.addEventListener('click', () => {
         state.view = 'chapter';
-        state.chapterSection = ch.section;
         state.chapterId = ch.id;
         state.folderOpen = true;
         render();
@@ -2504,11 +2527,10 @@ window.__MEDSUTRA_CATALOG__ = {"version": 13, "appName": "MedSutra Core", "defau
   function renderChapter(root) {
     const chapter = findChapterById(state.chapterId);
     if (!chapter) {
-      state.view = 'home';
+      state.view = 'bio12';
       render();
       return;
     }
-    const secMeta = getSectionMeta(chapter.section);
     const tracker = readTracker();
     const totalItems = chapter.items.length;
     const doneItems = chapter.items.filter((x) => getItemRec(tracker, x.id).completed).length;
@@ -2519,7 +2541,7 @@ window.__MEDSUTRA_CATALOG__ = {"version": 13, "appName": "MedSutra Core", "defau
     );
 
     root.innerHTML = `
-      <button id="chBackBtn" class="ms-inline-back" type="button">← ${secMeta.label}</button>
+      <button id="chBackBtn" class="ms-inline-back" type="button">← जीव विज्ञान 12</button>
 
       <section class="ms-chapter-banner">
         <h2>${chapter.code} · ${chapter.title}</h2>
@@ -2547,7 +2569,7 @@ window.__MEDSUTRA_CATALOG__ = {"version": 13, "appName": "MedSutra Core", "defau
     `;
 
     document.getElementById('chBackBtn').addEventListener('click', () => {
-      state.view = chapter.section;
+      state.view = 'bio12';
       render();
     });
     document.getElementById('folderToggleBtn').addEventListener('click', () => {
@@ -2558,20 +2580,12 @@ window.__MEDSUTRA_CATALOG__ = {"version": 13, "appName": "MedSutra Core", "defau
     const body = document.getElementById('folderBody');
     chapter.items.forEach((it) => {
       const rec = getItemRec(tracker, it.id);
-      const pillCls =
-        it.type === 'pdf'
-          ? 'ms-type-pill is-pdf'
-          : it.type === 'lecture'
-          ? 'ms-type-pill is-lecture'
-          : 'ms-type-pill';
-      const pillTxt = it.type === 'pdf' ? 'PDF' : it.type === 'lecture' ? 'LECTURE' : 'TOOL';
-
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'ms-item-row';
       btn.innerHTML = `
         <div class="ms-item-main">
-          <div class="ms-item-title"><span class="${pillCls}">${pillTxt}</span>${it.title}</div>
+          <div class="ms-item-title"><span class="ms-type-pill is-pdf">PDF</span>${it.title}</div>
           <div class="ms-item-sub">${it.subtitle}</div>
         </div>
         <div class="ms-item-right">
@@ -2585,19 +2599,24 @@ window.__MEDSUTRA_CATALOG__ = {"version": 13, "appName": "MedSutra Core", "defau
   }
 
   function render() {
-    updateBottomNav();
+    updateNav();
     const root = document.getElementById('appView');
     if (!root || !catalog) return;
     if (state.view === 'home') renderHome(root);
-    else if (state.view === 'bio11') renderSection(root, 'bio11');
-    else if (state.view === 'bio12') renderSection(root, 'bio12');
     else if (state.view === 'chapter') renderChapter(root);
+    else renderBio12(root);
   }
 
   function bindGlobal() {
+    document.getElementById('homeTopBtn')?.addEventListener('click', () => {
+      state.view = 'home';
+      render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    });
+
     document.querySelectorAll('.ms-nav-btn').forEach((btn) =>
       btn.addEventListener('click', () => {
-        state.view = btn.getAttribute('data-nav');
+        state.view = 'bio12';
         render();
         window.scrollTo({ top: 0, behavior: 'instant' });
       })
@@ -2610,7 +2629,6 @@ window.__MEDSUTRA_CATALOG__ = {"version": 13, "appName": "MedSutra Core", "defau
         const found = findItem(last.itemId);
         if (found) {
           state.view = 'chapter';
-          state.chapterSection = found.chapter.section;
           state.chapterId = found.chapter.id;
           state.folderOpen = true;
           render();
@@ -2631,6 +2649,8 @@ window.__MEDSUTRA_CATALOG__ = {"version": 13, "appName": "MedSutra Core", "defau
     bindGlobal();
     try {
       catalog = window.__MEDSUTRA_CATALOG__;
+      evictStaleLocalEntries();
+      state.view = 'bio12';
       render();
     } catch (_) {
       document.getElementById('appView').innerHTML =
