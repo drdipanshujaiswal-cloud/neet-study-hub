@@ -1,5 +1,5 @@
 {
-  "version": 14,
+  "version": 15,
   "appName": "MedSutra Core",
   "defaultNeetSection": "bio12",
   "neetSections": [
@@ -14,21 +14,49 @@
     "neet": {
       "id": "neet",
       "title": "जीव विज्ञान 12",
-      "subtitle": "कक्षा 12 • 13 क्लास नोट्स PDF",
+      "subtitle": "कक्षा 12 • 13 अध्याय • 17 आइटम",
       "chapters": [
         {
           "id": "neet-bio-20",
           "section": "bio12",
           "code": "CH20",
           "title": "पुष्पी पादपों में लैंगिक जनन",
-          "subtitle": "Class 12 Biology • Read-Only PDF",
+          "subtitle": "BIO12_CH01 • अध्याय 1 • क्लास नोट्स (PDF + 4 HTML)",
           "items": [
             {
               "id": "neet-bio-20-pdf",
-              "title": "पुष्पी पादपों में लैंगिक जनन",
-              "subtitle": "CH20 • क्लास नोट्स PDF (/preview)",
+              "title": "Class Notes (PDF)",
+              "subtitle": "BIO12_CH01 • पुष्पी पादपों में लैंगिक जनन (/preview)",
               "type": "pdf",
               "url": "https://drive.google.com/file/d/1fEev1_bPQ-G_iXjDugKDaJITW1o3tsyf/preview"
+            },
+            {
+              "id": "neet-bio-20-revisiontrack",
+              "title": "RevisionTrack",
+              "subtitle": "BIO12_CH01 • सम्पूर्ण रिवीज़न (HTML)",
+              "type": "html",
+              "url": "./Chapters/bio12_ch01/revision_track.html"
+            },
+            {
+              "id": "neet-bio-20-examarena",
+              "title": "ExamArena",
+              "subtitle": "BIO12_CH01 • Practice Test (238 Qs, HTML)",
+              "type": "html",
+              "url": "./Chapters/bio12_ch01/exam_arena.html"
+            },
+            {
+              "id": "neet-bio-20-pyqvault",
+              "title": "PYQVault",
+              "subtitle": "BIO12_CH01 • PYQ Bank (HTML)",
+              "type": "html",
+              "url": "./Chapters/bio12_ch01/pyq_vault.html"
+            },
+            {
+              "id": "neet-bio-20-biocode",
+              "title": "BIOCODE",
+              "subtitle": "BIO12_CH01 • Concept & Qs (HTML)",
+              "type": "html",
+              "url": "./Chapters/bio12_ch01/biocode.html"
             }
           ]
         },

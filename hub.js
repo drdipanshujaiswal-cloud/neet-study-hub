@@ -221,7 +221,7 @@
         <div>
           <div class="ms-marks-kicker">Biology Class 12 Live Tracker</div>
           <div class="ms-marks-value">${marks.covered} / 720 अंक कवर (अनुमानित)</div>
-          <div class="ms-marks-sub">जीव विज्ञान 12 • ${marks.completedChapters}/${marks.totalChapters} PDF पूर्ण</div>
+          <div class="ms-marks-sub">जीव विज्ञान 12 • ${marks.completedChapters}/${marks.totalChapters} अध्याय पूर्ण • ${marks.doneItems}/${marks.totalItems} आइटम</div>
         </div>
         <span class="ms-marks-chip">${marks.covered} / 720</span>
       </section>
@@ -235,7 +235,7 @@
             </span>
             <div>
               <div class="ms-track-title">जीव विज्ञान 12</div>
-              <div class="ms-track-sub">CH20–CH32 · ${marks.completedChapters}/${marks.totalChapters} क्लास नोट्स PDF पूर्ण</div>
+              <div class="ms-track-sub">CH20–CH32 · ${marks.completedChapters}/${marks.totalChapters} अध्याय पूर्ण • ${marks.totalItems} आइटम</div>
             </div>
           </div>
           ${chevron()}
@@ -260,12 +260,12 @@
         <div>
           <div class="ms-marks-kicker">जीव विज्ञान 12</div>
           <div class="ms-marks-value">${marks.covered} / 720 अंक कवर (अनुमानित)</div>
-          <div class="ms-marks-sub">CH20–CH32 • ${marks.completedChapters}/${chs.length} क्लास नोट्स PDF पूर्ण</div>
+          <div class="ms-marks-sub">CH20–CH32 • ${marks.completedChapters}/${chs.length} अध्याय पूर्ण • ${marks.doneItems}/${marks.totalItems} आइटम</div>
         </div>
         <span class="ms-marks-chip">${marks.covered} / 720</span>
       </section>
 
-      <div class="ms-section-head"><span>जीव विज्ञान 12</span><span>${chs.length} PDF</span></div>
+      <div class="ms-section-head"><span>जीव विज्ञान 12</span><span>${chs.length} अध्याय • ${marks.totalItems} आइटम</span></div>
       <div class="ms-chapter-list" id="chList"></div>
     `;
 
@@ -356,9 +356,11 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'ms-item-row';
+      const pillCls = it.type === 'pdf' ? 'ms-type-pill is-pdf' : 'ms-type-pill';
+      const pillTxt = it.type === 'pdf' ? 'PDF' : 'HTML';
       btn.innerHTML = `
         <div class="ms-item-main">
-          <div class="ms-item-title"><span class="ms-type-pill is-pdf">PDF</span>${it.title}</div>
+          <div class="ms-item-title"><span class="${pillCls}">${pillTxt}</span>${it.title}</div>
           <div class="ms-item-sub">${it.subtitle}</div>
         </div>
         <div class="ms-item-right">
@@ -421,7 +423,7 @@
   async function init() {
     bindGlobal();
     try {
-      const res = await fetch('./catalog.json?v=14', { cache: 'no-cache' });
+      const res = await fetch('./catalog.json?v=15', { cache: 'no-cache' });
       catalog = await res.json();
       evictStaleLocalEntries();
       state.view = 'bio12';

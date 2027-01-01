@@ -1,18 +1,23 @@
-/* MedSutra Core — Offline-First Service Worker v14 (evicts all legacy caches) */
-const CACHE_NAME = 'medsutra-core-v14';
+/* MedSutra Core — Offline-First Service Worker v15 (evicts all legacy caches) */
+const CACHE_NAME = 'medsutra-core-v15';
 
 const PRECACHE_URLS = [
   './',
   './index.html',
-  './hub.css?v=14',
-  './pdf_viewer.js?v=14',
-  './hub.js?v=14',
-  './chapter_runtime.js?v=14',
-  './catalog.json?v=14',
+  './hub.css?v=15',
+  './pdf_viewer.js?v=15',
+  './hub.js?v=15',
+  './chapter_runtime.js?v=15',
+  './catalog.json?v=15',
   './manifest.json',
   './assets/favicon.svg',
   './assets/icon_192.png',
-  './assets/icon_512.png'
+  './assets/icon_512.png',
+
+  './Chapters/bio12_ch01/revision_track.html',
+  './Chapters/bio12_ch01/exam_arena.html',
+  './Chapters/bio12_ch01/pyq_vault.html',
+  './Chapters/bio12_ch01/biocode.html'
 ];
 
 self.addEventListener('install', (event) => {

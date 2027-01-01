@@ -1,0 +1,3626 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIO12_CH01_PYQVault — PYQVault (पुष्पी पादपों में लैंगिक जनन)</title>
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --bg-grad-1: rgba(240, 74, 76, 0.08);
+      --bg-grad-2: rgba(217, 119, 6, 0.11);
+      --surface: #fffdf9;
+      --surface-2: #faf4e8;
+      --ink: #1f1710;
+      --muted: #6e5a44;
+      --gold: #c26d0a;
+      --gold-deep: #8a4405;
+      --gold-soft: #fef0d3;
+      --line: #e7cfa3;
+      --pyq-red: #f04a4c;
+      --pyq-red-soft: #fff0f0;
+      --pyq-red-ink: #a6141d;
+      --hi-bg: #cfe8ff;
+      --hi-ring: #2563eb;
+      --ok-bg: #dcfce7;
+      --ok-ink: #14532d;
+      --ok-line: #16a34a;
+      --bad-bg: #fee2e2;
+      --bad-ink: #7f1d1d;
+      --bad-line: #dc2626;
+      --shadow-lg: 0 18px 40px rgba(72, 44, 14, 0.10), 0 4px 12px rgba(72, 44, 14, 0.06);
+      --shadow-sm: 0 6px 18px rgba(72, 44, 14, 0.06);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 8% 6%, var(--bg-grad-1), transparent 34%),
+        radial-gradient(circle at 92% 10%, var(--bg-grad-2), transparent 38%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+      line-height: 1.62;
+    }
+
+    /* Premium Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 253, 249, 0.96);
+      border-bottom: 2px solid var(--gold);
+      box-shadow: var(--shadow-sm);
+      padding: 10px 14px 11px;
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .topbar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--pyq-red), var(--gold));
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      box-shadow: 0 4px 10px rgba(240, 74, 76, 0.28);
+    }
+    .brand-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--gold-deep);
+      letter-spacing: 0.2px;
+    }
+    .brand-sub {
+      display: inline-block;
+      font-size: 11.5px;
+      color: var(--pyq-red-ink);
+      background: var(--pyq-red-soft);
+      border: 1px solid var(--pyq-red);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    button, select {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+      border-radius: 11px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    button:hover, select:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+    button:active { transform: scale(0.97); }
+    button.active {
+      background: linear-gradient(135deg, var(--gold), #d97706);
+      color: #fffdf9;
+      border-color: var(--gold-deep);
+      box-shadow: 0 4px 10px rgba(194, 109, 10, 0.25);
+    }
+    #playBtn.active, #playBtn:hover {
+      border-color: var(--pyq-red);
+    }
+    .progress-wrap {
+      width: 100%;
+      height: 6px;
+      background: #efe3cb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 5%;
+      background: linear-gradient(90deg, var(--pyq-red), var(--gold));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .test-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .stat-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 2px 9px;
+      color: var(--ink);
+    }
+
+    /* Hide / Show Topbar */
+    .floating-show-btn {
+      display: none;
+      position: fixed;
+      top: 10px;
+      right: 12px;
+      z-index: 45;
+      background: var(--surface);
+      color: var(--gold-deep);
+      border: 2px solid var(--gold);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      box-shadow: var(--shadow-lg);
+    }
+    body.bar-hidden .topbar { display: none; }
+    body.bar-hidden .floating-show-btn { display: inline-flex; align-items: center; }
+
+    /* Main Card */
+    .container {
+      max-width: 980px;
+      margin: 22px auto 96px;
+      padding: 0 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-top: 5px solid var(--pyq-red);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+    }
+    .pill {
+      background: var(--gold-soft);
+      border: 1px solid var(--line);
+      color: var(--gold-deep);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+    .pill-pyq {
+      background: var(--pyq-red-soft);
+      border: 1.5px solid var(--pyq-red);
+      color: var(--pyq-red-ink);
+    }
+    .pill-year {
+      background: #fff8ed;
+      border: 1.5px solid var(--gold);
+      color: var(--gold-deep);
+    }
+
+    /* Question Box with #F04A4C Accent */
+    .q-box {
+      background: linear-gradient(180deg, #fffdf9, var(--surface-2));
+      border: 1.5px solid var(--line);
+      border-left: 6px solid var(--pyq-red);
+      border-radius: 16px;
+      padding: 15px 17px;
+      margin: 6px 0 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .q-text {
+      font-size: 19px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    /* Options Grid */
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+    .opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-left: 5px solid var(--pyq-red);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 15.5px;
+      font-weight: 600;
+      width: 100%;
+      box-shadow: 0 3px 10px rgba(72, 44, 14, 0.04);
+    }
+    .opt-key {
+      flex: 0 0 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--pyq-red-soft);
+      border: 1px solid var(--pyq-red);
+      color: var(--pyq-red-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 1px;
+    }
+    .opt-label { flex: 1; }
+    .opt.selected {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+    .opt.selected .opt-key {
+      background: var(--gold);
+      border-color: var(--gold-deep);
+      color: #fff;
+    }
+    .opt.correct {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border-color: var(--ok-line);
+      border-left-color: var(--ok-line);
+      font-weight: 700;
+    }
+    .opt.correct .opt-key {
+      background: var(--ok-line);
+      border-color: var(--ok-ink);
+      color: #fff;
+    }
+    .opt.wrong {
+      background: var(--bad-bg);
+      color: var(--bad-ink);
+      border-color: var(--bad-line);
+      border-left-color: var(--bad-line);
+    }
+    .opt.wrong .opt-key {
+      background: var(--bad-line);
+      border-color: var(--bad-ink);
+      color: #fff;
+    }
+
+    /* Action Buttons & Reveal Card */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 16px;
+    }
+    #showAnswerBtn {
+      background: linear-gradient(135deg, var(--pyq-red), #d63638);
+      color: #fff;
+      border-color: var(--pyq-red-ink);
+      padding: 8px 16px;
+    }
+    .reveal-box {
+      margin-top: 14px;
+      padding: 15px 16px;
+      border-radius: 15px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--line);
+      border-left: 6px solid var(--pyq-red);
+      font-size: 15px;
+      box-shadow: var(--shadow-sm);
+    }
+    .step { display: none; margin-top: 8px; padding: 6px 8px; border-radius: 9px; }
+    .step:first-child { margin-top: 0; }
+    .step.show { display: block; }
+    .step-ans {
+      background: #ecfdf5;
+      border: 1px solid #86efac;
+      color: var(--ok-ink);
+    }
+    .step-ncert {
+      background: #fff8eb;
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    /* Keyword & Live Line Highlights */
+    .kw-pyq {
+      color: #b91c1c;
+      background: #fee2e2;
+      border-bottom: 2px solid #dc2626;
+      border-radius: 4px;
+      padding: 0 3px;
+      font-weight: 800;
+    }
+    .kw-imp {
+      color: #713f12;
+      background: #fef08a;
+      border-bottom: 2px solid #ca8a04;
+      border-radius: 4px;
+      padding: 0 3px;
+      font-weight: 800;
+    }
+    .live-hi, .live-line-active {
+      background: var(--hi-bg) !important;
+      border-radius: 7px;
+      padding: 2px 6px;
+      box-shadow: inset 0 -2px 0 var(--hi-ring), 0 0 0 2px rgba(37, 99, 235, 0.22);
+    }
+    .opt.live-hi, .opt.live-line-active {
+      background: var(--hi-bg) !important;
+      border-color: var(--hi-ring) !important;
+      border-left-color: var(--hi-ring) !important;
+    }
+    .clickable-line { cursor: pointer; }
+
+    /* Locked Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      height: 66px;
+      background: rgba(255, 253, 249, 0.97);
+      border-top: 2px solid var(--gold);
+      padding: 9px 14px;
+      box-shadow: 0 -8px 24px rgba(72, 44, 14, 0.08);
+    }
+    .bottom-inner {
+      max-width: 980px;
+      height: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+    #prevBtn { justify-self: start; min-width: 100px; }
+    #counterLabel {
+      justify-self: center;
+      white-space: nowrap;
+      background: var(--gold-soft);
+      border: 1px solid var(--line);
+      color: var(--gold-deep);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+    }
+    #nextBtn {
+      justify-self: end;
+      min-width: 100px;
+      background: linear-gradient(135deg, var(--gold), #d97706);
+      color: #fff;
+      border-color: var(--gold-deep);
+    }
+
+    @media (max-width: 900px) {
+      .container { margin: 14px auto 88px; padding: 0 11px; }
+      .card { padding: 15px; border-radius: 18px; }
+      .q-text { font-size: 17px; }
+      .opt { font-size: 14.5px; padding: 11px 12px; }
+      #prevBtn, #nextBtn { min-width: 88px; padding: 8px 10px; }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+</head>
+<body data-ui-lock="FROZEN_V1">
+  <button type="button" id="floatingShowBtn" class="floating-show-btn">Show Bar</button>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-head">
+        <div class="brand-wrap">
+          <span class="brand-logo">PV</span>
+          <div>
+            <span class="brand-title">PYQVault (पुष्पी पादपों में लैंगिक जनन)</span>
+            <span class="brand-sub">BIO12_CH01 • Master</span>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="toggleBarBtn" type="button">Hide Bar</button>
+        </div>
+      </div>
+
+      <div class="topbar-head">
+        <div class="controls" id="filterGroup">
+          <button type="button" data-filter="ALL" class="active">All</button>
+          <button type="button" data-filter="PYQ">PYQ</button>
+          <button type="button" data-filter="IMP">IMP</button>
+          <button type="button" data-filter="PYQ_IMP">PYQ + IMP</button>
+        </div>
+        <div class="controls">
+          <button type="button" id="modeRevBtn" class="active">Revision Mode</button>
+          <button type="button" id="modeTestBtn">Test Mode</button>
+          <button type="button" id="playBtn">Play</button>
+          <button type="button" id="stopSpeakBtn">Stop</button>
+          <button type="button" id="restartBtn">Restart</button>
+          <button type="button" id="ncertToggleBtn" class="active">NCERT Line: ON</button>
+          <select id="rateSelect" aria-label="Speech Speed">
+            <option value="1">1.0x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2.0x</option>
+            <option value="2.5">2.5x</option>
+            <option value="3">3.0x</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="test-bar">
+        <span class="stat-chip" id="timerLabel">Timer: 25:00</span>
+        <span class="stat-chip" id="scoreLabel">Score: 0 (+4/-1)</span>
+        <button type="button" id="submitTestBtn" style="display:none;">Submit Test</button>
+        <span id="statusLabel">Ready</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" id="questionCard"></section>
+  </main>
+
+  <nav class="bottom-nav">
+    <div class="bottom-inner">
+      <button type="button" id="prevBtn">&#9664; Prev</button>
+      <strong id="counterLabel">Q 0/0</strong>
+      <button type="button" id="nextBtn">Next &#9654;</button>
+    </div>
+  </nav>
+
+  <script id="questions-data" type="application/json">
+[
+  {
+    "id": "BIO12_CH01_Q001",
+    "type": "PYQ",
+    "pyq_year": "1988",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "बीजाणुद्भिद से बिना अर्द्धसूत्री विभाजन के प्रत्यक्ष रूप से युग्मकोद्भिद बनने की क्रिया को कहते हैं-",
+    "pyq_kw": [
+      "अर्द्धसूत्री विभाजन",
+      "युग्मकोद्भिद"
+    ],
+    "imp_kw": [
+      "एपोस्पोरी",
+      "असंगजनन"
+    ],
+    "options_hi": [
+      "एपोस्पोरी",
+      "एपोगेमी",
+      "अनिषेकजनन",
+      "एम्फीमिक्सिस"
+    ],
+    "answer_index": 0,
+    "answer_hi": "एपोस्पोरी",
+    "ncert_line_hi": "निभाग या दैहिक कोशिका से बिना अर्द्धसूत्री विभाजन के भ्रूणकोष/युग्मकोद्भिद बनने की प्रक्रिया असंगजनन (एपोस्पोरी) से संबंधित है।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q002",
+    "type": "PYQ",
+    "pyq_year": "1988",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "अनिषेकजनन है-",
+    "pyq_kw": [
+      "अनिषेकजनन",
+      "अंडाणु"
+    ],
+    "imp_kw": [
+      "बिना निषेचन"
+    ],
+    "options_hi": [
+      "बिना निषेचन के भ्रूण के विकास की क्रिया",
+      "बिना निषेचन के फलों का विकास",
+      "बिना हॉर्मोन के फलों का विकास",
+      "बिना निषेचन के अंडाणु से भ्रूण का विकास"
+    ],
+    "answer_index": 3,
+    "answer_hi": "बिना निषेचन के अंडाणु से भ्रूण का विकास",
+    "ncert_line_hi": "अनिषेचित अंड कोशिका से भ्रूण के विकास को अनिषेकजनन कहते हैं।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q003",
+    "type": "PYQ",
+    "pyq_year": "1988",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "आवृतबीजी में नर युग्मकोद्भिद मुक्त होते हैं-",
+    "pyq_kw": [
+      "नर युग्मकोद्भिद",
+      "पराग कण"
+    ],
+    "imp_kw": [
+      "तीन कोशिकीय"
+    ],
+    "options_hi": [
+      "चार कोशिकीय पराग कण के रूप में",
+      "तीन कोशिकीय पराग कण के रूप में",
+      "माइक्रोस्पोर मातृ कोशिका के रूप में",
+      "परागकोष के रूप में"
+    ],
+    "answer_index": 1,
+    "answer_hi": "तीन कोशिकीय पराग कण के रूप में",
+    "ncert_line_hi": "60% से अधिक आवृतबीजियों में परागकण 2-कोशिकीय अवस्था में तथा शेष में 3-कोशिकीय अवस्था में झड़ते हैं।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q004",
+    "type": "PYQ",
+    "pyq_year": "1988",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "अर्द्धसूत्री विभाजन की कुल संख्या जो एक सौ युग्मनज के निर्माण के लिए आवश्यक हो?",
+    "pyq_kw": [
+      "अर्द्धसूत्री विभाजन",
+      "युग्मनज"
+    ],
+    "imp_kw": [
+      "125"
+    ],
+    "options_hi": [
+      "100",
+      "75",
+      "125",
+      "50"
+    ],
+    "answer_index": 2,
+    "answer_hi": "125",
+    "ncert_line_hi": "100 युग्मनज के लिए 100 परागकण (25 MMC अर्द्धसूत्री) तथा 100 भ्रूणकोष (100 MMC अर्द्धसूत्री) = 125 अर्द्धसूत्री विभाजन।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q005",
+    "type": "PYQ",
+    "pyq_year": "1988, 1993",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "द्विनिषेचन तथा त्रिसंलयन की खोज किसने की-",
+    "pyq_kw": [
+      "द्विनिषेचन",
+      "त्रिसंलयन"
+    ],
+    "imp_kw": [
+      "नावासचीन",
+      "ग्युगनार्ड"
+    ],
+    "options_hi": [
+      "हॉफमीस्टर",
+      "नावासचीन तथा ग्युगनार्ड",
+      "ल्यूवेनहॉक",
+      "स्ट्रासबर्गर"
+    ],
+    "answer_index": 1,
+    "answer_hi": "नावासचीन तथा ग्युगनार्ड",
+    "ncert_line_hi": "आवृतबीजी में द्विनिषेचन व त्रिसंलयन की खोज नावासचीन व ग्युगनार्ड द्वारा की गई।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q006",
+    "type": "PYQ",
+    "pyq_year": "1989",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "बिना निषेचन के मादा युग्मक (अंडाणु) से जीव के विकास को कहते हैं-",
+    "pyq_kw": [
+      "मादा युग्मक",
+      "अंडाणु"
+    ],
+    "imp_kw": [
+      "अनिषेक जनन"
+    ],
+    "options_hi": [
+      "एडवेन्टिव भ्रूणता",
+      "बहुभ्रूणता",
+      "अनिषेक फलन",
+      "अनिषेक जनन"
+    ],
+    "answer_index": 3,
+    "answer_hi": "अनिषेक जनन",
+    "ncert_line_hi": "बिना निषेचन के अंड कोशिका से भ्रूण/जीव बनने की क्रिया अनिषेक जनन कहलाती है।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q007",
+    "type": "PYQ",
+    "pyq_year": "1989",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "न्यूसेलर भ्रूण होता है-",
+    "pyq_kw": [
+      "न्यूसेलर भ्रूण",
+      "बीजांडकाय"
+    ],
+    "imp_kw": [
+      "एपोमिक्टिक द्विगुणित"
+    ],
+    "options_hi": [
+      "एम्फीमिकटिक अगुणित",
+      "एमफीमिकटिक द्विगुणित",
+      "एपोमिक्टिक अगुणित",
+      "एपोमिक्टिक द्विगुणित"
+    ],
+    "answer_index": 3,
+    "answer_hi": "एपोमिक्टिक द्विगुणित",
+    "ncert_line_hi": "बीजांडकाय (न्यूसेलस, 2n) की कोशिकाओं से बिना निषेचन के बना भ्रूण एपोमिक्टिक द्विगुणित होता है।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q008",
+    "type": "PYQ",
+    "pyq_year": "1989",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "लेजर द्वारा जेनेरेटिव कोशिका को नष्ट करने से सामान्य परागनलिका का विकास फिर भी होता है क्योंकि",
+    "pyq_kw": [
+      "जेनेरेटिव कोशिका",
+      "परागनलिका"
+    ],
+    "imp_kw": [
+      "कायिक कोशिका"
+    ],
+    "options_hi": [
+      "कायिक कोशिका नष्ट नहीं हुई थी।",
+      "मरे हुए जनन कोशिका के पदार्थ पराग नली के विकास को प्रेरित करता है।",
+      "लेजर बीम परागनली के विकास को प्रेरित करता है।",
+      "परागनलली के उत्पत्ति के क्षेत्र में हानि नहीं होती है।"
+    ],
+    "answer_index": 0,
+    "answer_hi": "कायिक कोशिका नष्ट नहीं हुई थी।",
+    "ncert_line_hi": "परागनलिका का विकास कायिक (नली) कोशिका द्वारा नियंत्रित होता है, जबकि जनन कोशिका से नर युग्मक बनते हैं।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q009",
+    "type": "PYQ",
+    "pyq_year": "1989",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "युग्मक तथा बीजाणुओं के संदर्भ में कौन-सा कथन सत्य है?",
+    "pyq_kw": [
+      "युग्मक",
+      "अगुणित"
+    ],
+    "imp_kw": [
+      "अर्द्धसूत्री विभाजन"
+    ],
+    "options_hi": [
+      "युग्मक अचर अगुणित होते हैं।",
+      "बीजाणु अचर अगुणित होते हैं।",
+      "युग्मक सामान्य रूप से अगुणित होते हैं।",
+      "दोनों बीजाणु तथा युग्मक अचर अगुणित होते हैं।"
+    ],
+    "answer_index": 0,
+    "answer_hi": "युग्मक अचर अगुणित होते हैं।",
+    "ncert_line_hi": "लैंगिक जनन में युग्मक अर्द्धसूत्री विभाजन से बनते हैं और अगुणित (n) होते हैं।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q010",
+    "type": "PYQ",
+    "pyq_year": "1989, 2004",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "एक द्विगुणित मादा पौधे को एक चतुर्गुणित नर से क्रॉस कराया जाता है। इण्डोस्पर्म (भ्रूणपोष) की गुणिता क्या होगी?",
+    "pyq_kw": [
+      "भ्रूणपोष",
+      "गुणिता"
+    ],
+    "imp_kw": [
+      "चतुर्गुणित"
+    ],
+    "options_hi": [
+      "चतुर्गुणित",
+      "त्रिगुणित",
+      "द्विगुणित",
+      "पंचगुणित"
+    ],
+    "answer_index": 0,
+    "answer_hi": "चतुर्गुणित",
+    "ncert_line_hi": "मादा (2n) से ध्रुवीय केंद्रक (n+n = 2n) तथा नर (4n) से युग्मक (2n) के संलयन से 4n प्राथमिक भ्रूणपोष केंद्रक बनता है।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q011",
+    "type": "PYQ",
+    "pyq_year": "1990",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "इनमें से कौन से एण्ड्रोजेनिक अगुणित का निर्माण पुंकेसर माध्यम में किया जाता है?",
+    "pyq_kw": [
+      "अगुणित",
+      "परागकण"
+    ],
+    "imp_kw": [
+      "व्यस्क परागकण"
+    ],
+    "options_hi": [
+      "परागकोष भित्ति",
+      "परागकोष भित्ति की टपेटल लेयर",
+      "संयोजी ऊतक",
+      "व्यस्क परागकण"
+    ],
+    "answer_index": 3,
+    "answer_hi": "व्यस्क परागकण",
+    "ncert_line_hi": "परागकण/लघुबीजाणु अगुणित होते हैं, जबकि परागकोष भित्ति, टेपीटम व संयोजी ऊतक द्विगुणित होते हैं।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q012",
+    "type": "PYQ",
+    "pyq_year": "1990",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "आवृतबीजी/एकबीजपत्री का नर युग्मकोद्भिद होता है।",
+    "pyq_kw": [
+      "नर युग्मकोद्भिद",
+      "लघुबीजाणु"
+    ],
+    "imp_kw": [
+      "परागकण"
+    ],
+    "options_hi": [
+      "सूक्ष्म बीजाणु धानी",
+      "न्यूसिलस",
+      "लघुबीजाणु",
+      "पुंकेसर"
+    ],
+    "answer_index": 2,
+    "answer_hi": "लघुबीजाणु",
+    "ncert_line_hi": "लघुबीजाणु (परागकण) आवृतबीजी में नर युग्मकोद्भिद का प्रतिनिधित्व करता है।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q013",
+    "type": "PYQ",
+    "pyq_year": "1990",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "आवृतबीजी का मादा युग्मकोद्भिद किसके द्वारा प्रस्तुत किया जाता है-",
+    "pyq_kw": [
+      "मादा युग्मकोद्भिद",
+      "भ्रूण कोष"
+    ],
+    "imp_kw": [
+      "भ्रूण कोष"
+    ],
+    "options_hi": [
+      "बीजाण्ड द्वारा",
+      "मेगास्पोर मदर कोशिका द्वारा",
+      "भ्रूण कोष द्वारा",
+      "न्यूसिलस द्वारा"
+    ],
+    "answer_index": 2,
+    "answer_hi": "भ्रूण कोष द्वारा",
+    "ncert_line_hi": "आवृतबीजी में मादा युग्मकोद्भिद को भ्रूणकोष (Embryo sac) कहा जाता है।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q014",
+    "type": "PYQ",
+    "pyq_year": "1990",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "शुक्राणु तथा अण्डाणु के केन्द्रक संगलित होते हैं क्योंकि",
+    "pyq_kw": [
+      "केन्द्रक",
+      "संगलित"
+    ],
+    "imp_kw": [
+      "जीव द्रव्य आकर्षण"
+    ],
+    "options_hi": [
+      "नाइट्रोजन क्षार के जोड़े बनने से",
+      "हाइड्रोजन बंध के निर्माण से",
+      "विद्युत आवेश में अंतर के कारण एक दूसरे के बीच आकर्षण के कारण",
+      "उनके जीव द्रव्य के बीच आकर्षण के कारण"
+    ],
+    "answer_index": 3,
+    "answer_hi": "उनके जीव द्रव्य के बीच आकर्षण के कारण",
+    "ncert_line_hi": "निषेचन के दौरान नर व मादा युग्मकों के केंद्रक रासायनिक/जीवद्रव्यीय आकर्षण के बाद संगलित होते हैं।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q015",
+    "type": "PYQ",
+    "pyq_year": "1990",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "परागनली के माइक्रोपाइल द्वारा प्रवेश को कहते हैं",
+    "pyq_kw": [
+      "माइक्रोपाइल",
+      "पोरोगेमी"
+    ],
+    "imp_kw": [
+      "पोरोगेमी"
+    ],
+    "options_hi": [
+      "चलेजोगेमी",
+      "मीसोगेमी",
+      "पोरोगेमी",
+      "स्यूडोगेमी"
+    ],
+    "answer_index": 2,
+    "answer_hi": "पोरोगेमी",
+    "ncert_line_hi": "बीजांडद्वार (माइक्रोपाइल) से परागनली के प्रवेश को पोरोगेमी कहते हैं।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q016",
+    "type": "PYQ",
+    "pyq_year": "1991",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "कोशिकीय पूर्णशक्त को किसने प्रदर्शित किया?",
+    "pyq_kw": [
+      "पूर्णशक्त",
+      "स्टीवार्ड"
+    ],
+    "imp_kw": [
+      "पूर्णशक्तता"
+    ],
+    "options_hi": [
+      "थियोडोर स्वान",
+      "ए.वी. ल्यूवेनहॉक",
+      "एफ.सी. स्टीवार्ड",
+      "राबर्ट हुक"
+    ],
+    "answer_index": 2,
+    "answer_hi": "एफ.सी. स्टीवार्ड",
+    "ncert_line_hi": "गाजर के ऊतक संवर्धन से एफ.सी. स्टीवार्ड ने पूर्णशक्तता (Totipotency) का प्रदर्शन किया।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q017",
+    "type": "PYQ",
+    "pyq_year": "1991",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "परागण होता है-",
+    "pyq_kw": [
+      "परागण",
+      "आवृतबीजी"
+    ],
+    "imp_kw": [
+      "अनावृतबीजी"
+    ],
+    "options_hi": [
+      "ब्रायोफाइटा तथा आवृतबीजी में",
+      "टेरिडोफाइटा तथा आवृतबीजी में",
+      "आवृतबीजी तथा अनावृतबीजी में",
+      "आवृतबीजी तथा कवक में"
+    ],
+    "answer_index": 2,
+    "answer_hi": "आवृतबीजी तथा अनावृतबीजी में",
+    "ncert_line_hi": "परागण की प्रक्रिया बीजीय पौधों — अनावृतबीजी व आवृतबीजी — में पाई जाती है।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q018",
+    "type": "PYQ",
+    "pyq_year": "1991",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "भ्रूण कोष किसमें होता है-",
+    "pyq_kw": [
+      "भ्रूण कोष",
+      "बीजाण्ड"
+    ],
+    "imp_kw": [
+      "बीजाण्ड"
+    ],
+    "options_hi": [
+      "भ्रूण में",
+      "भ्रूण के अक्ष वाले भाग में",
+      "बीजाण्ड में",
+      "भ्रूण पोष में"
+    ],
+    "answer_index": 2,
+    "answer_hi": "बीजाण्ड में",
+    "ncert_line_hi": "भ्रूणकोष बीजांड (गुरुबीजाणुधानी) के बीजांडकाय के भीतर स्थित होता है।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q019",
+    "type": "PYQ",
+    "pyq_year": "1991",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "निम्नलिखित किस जोड़े में अगुणित संरचना होती है-",
+    "pyq_kw": [
+      "अगुणित",
+      "एन्टीपोडल"
+    ],
+    "imp_kw": [
+      "अंडाणु"
+    ],
+    "options_hi": [
+      "न्यूसिलस तथा एन्टीपोडल कोशिका में",
+      "एन्टीपोडल कोशिका तथा अंडाणु में",
+      "एन्टीपोडल कोशिका तथा मेगास्पोर मदर कोशिका में",
+      "न्यूसिलस तथा प्राथमिक भ्रूण पोष में"
+    ],
+    "answer_index": 1,
+    "answer_hi": "एन्टीपोडल कोशिका तथा अंडाणु में",
+    "ncert_line_hi": "प्रतिव्यासांत (एन्टीपोडल) कोशिका व अंड कोशिका दोनों अगुणित (n) होती हैं।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q020",
+    "type": "PYQ",
+    "pyq_year": "1991",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "इनमें से विषम कौन है?",
+    "pyq_kw": [
+      "परागकण",
+      "बीजाण्ड"
+    ],
+    "imp_kw": [
+      "नर युग्मकोद्भिद"
+    ],
+    "options_hi": [
+      "न्यूसिलस",
+      "भ्रूण कोष",
+      "माइक्रोपाइल",
+      "परागकण"
+    ],
+    "answer_index": 3,
+    "answer_hi": "परागकण",
+    "ncert_line_hi": "न्यूसिलस, भ्रूणकोष व माइक्रोपाइल बीजांड के भाग हैं, जबकि परागकण नर युग्मकोद्भिद है।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q021",
+    "type": "PYQ",
+    "pyq_year": "1991",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "सिनगेमी का अर्थ है-",
+    "pyq_kw": [
+      "सिनगेमी",
+      "युग्मक"
+    ],
+    "imp_kw": [
+      "संलयन"
+    ],
+    "options_hi": [
+      "युग्मक का संलयन",
+      "जीव द्रव्य का संलयन",
+      "दो समान बीजाणुओं का संलयन",
+      "दो असमान बीजाणुओं का संलयन"
+    ],
+    "answer_index": 0,
+    "answer_hi": "युग्मक का संलयन",
+    "ncert_line_hi": "नर युग्मक का अंड कोशिका से संलयन सिनगेमी (युग्मक संलयन) कहलाता है।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q022",
+    "type": "PYQ",
+    "pyq_year": "1991",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "द्विनिषेचन में संलयन होता है-",
+    "pyq_kw": [
+      "द्विनिषेचन",
+      "द्वितीयक केन्द्रक"
+    ],
+    "imp_kw": [
+      "त्रिसंलयन"
+    ],
+    "options_hi": [
+      "दो अंडाणुओं का",
+      "दो अंडाणुओं तथा पोलर न्यूक्लियाई का",
+      "एक नर युग्मक का अंडाणु से तथा दूसरे का सीनरजिड से",
+      "एक नर युग्मक का अंडाणु तथा दूसरे का द्वितीयक केन्द्रक से"
+    ],
+    "answer_index": 3,
+    "answer_hi": "एक नर युग्मक का अंडाणु तथा दूसरे का द्वितीयक केन्द्रक से",
+    "ncert_line_hi": "द्विनिषेचन में एक नर युग्मक अंड कोशिका से तथा दूसरा द्वितीयक/ध्रुवीय केंद्रकों से संलयित होता है।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q023",
+    "type": "PYQ",
+    "pyq_year": "1992",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "अर्द्धसूत्री विभाजन सबसे अच्छा दिखाई पड़ता है-",
+    "pyq_kw": [
+      "अर्द्धसूत्री विभाजन",
+      "माइक्रोस्पोरोसाइट"
+    ],
+    "imp_kw": [
+      "विभाज्योतक"
+    ],
+    "options_hi": [
+      "शीर्षस्थ विभाज्योतक में",
+      "पार्श्व विभाज्योतक में",
+      "माइक्रोस्पोर तथा एन्थर भित्ति में",
+      "माइक्रोस्पोरोसाइट में"
+    ],
+    "answer_index": 3,
+    "answer_hi": "माइक्रोस्पोरोसाइट में",
+    "ncert_line_hi": "लघुबीजाणु मातृ कोशिका (माइक्रोस्पोरोसाइट) में अर्द्धसूत्री विभाजन से लघुबीजाणु चतुष्क बनते हैं।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q024",
+    "type": "PYQ",
+    "pyq_year": "1993",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "ऐसी जनसंख्या जो जीनरूप में समान जीवों से बनी हो तथा वे अलैंगिक प्रजनन द्वारा बनते हैं उसे कहते हैं-",
+    "pyq_kw": [
+      "क्लोन",
+      "अलैंगिक प्रजनन"
+    ],
+    "imp_kw": [
+      "जीनरूप"
+    ],
+    "options_hi": [
+      "कैलस",
+      "क्लोन",
+      "डीम",
+      "समूहन"
+    ],
+    "answer_index": 1,
+    "answer_hi": "क्लोन",
+    "ncert_line_hi": "अलैंगिक प्रजनन से उत्पन्न आकारिकीय व आनुवंशिक रूप से समान संतति को क्लोन कहते हैं।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q025",
+    "type": "PYQ",
+    "pyq_year": "1993",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "निम्नलिखित में कौन-सी पादप कोशिका पूर्णशक्त प्रदर्शित करती है-",
+    "pyq_kw": [
+      "पूर्णशक्त",
+      "मेरीस्टेम"
+    ],
+    "imp_kw": [
+      "विभाज्योतक"
+    ],
+    "options_hi": [
+      "सीव नलिका (चलनी नलिका)",
+      "जाइलम वाहिका",
+      "मेरीस्टेम (विभाज्योतक)",
+      "कार्क कोशिका"
+    ],
+    "answer_index": 2,
+    "answer_hi": "मेरीस्टेम (विभाज्योतक)",
+    "ncert_line_hi": "जीवित विभाज्योतकी (मेरीस्टेम) कोशिकाएँ पूर्णशक्तता (Totipotency) प्रदर्शित करती हैं।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q026",
+    "type": "PYQ",
+    "pyq_year": "1993",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "अंडे से नये जीव का निर्माण, वृद्धि तथा विकास को कहते हैं-",
+    "pyq_kw": [
+      "भ्रूण विज्ञान",
+      "विकास"
+    ],
+    "imp_kw": [
+      "इम्ब्रियोजेनी"
+    ],
+    "options_hi": [
+      "समअंगजनन",
+      "भ्रूण विज्ञान",
+      "इम्ब्रियोजेनी",
+      "साइटोलॉजी"
+    ],
+    "answer_index": 1,
+    "answer_hi": "भ्रूण विज्ञान",
+    "ncert_line_hi": "निषेचन के बाद युग्मनज से भ्रूण व नए जीव के विकास का अध्ययन भ्रूण विज्ञान में किया जाता है।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q027",
+    "type": "PYQ",
+    "pyq_year": "1993",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "वह बीजाण्ड जो सीधा है, जिसमें फ्यूनिकुलस, भ्रूण कोष चलेजा तथा माइक्रोपाइल सभी एक सीधी रेखा में होते हैं उसे कहते हैं-",
+    "pyq_kw": [
+      "ओर्थोट्रॉपस",
+      "बीजाण्ड"
+    ],
+    "imp_kw": [
+      "सीधी रेखा"
+    ],
+    "options_hi": [
+      "ओर्थोट्रॉपस",
+      "एनाट्रोपस",
+      "कैम्पाइलो ट्रॉपस",
+      "एम्फीट्रॉपस"
+    ],
+    "answer_index": 0,
+    "answer_hi": "ओर्थोट्रॉपस",
+    "ncert_line_hi": "ऋजु (ऑर्थोट्रॉपस) बीजांड में बीजांडवृंत, निभाग, भ्रूणकोष व बीजांडद्वार एक ही सीधी रेखा में होते हैं।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q028",
+    "type": "PYQ",
+    "pyq_year": "1993",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "द्विनिषेचन किस पौधे का मुख्य लक्षण है-",
+    "pyq_kw": [
+      "द्विनिषेचन",
+      "आवृतबीजी"
+    ],
+    "imp_kw": [
+      "त्रिसंलयन"
+    ],
+    "options_hi": [
+      "आवृतबीजी",
+      "टेरिडोफाइटा",
+      "अनावृतबीजी",
+      "ब्रायोफाइटा"
+    ],
+    "answer_index": 0,
+    "answer_hi": "आवृतबीजी",
+    "ncert_line_hi": "द्विनिषेचन (सिनगेमी + त्रिसंलयन) आवृतबीजी पादपों का विशिष्ट लक्षण है।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q029",
+    "type": "PYQ",
+    "pyq_year": "1993",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "अर्द्धसूत्री विभाजन की वह संख्या जिससे मटर में 200 बीज बन सके।",
+    "pyq_kw": [
+      "अर्द्धसूत्री विभाजन",
+      "250/500"
+    ],
+    "imp_kw": [
+      "मटर"
+    ],
+    "options_hi": [
+      "200/400",
+      "400/800",
+      "300/600",
+      "250/500"
+    ],
+    "answer_index": 3,
+    "answer_hi": "250/500",
+    "ncert_line_hi": "200 बीजों के लिए 50 नर MMC (200 परागकण) तथा 200 मादा MMC (200 भ्रूणकोष) = 250 अर्द्धसूत्री विभाजन।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q030",
+    "type": "PYQ",
+    "pyq_year": "1994",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "अगुणित पादप कल्चर किससे प्राप्त होते हैं-",
+    "pyq_kw": [
+      "अगुणित",
+      "पराग कण"
+    ],
+    "imp_kw": [
+      "कल्चर"
+    ],
+    "options_hi": [
+      "पत्तियों से",
+      "जड़ के शिखाग्र से",
+      "पराग कण से",
+      "कलिका से"
+    ],
+    "answer_index": 2,
+    "answer_hi": "पराग कण से",
+    "ncert_line_hi": "परागकण अगुणित (n) होते हैं, इसलिए परागकण संवर्धन से अगुणित पादप प्राप्त होते हैं।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q031",
+    "type": "PYQ",
+    "pyq_year": "1994",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "कृषि में सबसे अधिक परागण करने वाला कारक है-",
+    "pyq_kw": [
+      "परागण",
+      "मधुमक्खी"
+    ],
+    "imp_kw": [
+      "कीट परागण"
+    ],
+    "options_hi": [
+      "तितली",
+      "मधुमक्खी",
+      "मॉथ",
+      "बीटल"
+    ],
+    "answer_index": 1,
+    "answer_hi": "मधुमक्खी",
+    "ncert_line_hi": "कीट परागण में मधुमक्खियाँ सबसे प्रमुख व प्रभावी परागणकर्ता हैं।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q032",
+    "type": "PYQ",
+    "pyq_year": "1994",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "एक ही पौधे के एक फूल के परागकण का दूसरे फूल के वर्त्तिकाग्र पर पहुंचने की क्रिया को कहते हैं",
+    "pyq_kw": [
+      "जीटोनोगेमी",
+      "वर्त्तिकाग्र"
+    ],
+    "imp_kw": [
+      "सजातपुष्पी"
+    ],
+    "options_hi": [
+      "ओटोगेमी",
+      "एलोगेमी",
+      "जीनोगेमी",
+      "जीटोनोगेमी"
+    ],
+    "answer_index": 3,
+    "answer_hi": "जीटोनोगेमी",
+    "ncert_line_hi": "एक ही पादप के एक पुष्प के परागकण का उसी पादप के दूसरे पुष्प के वर्तिकाग्र पर जाना जीटोनोगेमी है।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q033",
+    "type": "PYQ",
+    "pyq_year": "1994",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "निषेचन जिसमें परागनली द्वारा नर युग्मक आते हैं-",
+    "pyq_kw": [
+      "साइफोनोगेमी",
+      "परागनलिका"
+    ],
+    "imp_kw": [
+      "निषेचन"
+    ],
+    "options_hi": [
+      "पोरोगेमी",
+      "साइफोनोगेमी",
+      "चलेजोगेमी",
+      "सिनगोनोगेमी"
+    ],
+    "answer_index": 1,
+    "answer_hi": "साइफोनोगेमी",
+    "ncert_line_hi": "परागनलिका द्वारा नर युग्मकों के संवहन की प्रक्रिया साइफोनोगेमी कहलाती है।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q034",
+    "type": "PYQ",
+    "pyq_year": "1994",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "इनमें से कौन-सा एक सबसे अधिक प्रतिरोधी जैविक पदार्थ है-",
+    "pyq_kw": [
+      "स्पोरोपोलेनिन",
+      "प्रतिरोधी"
+    ],
+    "imp_kw": [
+      "बाह्यचोल"
+    ],
+    "options_hi": [
+      "लिगनिन",
+      "हेमी सेल्यूलोज",
+      "लिग्नोसेल्यूलोज",
+      "स्पोरोपोलेनिन"
+    ],
+    "answer_index": 3,
+    "answer_hi": "स्पोरोपोलेनिन",
+    "ncert_line_hi": "स्पोरोपोलेनिन सर्वाधिक प्रतिरोधी कार्बनिक पदार्थ है जो परागकण के बाह्यचोल में पाया जाता है।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q035",
+    "type": "PYQ",
+    "pyq_year": "1994",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "अगुणित पादप माध्यम प्राप्त किया जाता है:",
+    "pyq_kw": [
+      "अगुणित",
+      "परागकण"
+    ],
+    "imp_kw": [
+      "संवर्धन"
+    ],
+    "options_hi": [
+      "पत्तियों से",
+      "मूल के शीर्ष से",
+      "परागकण से",
+      "कलिकाओं से"
+    ],
+    "answer_index": 2,
+    "answer_hi": "परागकण से",
+    "ncert_line_hi": "परागकण संवर्धन से अगुणित पादप प्राप्त किए जा सकते हैं।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q036",
+    "type": "PYQ",
+    "pyq_year": "1995",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "आवृतबीजी में कितनी माइक्रोस्पोर मदर कोशिका की आवश्यकता होगी जिससे 100 परागकण बनेंगे।",
+    "pyq_kw": [
+      "माइक्रोस्पोर मदर कोशिका",
+      "25"
+    ],
+    "imp_kw": [
+      "100 परागकण"
+    ],
+    "options_hi": [
+      "25",
+      "50",
+      "75",
+      "100"
+    ],
+    "answer_index": 0,
+    "answer_hi": "25",
+    "ncert_line_hi": "प्रत्येक लघुबीजाणु मातृ कोशिका (MMC) के अर्द्धसूत्री विभाजन से 4 परागकण बनते हैं; अतः 100 परागकण के लिए 25 MMC चाहिए।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q037",
+    "type": "PYQ",
+    "pyq_year": "1995",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "बहुभ्रूणता किसमें पायी जाती है-",
+    "pyq_kw": [
+      "बहुभ्रूणता",
+      "साइट्रस"
+    ],
+    "imp_kw": [
+      "बीज"
+    ],
+    "options_hi": [
+      "साइट्रस में",
+      "हल्दी में",
+      "टमाटर में",
+      "आलू में"
+    ],
+    "answer_index": 0,
+    "answer_hi": "साइट्रस में",
+    "ncert_line_hi": "साइट्रस (नींबू/संतरा) व आम की अनेक किस्मों में बीज के भीतर एक से अधिक भ्रूण (बहुभ्रूणता) पाए जाते हैं।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q038",
+    "type": "PYQ",
+    "pyq_year": "1995",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "पादप में प्रजनन बीज के बदले कोशिका से होने की क्रिया को कहते हैं-",
+    "pyq_kw": [
+      "टिशू कल्चर",
+      "कोशिका"
+    ],
+    "imp_kw": [
+      "ऊतक संवर्धन"
+    ],
+    "options_hi": [
+      "उत्परिवर्तन",
+      "टिशू कल्चर",
+      "प्रतिजैविक",
+      "जैव उर्वरक"
+    ],
+    "answer_index": 1,
+    "answer_hi": "टिशू कल्चर",
+    "ncert_line_hi": "ऊतक संवर्धन (टिशू कल्चर) द्वारा कोशिकाओं या ऊतकों से नए पौधे विकसित किए जाते हैं।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q039",
+    "type": "PYQ",
+    "pyq_year": "1996",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "10 माइक्रोस्पोर मदर कोशिका से अर्द्धसूत्री विभाजन के फलस्वरूप कितने परागकण बनेंगे।",
+    "pyq_kw": [
+      "10 माइक्रोस्पोर मदर कोशिका",
+      "40"
+    ],
+    "imp_kw": [
+      "अर्द्धसूत्री विभाजन"
+    ],
+    "options_hi": [
+      "10",
+      "20",
+      "40",
+      "80"
+    ],
+    "answer_index": 2,
+    "answer_hi": "40",
+    "ncert_line_hi": "1 MMC से 4 परागकण बनते हैं, इसलिए 10 MMC से 40 परागकण बनेंगे।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q040",
+    "type": "PYQ",
+    "pyq_year": "1996",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "आवृतबीजी में त्रिसंलयन की आवश्यकता किसके निर्माण के लिए जरूरी है-",
+    "pyq_kw": [
+      "त्रिसंलयन",
+      "भ्रूण पोष"
+    ],
+    "imp_kw": [
+      "3n"
+    ],
+    "options_hi": [
+      "भ्रूण",
+      "भ्रूण पोष",
+      "बीज चोल",
+      "फलभित्ति"
+    ],
+    "answer_index": 1,
+    "answer_hi": "भ्रूण पोष",
+    "ncert_line_hi": "त्रिसंलयन से प्राथमिक भ्रूणपोष केंद्रक (PEN) बनता है जो आगे भ्रूणपोष में विकसित होता है।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q041",
+    "type": "PYQ",
+    "pyq_year": "1997",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "अगर एक आवृतबीजी नर पौधा द्विगुणित हो और मादा पौधा चतुर्गुणित हो तो भ्रूण पोष होगा।",
+    "pyq_kw": [
+      "भ्रूण पोष",
+      "पंचगुणित"
+    ],
+    "imp_kw": [
+      "5n"
+    ],
+    "options_hi": [
+      "अगुणित",
+      "त्रिगुणित",
+      "चतुर्गुणित",
+      "पंचगुणित"
+    ],
+    "answer_index": 3,
+    "answer_hi": "पंचगुणित",
+    "ncert_line_hi": "मादा (4n) के ध्रुवीय केंद्रक (4n) व नर (2n) के युग्मक (n) के संलयन से 5n भ्रूणपोष बनता है।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q042",
+    "type": "PYQ",
+    "pyq_year": "1999",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "अनावृतबीजी का भ्रूणपोष होता है",
+    "pyq_kw": [
+      "अनावृतबीजी",
+      "अगुणित"
+    ],
+    "imp_kw": [
+      "भ्रूणपोष"
+    ],
+    "options_hi": [
+      "त्रिगुणित",
+      "अगुणित",
+      "द्विगुणित",
+      "बहुगुणित"
+    ],
+    "answer_index": 1,
+    "answer_hi": "अगुणित",
+    "ncert_line_hi": "अनावृतबीजी में भ्रूणपोष निषेचन से पहले बनता है और अगुणित (n) होता है।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q043",
+    "type": "PYQ",
+    "pyq_year": "1999",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "पक्षी परागित पुष्प के लक्षण हैं-",
+    "pyq_kw": [
+      "पक्षी परागित",
+      "नेक्टरीज"
+    ],
+    "imp_kw": [
+      "चटक रंग"
+    ],
+    "options_hi": [
+      "नीला फूल तथा दलपुंज के आधार पर नेक्टरीज की उपस्थिति",
+      "लाल मीठा सुगंधित फूल के साथ नेक्टरीज",
+      "गाढ़ा लाल फूल",
+      "सफेद सुगंध युक्त फूल"
+    ],
+    "answer_index": 0,
+    "answer_hi": "नीला फूल तथा दलपुंज के आधार पर नेक्टरीज की उपस्थिति",
+    "ncert_line_hi": "पक्षी परागित पुष्पों में प्रायः प्रचुर मकरंद (नेक्टर) व आकर्षक संरचनाएँ पाई जाती हैं।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q044",
+    "type": "PYQ",
+    "pyq_year": "2000",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "आवृतबीजी में द्विनिषेचन से भ्रूणपोष के निर्माण का आरंभण में जरूरत होती है-",
+    "pyq_kw": [
+      "द्विनिषेचन",
+      "पोलर केन्द्रक"
+    ],
+    "imp_kw": [
+      "भ्रूणपोष"
+    ],
+    "options_hi": [
+      "एक पोलर केन्द्रक तथा एक द्वितीयक नर युग्मक के संगलन की",
+      "दो पोलर केन्द्रक तथा एक द्वितीयक नर युग्मक के संगलन की",
+      "चार या अधिक पोलर केन्द्र तथा एक द्वितीयक नर युग्मक के संगलन की",
+      "उपरोक्त प्रकार के संगलन विभिन्न प्रकार के आवृतबीजी में पाये जाते हैं।"
+    ],
+    "answer_index": 1,
+    "answer_hi": "दो पोलर केन्द्रक तथा एक द्वितीयक नर युग्मक के संगलन की",
+    "ncert_line_hi": "द्वितीयक/ध्रुवीय केंद्रकों व नर युग्मक के त्रिसंलयन से प्राथमिक भ्रूणपोष केंद्रक बनता है।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q045",
+    "type": "PYQ",
+    "pyq_year": "2000",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "आठकेंद्रकीय भ्रूणकोष होता है-",
+    "pyq_kw": [
+      "आठकेंद्रकीय",
+      "भ्रूणकोष"
+    ],
+    "imp_kw": [
+      "मोनोस्पोरिक"
+    ],
+    "options_hi": [
+      "हमेशा टेट्रास्पोरिक",
+      "हमेशा मोनोस्पोरिक",
+      "हमेशा बाइस्पोरिक",
+      "कभी-कभी मोनोस्पोरिक, कभी-कभी बाइस्पोरिक तथा कभी-कभी टेट्रास्पोरिक"
+    ],
+    "answer_index": 3,
+    "answer_hi": "कभी-कभी मोनोस्पोरिक, कभी-कभी बाइस्पोरिक तथा कभी-कभी टेट्रास्पोरिक",
+    "ncert_line_hi": "भ्रूणकोष के विकास के आधार पर 8-केंद्रकीय अवस्था मोनोस्पोरिक, बाइस्पोरिक या टेट्रास्पोरिक हो सकती है।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q046",
+    "type": "PYQ",
+    "pyq_year": "2001",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "वायु परागण किसमें पाया जाता है-",
+    "pyq_kw": [
+      "वायु परागण",
+      "नारियल"
+    ],
+    "imp_kw": [
+      "घास"
+    ],
+    "options_hi": [
+      "सालविया में",
+      "बोटल ब्रश में",
+      "वेलिसनेरिया में",
+      "नारियल में"
+    ],
+    "answer_index": 3,
+    "answer_hi": "नारियल में",
+    "ncert_line_hi": "वायु परागण घासों व अनेक एकबीजपत्री पादपों में सामान्य रूप से पाया जाता है।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q047",
+    "type": "PYQ",
+    "pyq_year": "2001, 05",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "साइट्रस में एडवेनटिव पॉली इम्ब्रीयोनी किसके कारण होता है?",
+    "pyq_kw": [
+      "साइट्रस",
+      "न्यूसिलस"
+    ],
+    "imp_kw": [
+      "बहुभ्रूणता"
+    ],
+    "options_hi": [
+      "निभाग",
+      "अध्यावरण",
+      "युग्मनजी भ्रूण",
+      "न्यूसिलस"
+    ],
+    "answer_index": 3,
+    "answer_hi": "न्यूसिलस",
+    "ncert_line_hi": "साइट्रस में बीजांडकाय (न्यूसेलस) की कोशिकाओं से अपस्थानिक भ्रूण विकसित होते हैं।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q048",
+    "type": "PYQ",
+    "pyq_year": "2002",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "आवृतबीजी में परागनलियां अपने नर युग्मक को किसमें मुक्त करती है :-",
+    "pyq_kw": [
+      "परागनलियां",
+      "सीनरजिड"
+    ],
+    "imp_kw": [
+      "सहायक कोशिका"
+    ],
+    "options_hi": [
+      "केन्द्रकीय कोशिका में",
+      "एन्टीपोडल कोशिका में",
+      "अंड कोशिका में",
+      "सीनरजिड में"
+    ],
+    "answer_index": 3,
+    "answer_hi": "सीनरजिड में",
+    "ncert_line_hi": "परागनलिका भ्रूणकोष में प्रवेश कर एक सहायक कोशिका (सिनरजिड) के भीतर नर युग्मकों को मुक्त करती है।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q049",
+    "type": "PYQ",
+    "pyq_year": "2002",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "एनाट्रोपस बीजाण्ड में माइक्रोपाइल की दिशा होती है-",
+    "pyq_kw": [
+      "एनाट्रोपस",
+      "माइक्रोपाइल"
+    ],
+    "imp_kw": [
+      "नीचे की ओर"
+    ],
+    "options_hi": [
+      "उर्ध्व दिशा में",
+      "नीचे की ओर",
+      "दाहिने",
+      "बांये।"
+    ],
+    "answer_index": 1,
+    "answer_hi": "नीचे की ओर",
+    "ncert_line_hi": "उलटे (एनाट्रोपस) बीजांड में बीजांडद्वार (माइक्रोपाइल) मुड़कर बीजांडवृंत के पास नीचे की ओर आ जाता है।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q050",
+    "type": "PYQ",
+    "pyq_year": "2002",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "कीट परागित पुष्प तथा इसके वाहक के बीच किस प्रकार का संबंध होता है-",
+    "pyq_kw": [
+      "सहोपकारिता",
+      "कीट परागित"
+    ],
+    "imp_kw": [
+      "वाहक"
+    ],
+    "options_hi": [
+      "सहोपकारिता",
+      "सहजीवन",
+      "कोआपरेशन",
+      "सहविकास"
+    ],
+    "answer_index": 0,
+    "answer_hi": "सहोपकारिता",
+    "ncert_line_hi": "अनेक कीट परागित पुष्पों और परागणकर्ताओं के बीच पारस्परिक लाभकारी (सहोपकारिता) संबंध पाया जाता है।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q051",
+    "type": "PYQ",
+    "pyq_year": "2002",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "आवृतबीजी में टेट्राड में सभी चार सूक्ष्मबीजाणु एक परत से घिरे होते हैं जो बना होता है",
+    "pyq_kw": [
+      "कैलोज",
+      "सूक्ष्मबीजाणु"
+    ],
+    "imp_kw": [
+      "चतुष्क"
+    ],
+    "options_hi": [
+      "पेक्टोसेल्यूलोज का",
+      "कैलोज का",
+      "सेल्यूलोज का",
+      "स्पोरोपोलेनिन का"
+    ],
+    "answer_index": 1,
+    "answer_hi": "कैलोज का",
+    "ncert_line_hi": "अर्द्धसूत्री विभाजन के बाद बने लघुबीजाणु चतुष्क कैलोज भित्ति द्वारा जुड़े/घिरे रहते हैं।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q052",
+    "type": "PYQ",
+    "pyq_year": "2003",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "फूल वाले पौधे में, आर्कीस्पोरियम से बनता है-",
+    "pyq_kw": [
+      "आर्कीस्पोरियम",
+      "स्पोरोजीनस"
+    ],
+    "imp_kw": [
+      "भित्ति"
+    ],
+    "options_hi": [
+      "केवल टेपटम तथा स्पोरोजिनस कोशिका",
+      "केवल स्पोरेन्जियम की भित्ति",
+      "दोनों भित्ति तथा स्पोरोजिनस कोशिका",
+      "भित्ति तथा टेपेटम"
+    ],
+    "answer_index": 2,
+    "answer_hi": "दोनों भित्ति तथा स्पोरोजिनस कोशिका",
+    "ncert_line_hi": "आर्कीस्पोरियल कोशिका के विभाजन से प्राथमिक भित्तीय कोशिकाएँ व प्राथमिक बीजाणुजन (स्पोरोजिनस) कोशिकाएँ बनती हैं।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q053",
+    "type": "PYQ",
+    "pyq_year": "2004",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "ऐसा बीजाण्ड जो इतना मुड़ा हुआ हो कि न्यूसिलस तथा भ्रूणकोष, फ्यूनिकल से 90° (समकोण) पर हो-",
+    "pyq_kw": [
+      "हेमीट्रोपस",
+      "90°"
+    ],
+    "imp_kw": [
+      "समकोण"
+    ],
+    "options_hi": [
+      "हेमीट्रोपस",
+      "कैम्पाइलोट्रोपस",
+      "एनाट्रोपस",
+      "आर्थोंट्रोपस"
+    ],
+    "answer_index": 0,
+    "answer_hi": "हेमीट्रोपस",
+    "ncert_line_hi": "हेमीट्रोपस बीजांड में बीजांडकाय व भ्रूणकोष बीजांडवृंत के लगभग समकोण (90°) पर स्थित होते हैं।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q054",
+    "type": "PYQ",
+    "pyq_year": "2004",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "उगेमी में निषेचन होता है-",
+    "pyq_kw": [
+      "उगेमी",
+      "अचल मादा"
+    ],
+    "imp_kw": [
+      "गतिशील नर"
+    ],
+    "options_hi": [
+      "एक छोटा, अचल मादा युग्मक तथा बड़ा गतिशील नर युग्मक के बीच",
+      "एक बड़े अचल मादा युग्मक तथा एक छोटे गतिशील नर युग्मक के बीच",
+      "एक बड़े अचल मादा युग्मक तथा एक छोटे अचल नर युग्मक के बीच",
+      "एक बड़े गतिशील मादा युग्मक तथा एक छोटे अगतिशील नर युग्मक के बीच"
+    ],
+    "answer_index": 1,
+    "answer_hi": "एक बड़े अचल मादा युग्मक तथा एक छोटे गतिशील नर युग्मक के बीच",
+    "ncert_line_hi": "विषमयुग्मकी/उगेमी में मादा युग्मक बड़ा व अचल तथा नर युग्मक प्रायः छोटा व गतिशील होता है।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q055",
+    "type": "PYQ",
+    "pyq_year": "2005",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "किस कोशिका द्वारा परागनली भ्रूणकोष में पहुंचती है-",
+    "pyq_kw": [
+      "परागनली",
+      "सिनरजिड"
+    ],
+    "imp_kw": [
+      "भ्रूणकोष"
+    ],
+    "options_hi": [
+      "अंड कोशिका",
+      "परसिस्टेंट सिनरजिड",
+      "डीजेनेरेटेड सिनरजिड",
+      "केन्द्रकीय कोशिका"
+    ],
+    "answer_index": 2,
+    "answer_hi": "डीजेनेरेटेड सिनरजिड",
+    "ncert_line_hi": "परागनली बीजांडद्वारी छोर से एक सहायक कोशिका (सिनरजिड) में प्रवेश कर नर युग्मकों को मुक्त करती है।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q056",
+    "type": "PYQ",
+    "pyq_year": "2005",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "ऐसा बीजाण्ड जिसमें भ्रूण कोष घोड़े की नाल के आकार का हो तथा फ्यूनिकिल और माइक्रोपाइल एक दूसरे के काफी निकट हो-",
+    "pyq_kw": [
+      "एमफीट्रोपस",
+      "घोड़े की नाल"
+    ],
+    "imp_kw": [
+      "बीजाण्ड"
+    ],
+    "options_hi": [
+      "एमफीट्रोपस",
+      "सिरसिनोट्रॉपस",
+      "एट्रॉपस",
+      "एनाट्रोपस"
+    ],
+    "answer_index": 0,
+    "answer_hi": "एमफीट्रोपस",
+    "ncert_line_hi": "एम्फीट्रोपस बीजांड में भ्रूणकोष वक्रित या घोड़े की नाल के आकार का हो सकता है।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q057",
+    "type": "PYQ",
+    "pyq_year": "2005",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "लट्टू के आकार के बहुपक्ष्माभी नर युग्मक तथा परिपक्व बीज जिसमें एक भ्रूण तथा दो बीजपत्र होते हैं यह किसका लक्षण है।",
+    "pyq_kw": [
+      "साइकस",
+      "बहुपक्ष्माभी"
+    ],
+    "imp_kw": [
+      "बीजपत्र"
+    ],
+    "options_hi": [
+      "साइकस",
+      "कोनीफर",
+      "पोलीपेटलस आवृतबीजी",
+      "गेमोपेटलस आवृतबीजी"
+    ],
+    "answer_index": 0,
+    "answer_hi": "साइकस",
+    "ncert_line_hi": "साइकस अनावृतबीजी वर्ग से संबंधित है जिसमें बहुपक्ष्माभी नर युग्मक व द्विबीजपत्री भ्रूण पाया जाता है।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q058",
+    "type": "PYQ",
+    "pyq_year": "2005",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "किस जोड़े में नए पौधे पत्तियों से अलैंगिक प्रजनन द्वारा बनते हैं।",
+    "pyq_kw": [
+      "ब्रायोफाइलम",
+      "कलान्चू"
+    ],
+    "imp_kw": [
+      "पत्तियों"
+    ],
+    "options_hi": [
+      "एगेव तथा कलान्चू",
+      "ब्रायोफाइलम तथा कलान्चू",
+      "एसपरागस तथा ब्रायोफाइलम",
+      "क्राईसेन्थेमम तथा एगेव में"
+    ],
+    "answer_index": 1,
+    "answer_hi": "ब्रायोफाइलम तथा कलान्चू",
+    "ncert_line_hi": "ब्रायोफाइलम व कलान्चू की पत्तियों के किनारों की अपस्थानिक कलिकाओं से नए पौधे बनते हैं।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q059",
+    "type": "PYQ",
+    "pyq_year": "2005",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "वार्षिक फसलीय पौधे में सजीवप्रजता क्यों एक अनैच्छिक लक्षण है?",
+    "pyq_kw": [
+      "सजीवप्रजता",
+      "भंडारित"
+    ],
+    "imp_kw": [
+      "बीज"
+    ],
+    "options_hi": [
+      "यह पौधे के जीवशीलता को कम करता है।",
+      "यह पौधे की उर्वरता को प्रभावित करता है।",
+      "ऐसे बीज में लम्बी सुप्तावस्था होती है",
+      "ऐसे बीज को सामान्य परिस्थिति में अगले वर्ष के लिए भंडारित नहीं किया सकता है।"
+    ],
+    "answer_index": 3,
+    "answer_hi": "ऐसे बीज को सामान्य परिस्थिति में अगले वर्ष के लिए भंडारित नहीं किया सकता है।",
+    "ncert_line_hi": "सजीवप्रजता में बीज मातृ पौधे पर ही अंकुरित हो जाते हैं, जिससे उनका सामान्य भंडारण कठिन होता है।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q060",
+    "type": "PYQ",
+    "pyq_year": "2006",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "द्विबीजपत्ती पौधे के भ्रूणकोष में न्यूक्लियाई की व्यवस्था निम्न में किस प्रकार की होती है।",
+    "pyq_kw": [
+      "3+2+3",
+      "भ्रूणकोष"
+    ],
+    "imp_kw": [
+      "7-कोशिकीय"
+    ],
+    "options_hi": [
+      "3+2+3",
+      "2+3+3",
+      "3+3+2",
+      "2+4+2"
+    ],
+    "answer_index": 0,
+    "answer_hi": "3+2+3",
+    "ncert_line_hi": "परिपक्व भ्रूणकोष में बीजांडद्वारी छोर पर 3, मध्य में 2 ध्रुवीय तथा निभागी छोर पर 3 केंद्रक (3+2+3) होते हैं।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q061",
+    "type": "PYQ",
+    "pyq_year": "2006",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "पौधे के उस जाति में जिसके सीनरजिड कोशिका में 8 गुणसूत्र होते हैं उसमें एल्यूरॉन परत में कितने गुणसूत्र पाये जाते हैं?",
+    "pyq_kw": [
+      "एल्यूरॉन परत",
+      "24"
+    ],
+    "imp_kw": [
+      "त्रिगुणित"
+    ],
+    "options_hi": [
+      "24",
+      "32",
+      "8",
+      "16"
+    ],
+    "answer_index": 0,
+    "answer_hi": "24",
+    "ncert_line_hi": "सहायक कोशिका अगुणित (n = 8) होती है; भ्रूणपोष/एल्यूरॉन परत त्रिगुणित (3n = 24) होती है।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q062",
+    "type": "PYQ",
+    "pyq_year": "2007",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "निम्नलिखित में से कौन एक कैलोस भित्ति द्वारा घिरा रहता है?",
+    "pyq_kw": [
+      "महाबीजाणु मातृ कोशिका",
+      "कैलोस"
+    ],
+    "imp_kw": [
+      "भित्ति"
+    ],
+    "options_hi": [
+      "महाबीजाणु मातृ कोशिका",
+      "नर युग्मक",
+      "अण्ड",
+      "पराग कण"
+    ],
+    "answer_index": 0,
+    "answer_hi": "महाबीजाणु मातृ कोशिका",
+    "ncert_line_hi": "गुरुबीजाणु मातृ कोशिका (MMC) व चतुष्क अवस्था में कैलोज भित्ति पाई जाती है।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q063",
+    "type": "PYQ",
+    "pyq_year": "2007",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "एजीयोस्पर्भ में नर युग्मक किसके विभाजन से बनते हैं?",
+    "pyq_kw": [
+      "जनन कोशिका",
+      "नर युग्मक"
+    ],
+    "imp_kw": [
+      "परागकण"
+    ],
+    "options_hi": [
+      "लघुविजाणु",
+      "जनन कोशिका",
+      "कायिक कोशिका",
+      "लघुबजाणु मातृ कोशिका"
+    ],
+    "answer_index": 1,
+    "answer_hi": "जनन कोशिका",
+    "ncert_line_hi": "परागकण की जनन कोशिका (Generative cell) के विभाजन से दो नर युग्मक बनते हैं।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q064",
+    "type": "PYQ",
+    "pyq_year": "2008",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "पादप संरचनाओं के निम्नलिखित जोड़ों में से, किस एक में गुणसूत्रों की संख्या अगुणित होती है?",
+    "pyq_kw": [
+      "अण्ड कोशिका",
+      "प्रतिव्यासांत"
+    ],
+    "imp_kw": [
+      "अगुणित"
+    ],
+    "options_hi": [
+      "गुरुबीजाणु मातृ कोशिका तथा प्रतिव्यासांत कोशिकाएं",
+      "अण्ड कोशिका तथा प्रतिव्यासांत कोशिकाएं",
+      "बीजांडकाय तथा प्रतिव्यासांत कोशिकाएं",
+      "अण्ड केंद्रक तथा द्वितीयक केंद्रक"
+    ],
+    "answer_index": 1,
+    "answer_hi": "अण्ड कोशिका तथा प्रतिव्यासांत कोशिकाएं",
+    "ncert_line_hi": "अंड कोशिका व प्रतिव्यासांत (एन्टीपोडल) कोशिकाएँ दोनों अगुणित (n) होती हैं।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q065",
+    "type": "PYQ",
+    "pyq_year": "2008",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "परिवर्धनशील भ्रूण द्वारा भ्रूणपोष का उपभोग किसके बीज में होता है ?",
+    "pyq_kw": [
+      "मटर",
+      "भ्रूणपोष"
+    ],
+    "imp_kw": [
+      "अभ्रूणपोषी"
+    ],
+    "options_hi": [
+      "नारियल",
+      "अरंड",
+      "मटर",
+      "मक्का"
+    ],
+    "answer_index": 2,
+    "answer_hi": "मटर",
+    "ncert_line_hi": "मटर, सेम व मूँगफली जैसे अभ्रूणपोषी बीजों में विकासशील भ्रूण द्वारा भ्रूणपोष का पूर्ण उपभोग हो जाता है।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q066",
+    "type": "PYQ",
+    "pyq_year": "2008",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "फूलों के भीतर एकलिंगता के पाये जाने से किस बात को रुकावट पहुंचती है?",
+    "pyq_kw": [
+      "स्वयुग्मन",
+      "सजातपुष्पी"
+    ],
+    "imp_kw": [
+      "एकलिंगता"
+    ],
+    "options_hi": [
+      "स्वयुग्मन को मगर सजातपुष्पी परागण को नहीं",
+      "सजातपुष्पी परागण तथा परनिषेचन दोनों को",
+      "सजातपुष्पी परागण को, परंतु परनिषेचन को नहीं",
+      "स्वयुग्मन तथा सजातपुष्पी परागण को"
+    ],
+    "answer_index": 0,
+    "answer_hi": "स्वयुग्मन को मगर सजातपुष्पी परागण को नहीं",
+    "ncert_line_hi": "एकलिंगी पुष्पों में स्वयुग्मन (ऑटोगेमी) नहीं होता, परंतु एक ही पौधे के अन्य पुष्पों के बीच सजातपुष्पी परागण हो सकता है।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q067",
+    "type": "PYQ",
+    "pyq_year": "2008",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "बीजाण्ड के प्रवेश द्वार पर बना तंतुरूप उपकरण क्या करता है?",
+    "pyq_kw": [
+      "तंतुरूप उपकरण",
+      "पराग नलिका"
+    ],
+    "imp_kw": [
+      "सहायक कोशिका"
+    ],
+    "options_hi": [
+      "पराग नलिका को एक सहाय कोशिका में प्रवेश करने में सहायता करता है",
+      "भ्रूण कोश के भीतर एक से अधिक पराग नलिका को प्रवेश नहीं करने देता",
+      "पराग नलिका को खोल देता है",
+      "पराग नलिका को, सहाय कोशिका से अण्ड में जाने को दिशा देता है"
+    ],
+    "answer_index": 0,
+    "answer_hi": "पराग नलिका को एक सहाय कोशिका में प्रवेश करने में सहायता करता है",
+    "ncert_line_hi": "तंतुरूप समुच्चय परागनली को सहायक कोशिका में प्रवेश करने का मार्गदर्शन देता है।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q068",
+    "type": "PYQ",
+    "pyq_year": "2008",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "द्विअंडपी युक्तांडपी अधोवर्ती अंडाशय से बना शुष्क अस्फुटनशील एकल बीजी फल क्या होता है?",
+    "pyq_kw": [
+      "सिप्सेला",
+      "अस्फुटनशील"
+    ],
+    "imp_kw": [
+      "फल"
+    ],
+    "options_hi": [
+      "कैरिऑप्सिस",
+      "सिप्सेला",
+      "बेर्री",
+      "क्रेमोकार्प"
+    ],
+    "answer_index": 1,
+    "answer_hi": "सिप्सेला",
+    "ncert_line_hi": "सूर्यमुखी व गेंदा जैसे एस्टरेसी कुल के फलों को सिप्सेला कहा जाता है।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q069",
+    "type": "PYQ",
+    "pyq_year": "2008",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "अंजीर के साइकोनस के मांसल पुष्पासन के भीतर कौन सी बहुसंख्यक संरचनाएं बंद हुई रहती हैं?",
+    "pyq_kw": [
+      "ऐकीन",
+      "साइकोनस"
+    ],
+    "imp_kw": [
+      "अंजीर"
+    ],
+    "options_hi": [
+      "ऐकीन",
+      "समारा",
+      "बेर्री",
+      "फलांशक"
+    ],
+    "answer_index": 0,
+    "answer_hi": "ऐकीन",
+    "ncert_line_hi": "अंजीर के साइकोनस पुष्पासन के भीतर अनेक छोटे ऐकीन फल बंद रहते हैं।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q070",
+    "type": "PYQ",
+    "pyq_year": "2008",
+    "ref": "",
+    "diagram_id": "FIG_POMEGRANATE_LS",
+    "svg_table": null,
+    "question_hi": "निम्नलिखित में से किस एक में फल कक्षीय, अधोवर्ती अंडाशय से विकसित और उसके बीच गूदेदार बीजावरण वाले होते हैं?",
+    "pyq_kw": [
+      "अनार",
+      "बीजावरण"
+    ],
+    "imp_kw": [
+      "बैलास्टा"
+    ],
+    "options_hi": [
+      "अनार",
+      "संतरा",
+      "अमरूद",
+      "खीरा"
+    ],
+    "answer_index": 0,
+    "answer_hi": "अनार",
+    "ncert_line_hi": "अनार (बैलास्टा) में मांसल/गूदेदार बीजावरण (Aril) खाने योग्य भाग होता है।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q071",
+    "type": "PYQ",
+    "pyq_year": "2009",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "निम्नलिखित में से किस एक जोड़े में क्रमशः उनके बीजपत्र तथा बीजचोल खाये जाने योग्य भाग होते हैं :",
+    "pyq_kw": [
+      "मूंगफली",
+      "अनार"
+    ],
+    "imp_kw": [
+      "बीजचोल"
+    ],
+    "options_hi": [
+      "काजू और लीची",
+      "फ्रेंचबीन और नारियल",
+      "अखरोट और इमली",
+      "मूंगफली और अनार"
+    ],
+    "answer_index": 3,
+    "answer_hi": "मूंगफली और अनार",
+    "ncert_line_hi": "मूंगफली में बीजपत्र तथा अनार में गूदेदार बीजचोल (Aril) खाए जाने योग्य भाग हैं।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q072",
+    "type": "PYQ",
+    "pyq_year": "2009",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "एक ऐसे बीज का जिसमें भ्रूणपोष, परिभ्रूणपोष और कैरंकल (बीजचोलक) होते हों, निम्नलिखित में कौनसा उदाहरण है :",
+    "pyq_kw": [
+      "अरंड",
+      "कैरंकल"
+    ],
+    "imp_kw": [
+      "परिभ्रूणपोष"
+    ],
+    "options_hi": [
+      "कॉफी",
+      "कपास",
+      "अरंड",
+      "लिली"
+    ],
+    "answer_index": 2,
+    "answer_hi": "अरंड",
+    "ncert_line_hi": "अरंड (Castor) के बीज में भ्रूणपोष व बीजांडद्वारी छोर पर कैरंकल संरचना पाई जाती है।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q073",
+    "type": "PYQ",
+    "pyq_year": "2010",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "साइट्रस के असंगजननिक भ्रूण किससे बनते हैं?",
+    "pyq_kw": [
+      "असंगजननिक भ्रूण",
+      "बीजाणु-उद्भिद् ऊतक"
+    ],
+    "imp_kw": [
+      "साइट्रस"
+    ],
+    "options_hi": [
+      "सहायकोशिकाओं से",
+      "बीजाण्ड के भीतर मातृक बीजाणु-उद्भिद् ऊतक से",
+      "प्रतिव्यासांत कोशिकाओं से",
+      "द्विगुणित अण्डे से"
+    ],
+    "answer_index": 1,
+    "answer_hi": "बीजाण्ड के भीतर मातृक बीजाणु-उद्भिद् ऊतक से",
+    "ncert_line_hi": "साइट्रस में बीजांड के भीतर मातृक बीजाणुद्भिद ऊतक (न्यूसेलस/अध्यावरण) से असंगजननिक भ्रूण बनते हैं।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q074",
+    "type": "PYQ",
+    "pyq_year": "2010",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "एक ही पौधे में उसके परागकोश से निकले पराग कणों का उसी पौधे के एक अन्य फूल में स्थानांतरण होना क्या कहलाता है?",
+    "pyq_kw": [
+      "सजातपुष्पीपरागण",
+      "परागकोश"
+    ],
+    "imp_kw": [
+      "जीटोनोगेमी"
+    ],
+    "options_hi": [
+      "परनिषेचन",
+      "सजातपुष्पीपरागण",
+      "केन्द्रकसंलयन",
+      "स्वयुग्मन"
+    ],
+    "answer_index": 1,
+    "answer_hi": "सजातपुष्पीपरागण",
+    "ncert_line_hi": "एक ही पादप के एक पुष्प के परागकण का उसी पादप के अन्य पुष्प के वर्तिकाग्र पर स्थानांतरण सजातपुष्पी परागण है।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q075",
+    "type": "PYQ",
+    "pyq_year": "2010",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "वायु-परागित फूल कैसे होते हैं?",
+    "pyq_kw": [
+      "वायु-परागित",
+      "सूखे पराग कण"
+    ],
+    "imp_kw": [
+      "छोटे"
+    ],
+    "options_hi": [
+      "छोटे, चटक रंगीले तथा बहुत संख्या में पराग कण बनाने वाले",
+      "छोटे, बहुत संख्या में सूखे पराग कणों को बनाने वाले",
+      "बड़े और विपुल मात्रा में मकरंद एवं पराग बनाने वाले",
+      "छोटे, मकरंद पैदा करने तथा सूखा पराग बनाने वाले"
+    ],
+    "answer_index": 1,
+    "answer_hi": "छोटे, बहुत संख्या में सूखे पराग कणों को बनाने वाले",
+    "ncert_line_hi": "वायु परागित पुष्पों में प्रायः मकरंद व रंग नहीं होते और परागकण हल्के, सूखे व अधिक संख्या में बनते हैं।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q076",
+    "type": "PYQ",
+    "pyq_year": "2011",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "'तंतुरूप समुच्चय' किसका एक लक्षण है",
+    "pyq_kw": [
+      "तंतुरूप समुच्चय",
+      "सहाय कोशिका"
+    ],
+    "imp_kw": [
+      "सिनरजिड"
+    ],
+    "options_hi": [
+      "निलम्बक",
+      "अंड",
+      "सहाय कोशिका",
+      "युग्मनज"
+    ],
+    "answer_index": 2,
+    "answer_hi": "सहाय कोशिका",
+    "ncert_line_hi": "तंतुरूप समुच्चय (Filiform apparatus) सहायक कोशिकाओं (सिनरजिड्स) की विशिष्ट संरचना है।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q077",
+    "type": "PYQ",
+    "pyq_year": "2011",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "न्यूसेलर बहुभ्रूणता किसकी प्रजातियों में पाई जाती हैं",
+    "pyq_kw": [
+      "न्यूसेलर बहुभ्रूणता",
+      "सिट्रस"
+    ],
+    "imp_kw": [
+      "बहुभ्रूणता"
+    ],
+    "options_hi": [
+      "सिट्रस",
+      "गॉसिपियम",
+      "ट्रिटिकम",
+      "ब्रैसिका"
+    ],
+    "answer_index": 0,
+    "answer_hi": "सिट्रस",
+    "ncert_line_hi": "सिट्रस (नींबू/संतरा) की प्रजातियों में बीजांडकाय (न्यूसेलस) से बहुभ्रूणता पाई जाती है।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q078",
+    "type": "PYQ",
+    "pyq_year": "2011",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "निम्नलिखित में से किस एक में स्वकयुग्मी परागण होता है।",
+    "pyq_kw": [
+      "स्वकयुग्मी",
+      "अनुन्मील्य परागण"
+    ],
+    "imp_kw": [
+      "क्लिस्टोगैमी"
+    ],
+    "options_hi": [
+      "सजातपुष्पी परागण में",
+      "उन्मील परागण में",
+      "अनुन्मील्य परागण में",
+      "परनिषेचन में"
+    ],
+    "answer_index": 2,
+    "answer_hi": "अनुन्मील्य परागण में",
+    "ncert_line_hi": "अनुन्मील्य (बंद) पुष्पों में स्वपरागण/स्वकयुग्मी परागण सुनिश्चित होता है।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q079",
+    "type": "PYQ",
+    "pyq_year": "2011",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "वायु परागण सामान्यतः किसमें होता है?",
+    "pyq_kw": [
+      "वायु परागण",
+      "घासों"
+    ],
+    "imp_kw": [
+      "एनिमोफिली"
+    ],
+    "options_hi": [
+      "शिंबों में",
+      "लिलियों में",
+      "घासों में",
+      "आर्किड्स में"
+    ],
+    "answer_index": 2,
+    "answer_hi": "घासों में",
+    "ncert_line_hi": "घासों (जैसे मक्का, गेहूँ, धान) में वायु परागण सामान्य रूप से पाया जाता है।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q080",
+    "type": "PYQ",
+    "pyq_year": "2011",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "एक ड्रूप किसमें बनता है?",
+    "pyq_kw": [
+      "ड्रूप",
+      "आम"
+    ],
+    "imp_kw": [
+      "अष्ठिल फल"
+    ],
+    "options_hi": [
+      "आम",
+      "गेंहू",
+      "मटर",
+      "टमाटर"
+    ],
+    "answer_index": 0,
+    "answer_hi": "आम",
+    "ncert_line_hi": "आम व नारियल में एकबीजी अष्ठिल (ड्रूप) फल पाया जाता है।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q081",
+    "type": "PYQ",
+    "pyq_year": "2012",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "वह कौन सा एक आर्गेनिक (कार्बनिक) पदार्थ है जो चरम पर्यावरणों को सहन कर सकता है तथा किसी भी एन्जाइम द्वारा निम्नीकृत नहीं किया जा सकता है?",
+    "pyq_kw": [
+      "स्पोरोपोलेनिन",
+      "निम्नीकृत"
+    ],
+    "imp_kw": [
+      "बाह्यचोल"
+    ],
+    "options_hi": [
+      "क्यूटिकल",
+      "स्पोरोपोलेनिन",
+      "लिग्निन",
+      "सेल्यूलोज"
+    ],
+    "answer_index": 1,
+    "answer_hi": "स्पोरोपोलेनिन",
+    "ncert_line_hi": "स्पोरोपोलेनिन को किसी भी ज्ञात एन्जाइम द्वारा अपघटित नहीं किया जा सकता।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q082",
+    "type": "PYQ",
+    "pyq_year": "2012",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "परागणकर्ता साधनों की अनुपस्थिति में भी, बीजों का बनना किसमें सुनिश्चित है?",
+    "pyq_kw": [
+      "कोमैलाइना",
+      "बीजों का बनना"
+    ],
+    "imp_kw": [
+      "अनुन्मील्य"
+    ],
+    "options_hi": [
+      "कोमैलाइना",
+      "जोस्टीरा",
+      "साल्विया",
+      "अँजीर"
+    ],
+    "answer_index": 0,
+    "answer_hi": "कोमैलाइना",
+    "ncert_line_hi": "कोमैलाइना, वायोला व ऑक्सेलिस के अनुन्मील्य पुष्पों में परागणकर्ता के बिना भी बीज बनते हैं।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q083",
+    "type": "PYQ",
+    "pyq_year": "2012 M",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "जनन छिद्र का क्या कार्य होता है?",
+    "pyq_kw": [
+      "जनन छिद्र",
+      "पराग नलिका"
+    ],
+    "imp_kw": [
+      "अंकुरण"
+    ],
+    "options_hi": [
+      "मूलाँकुर का निकलना",
+      "बीजाँकुरण हेतु जल का अवशोषण",
+      "पराग नलिका का प्रवर्तन",
+      "नर युग्मकों को बाहर आने देना"
+    ],
+    "answer_index": 2,
+    "answer_hi": "पराग नलिका का प्रवर्तन",
+    "ncert_line_hi": "बाह्यचोल के जनन छिद्र (Germ pore) के स्थान पर स्पोरोपोलिनिन अनुपस्थित होता है, जहाँ से परागनली निकलती है।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q084",
+    "type": "PYQ",
+    "pyq_year": "2012 M",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "निम्नलिखित में कौन सा एक कथन गलत है?",
+    "pyq_kw": [
+      "दोहरा निषेचन",
+      "वर्धी कोशिका"
+    ],
+    "imp_kw": [
+      "अंतः चोल"
+    ],
+    "options_hi": [
+      "जब पराग दो कोशिका अवस्था में झड़ता है तो दोहरा निषेचन नहीं हो पाता।",
+      "वर्धी कोशिका जनन कोशिका से अधिक बड़ी होती है।",
+      "कुछ पौधों में परागकण कई-कई माह तक जीवनक्षम बने रहते हैं।",
+      "अंतः चोल (Intine) सेल्यूलोज तथा पैक्टिन का बना होता है।"
+    ],
+    "answer_index": 0,
+    "answer_hi": "जब पराग दो कोशिका अवस्था में झड़ता है तो दोहरा निषेचन नहीं हो पाता।",
+    "ncert_line_hi": "2-कोशिकीय अवस्था में झड़ने वाले परागकणों में भी वर्तिकाग्र पर परागनली में जनन कोशिका विभाजित होकर दोहरा निषेचन करती है।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q085",
+    "type": "PYQ",
+    "pyq_year": "2012 M",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "जिन पौधों में अंडाशयों में केवल एक या कुछ थोड़े से ही बीजान्ड पाये जाते हैं उनमें परागण साधारणतया किसके द्वारा होता है?",
+    "pyq_kw": [
+      "वायु द्वारा",
+      "बीजान्ड"
+    ],
+    "imp_kw": [
+      "परागण"
+    ],
+    "options_hi": [
+      "मधुमक्खियों द्वारा",
+      "तितलियों द्वारा",
+      "पक्षी गण द्वारा",
+      "वायु द्वारा"
+    ],
+    "answer_index": 3,
+    "answer_hi": "वायु द्वारा",
+    "ncert_line_hi": "वायु परागित पुष्पों में प्रायः प्रत्येक अंडाशय में एक बीजांड होता है।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q086",
+    "type": "PYQ",
+    "pyq_year": "2013",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "परिभ्रूणपोष, भ्रूणपोष से कैसे भिन्न है?",
+    "pyq_kw": [
+      "परिभ्रूणपोष",
+      "द्विगुणित उत्तक"
+    ],
+    "imp_kw": [
+      "बीजांडकाय"
+    ],
+    "options_hi": [
+      "इसमें संचित भोजन न होना",
+      "इसका द्विगुणित उत्तक होना",
+      "द्वितीयक केन्द्रक के साथ अनेक शुक्राणुओं के संयोजित होने से इसका बनना",
+      "इसका अगुणित उत्तक होना"
+    ],
+    "answer_index": 1,
+    "answer_hi": "इसका द्विगुणित उत्तक होना",
+    "ncert_line_hi": "परिभ्रूणपोष (Perisperm) अवशिष्ट द्विगुणित (2n) बीजांडकाय है, जबकि भ्रूणपोष त्रिगुणित (3n) होता है।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q087",
+    "type": "PYQ",
+    "pyq_year": "2013",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "गुरुबीजाणुधानी किसके समतुल्य है?",
+    "pyq_kw": [
+      "गुरुबीजाणुधानी",
+      "बीजाण्ड"
+    ],
+    "imp_kw": [
+      "महाबीजाणुधानी"
+    ],
+    "options_hi": [
+      "फल के",
+      "बीजाण्डकाय के",
+      "बीजाण्ड के",
+      "भ्रूणकोष के"
+    ],
+    "answer_index": 2,
+    "answer_hi": "बीजाण्ड के",
+    "ncert_line_hi": "बीजांड (Ovule) को गुरुबीजाणुधानी (Megasporangium) के समतुल्य माना जाता है।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q088",
+    "type": "PYQ",
+    "pyq_year": "2013",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "किसमें बीजावरण, पतला झिल्लीमय नहीं होता?",
+    "pyq_kw": [
+      "बीजावरण",
+      "नारियल"
+    ],
+    "imp_kw": [
+      "झिल्लीमय"
+    ],
+    "options_hi": [
+      "नारियल",
+      "मूँगफली",
+      "चना",
+      "मक्का"
+    ],
+    "answer_index": 0,
+    "answer_hi": "नारियल",
+    "ncert_line_hi": "बीजावरण की मोटाई व प्रकृति प्रजातियों के अनुसार भिन्न होती है; नारियल में यह कठोर/मोटा होता है।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q089",
+    "type": "PYQ",
+    "pyq_year": "2013",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "निम्नलिखित में से कौन-सा कथन सही है?",
+    "pyq_kw": [
+      "टेपीटम",
+      "पोषण"
+    ],
+    "imp_kw": [
+      "परागकण"
+    ],
+    "options_hi": [
+      "बीजाणु जन ऊत्तक अगुणित होता है",
+      "अन्तस्थीसियम लघुबीजाणु उत्पन्न करती है",
+      "टेपीटम विकसित हो रहे परागकणों का पोषण करती है",
+      "परागकण का बाहरी कठोर आवरण अन्तः चोल (इन्टाइन) कहलाता है"
+    ],
+    "answer_index": 2,
+    "answer_hi": "टेपीटम विकसित हो रहे परागकणों का पोषण करती है",
+    "ncert_line_hi": "टेपीटम की कोशिकाएँ सघन जीवद्रव्य युक्त होती हैं और विकासशील परागकणों को पोषण देती हैं।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q090",
+    "type": "PYQ",
+    "pyq_year": "2014",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "सजातपुष्पी परागण में क्या होता है ?",
+    "pyq_kw": [
+      "सजातपुष्पी परागण",
+      "दूसरे पुष्प"
+    ],
+    "imp_kw": [
+      "एक ही पादप"
+    ],
+    "options_hi": [
+      "एक पुष्प का निषेचन उसी पादप के दूसरे पुष्प के पराग से",
+      "एक पुष्प का निषेचन उसी पुष्प के पराग से",
+      "एक पुष्प का निषेचन उसी समष्टि के दूसरे पादप के पुष्प के पराग से",
+      "एक पुष्प का निषेचन दूरस्थ समष्टि के दूसरे पादप के पुष्प के पराग से"
+    ],
+    "answer_index": 0,
+    "answer_hi": "एक पुष्प का निषेचन उसी पादप के दूसरे पुष्प के पराग से",
+    "ncert_line_hi": "सजातपुष्पी परागण (Geitonogamy) में परागकण एक ही पादप के एक पुष्प से दूसरे पुष्प पर जाते हैं।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q091",
+    "type": "PYQ",
+    "pyq_year": "2014",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "कोशिकाओं की न्यूनतम संख्या वाला नर युग्मकोद्भिद् किसमें होता है ?",
+    "pyq_kw": [
+      "नर युग्मकोद्भिद्",
+      "लिलियम"
+    ],
+    "imp_kw": [
+      "आवृतबीजी"
+    ],
+    "options_hi": [
+      "टेरिस",
+      "फ्यूनेरिया",
+      "लिलियम",
+      "पाइनस"
+    ],
+    "answer_index": 2,
+    "answer_hi": "लिलियम",
+    "ncert_line_hi": "आवृतबीजियों (जैसे लिलियम) में नर युग्मकोद्भिद अत्यंत लघु (2- या 3-कोशिकीय) होता है।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q092",
+    "type": "PYQ",
+    "pyq_year": "2014",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "तन्तुरूप समुच्चय का क्या कार्य है ?",
+    "pyq_kw": [
+      "तन्तुरूप समुच्चय",
+      "मार्गदर्शन"
+    ],
+    "imp_kw": [
+      "पराग नली"
+    ],
+    "options_hi": [
+      "वर्तिकाग्र पर उपयुक्त पराग को पहचानना",
+      "जनन कोशिका के विभाजन को प्रेरित करना",
+      "मकरंद का उत्पादन",
+      "पराग नली के प्रवेश का मार्गदर्शन"
+    ],
+    "answer_index": 3,
+    "answer_hi": "पराग नली के प्रवेश का मार्गदर्शन",
+    "ncert_line_hi": "तंतुरूप समुच्चय परागनली को बीजांड/भ्रूणकोष में प्रवेश करने का मार्गदर्शन देता है।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q093",
+    "type": "PYQ",
+    "pyq_year": "2015",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "तन्तुरूप उपकरण किसका लाक्षणिक गुण है?",
+    "pyq_kw": [
+      "तन्तुरूप उपकरण",
+      "सिनरजिड्स"
+    ],
+    "imp_kw": [
+      "सहायक कोशिका"
+    ],
+    "options_hi": [
+      "बीजाण्डकायिक भ्रूण",
+      "एल्यूरोन कोशिका",
+      "सिनरजिड्स",
+      "जनन कोशिका"
+    ],
+    "answer_index": 2,
+    "answer_hi": "सिनरजिड्स",
+    "ncert_line_hi": "तंतुरूप उपकरण सहायक कोशिकाओं (सिनरजिड्स) के बीजांडद्वारी छोर पर पाया जाता है।",
+    "imp_2027": false,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q094",
+    "type": "PYQ",
+    "pyq_year": "2016",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "निम्नलिखित में से कौन सा कथन सत्य नहीं है?",
+    "pyq_kw": [
+      "टेपीटम",
+      "स्फुटन"
+    ],
+    "imp_kw": [
+      "स्पोरोपोलेनिन"
+    ],
+    "options_hi": [
+      "परागकोष के स्फुटन में टेपीटम सहायता करती है।",
+      "परागकणों की बाह्यचोल स्पोरोपोलेनिन की बनी होती है",
+      "बहुत सी जातियों के परागकण गंभीर प्रत्यूर्जता करते हैं",
+      "द्रवित नाइट्रोजन में भंडारित परागकण, फसल प्रजाति योजनाओं में प्रयुक्त किए जा सकते हैं"
+    ],
+    "answer_index": 0,
+    "answer_hi": "परागकोष के स्फुटन में टेपीटम सहायता करती है।",
+    "ncert_line_hi": "टेपीटम पोषण प्रदान करती है, जबकि परागकोष के स्फुटन में एंडोथीसियम की भूमिका होती है।",
+    "imp_2027": true,
+    "pyq_only": true
+  },
+  {
+    "id": "BIO12_CH01_Q095",
+    "type": "PYQ",
+    "pyq_year": "2016",
+    "ref": "",
+    "diagram_id": null,
+    "svg_table": null,
+    "question_hi": "निम्नलिखित में से कौनसा कथन सत्य नहीं है?",
+    "pyq_kw": [
+      "पराग-नलिका",
+      "वर्तिका"
+    ],
+    "imp_kw": [
+      "मकरंद चोर"
+    ],
+    "options_hi": [
+      "बहुत सारी जातियों के परागकण एक पुष्प के वर्तिकाग्र पर अंकुरित हो सकते हैं परन्तु उसी जाति के परागकणों की केवल एक पराग-नलिका वर्तिका में आगे बढ़ती है।",
+      "कीट जो बिना परागण किये पराग या मकरंद को ग्रहण करते हैं उन्हें पराग / मकरंद चोर कहते हैं।",
+      "परागकण अंकुरण तथा पराग नलिका वृद्धि परागकण तथा स्त्रीकेसर की पारस्परिक क्रिया के फलस्वरूप उत्पन्न रासायनिक घटकों द्वारा नियंत्रित होती है।",
+      "कुछ सरिसृप, कुछ पादप जातियों में परागण करते हुए बताये गये हैं।"
+    ],
+    "answer_index": 0,
+    "answer_hi": "बहुत सारी जातियों के परागकण एक पुष्प के वर्तिकाग्र पर अंकुरित हो सकते हैं परन्तु उसी जाति के परागकणों की केवल एक पराग-नलिका वर्तिका में आगे बढ़ती है।",
+    "ncert_line_hi": "परागण के दौरान पराग-स्त्रीकेसर पारस्परिक क्रिया संगत परागकणों को स्वीकारती है और असंगत परागकणों को अस्वीकार करती है।",
+    "imp_2027": false,
+    "pyq_only": true
+  }
+]
+  </script>
+
+  <script>
+    (function () {
+      const data = JSON.parse(document.getElementById("questions-data").textContent);
+      let filter = "ALL"; // ALL, PYQ, IMP, PYQ_IMP
+      let mode = "REVISION"; // REVISION, TEST
+      let idx = 0;
+      let step = 0; // 0: question only, 1: answer shown, 2: ncert shown
+      let showAnswerBox = false;
+      let ncertOn = true;
+      let answers = {};
+      let secondsLeft = 25 * 60;
+      let timerId = null;
+      let submitted = false;
+
+      let playbackQueue = [];
+      let playbackRunning = false;
+      let resumeFromStop = false;
+      let activeQuestionId = null;
+      let activeSpeechField = null; // 'question', 'answer', 'ncert', 'wrong', 'option-i'
+
+      const topbar = document.getElementById("topbar");
+      const floatingShowBtn = document.getElementById("floatingShowBtn");
+      const ncertToggleBtn = document.getElementById("ncertToggleBtn");
+      const qCard = document.getElementById("questionCard");
+      const counterLabel = document.getElementById("counterLabel");
+      const timerLabel = document.getElementById("timerLabel");
+      const scoreLabel = document.getElementById("scoreLabel");
+      const statusLabel = document.getElementById("statusLabel");
+      const submitTestBtn = document.getElementById("submitTestBtn");
+      const progressFill = document.getElementById("progressFill");
+
+      function pickVoice() {
+        if (!("speechSynthesis" in window)) return null;
+        const voices = window.speechSynthesis.getVoices() || [];
+        return voices.find(v => /hi-IN/i.test(v.lang)) || voices.find(v => /en-IN/i.test(v.lang)) || null;
+      }
+
+      function clearSpeechState() {
+        playbackRunning = false;
+        activeQuestionId = null;
+        activeSpeechField = null;
+      }
+
+      function stopSpeech() {
+        resumeFromStop = playbackRunning || Boolean(activeQuestionId);
+        playbackQueue = [];
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+        clearSpeechState();
+        statusLabel.textContent = "Stopped (Resume ready)";
+        render();
+      }
+
+      function filtered() {
+        return data.filter(q => {
+          const hasPyq = q.type === "PYQ" || Boolean(q.pyq_year);
+          const hasImp = q.type === "IMP_2027" || Boolean(q.imp_2027);
+          if (filter === "ALL") return true;
+          if (filter === "PYQ") return hasPyq;
+          if (filter === "IMP") return hasImp;
+          if (filter === "PYQ_IMP") return hasPyq || hasImp;
+          return true;
+        });
+      }
+
+      function scrollToLiveLine() {
+        requestAnimationFrame(() => {
+          const el = qCard.querySelector(".live-line-active") || qCard.querySelector(".live-hi");
+          if (el && typeof el.scrollIntoView === "function") {
+            el.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        });
+      }
+
+      function speakSingleLine(q, field, text, label) {
+        if (!("speechSynthesis" in window) || !text) return;
+        playbackQueue = [];
+        playbackRunning = false;
+        window.speechSynthesis.cancel();
+        activeQuestionId = q.id;
+        activeSpeechField = field;
+        if (mode === "REVISION") {
+          if (field === "answer") { showAnswerBox = true; step = Math.max(step, 1); }
+          if (field === "ncert") { showAnswerBox = true; step = 2; }
+        }
+        render();
+        scrollToLiveLine();
+
+        const utter = new SpeechSynthesisUtterance(text);
+        const voice = pickVoice();
+        if (voice) utter.voice = voice;
+        utter.rate = parseFloat(document.getElementById("rateSelect").value || "1");
+        utter.onend = () => {
+          clearSpeechState();
+          render();
+          statusLabel.textContent = "Ready";
+        };
+        utter.onerror = () => {
+          clearSpeechState();
+          render();
+        };
+        window.speechSynthesis.speak(utter);
+        statusLabel.textContent = "Live: " + label;
+      }
+
+      function speakSequence(items, onDone) {
+        if (!("speechSynthesis" in window) || !items.length) {
+          clearSpeechState();
+          if (onDone) onDone();
+          return;
+        }
+        window.speechSynthesis.cancel();
+        playbackQueue = items.slice();
+        playbackRunning = true;
+        resumeFromStop = false;
+
+        const rate = parseFloat(document.getElementById("rateSelect").value || "1");
+        const voice = pickVoice();
+
+        function nextUtterance() {
+          if (!playbackRunning || !playbackQueue.length) {
+            clearSpeechState();
+            render();
+            if (onDone) onDone();
+            return;
+          }
+          const item = playbackQueue.shift();
+          const list = filtered();
+          const newIdx = list.findIndex(x => x.id === item.qId);
+          if (newIdx !== -1 && newIdx !== idx) {
+            idx = newIdx;
+            step = 0;
+            showAnswerBox = false;
+          }
+
+          activeQuestionId = item.qId;
+          activeSpeechField = item.field;
+
+          if (mode === "REVISION") {
+            if (item.field === "question") {
+              step = 0;
+              showAnswerBox = false;
+            } else if (item.field === "answer") {
+              step = ncertOn ? 1 : 2;
+              showAnswerBox = true;
+            } else if (item.field === "ncert") {
+              step = 2;
+              showAnswerBox = true;
+            } else if (item.field === "wrong") {
+              step = 0;
+              showAnswerBox = false;
+            }
+          }
+
+          render();
+          scrollToLiveLine();
+
+          const utter = new SpeechSynthesisUtterance(item.text);
+          if (voice) utter.voice = voice;
+          utter.rate = rate;
+          utter.onend = () => nextUtterance();
+          utter.onerror = () => nextUtterance();
+          window.speechSynthesis.speak(utter);
+          statusLabel.textContent = "Playing " + item.label + " (" + rate + "x)";
+        }
+
+        nextUtterance();
+      }
+
+      function buildRevisionSpeechItems(q, includeWrongPrefix) {
+        const list = [];
+        if (includeWrongPrefix) {
+          list.push({ qId: q.id, field: "wrong", label: "Galat", text: "गलत उत्तर।" });
+        }
+        list.push({ qId: q.id, field: "question", label: "Question", text: q.question_hi });
+        list.push({ qId: q.id, field: "answer", label: "Answer", text: q.answer_hi });
+        if (ncertOn && q.ncert_line_hi) {
+          list.push({ qId: q.id, field: "ncert", label: "NCERT", text: q.ncert_line_hi });
+        }
+        return list;
+      }
+
+      function buildTestSpeechItems(q) {
+        const list = [
+          { qId: q.id, field: "question", label: "Question", text: q.question_hi }
+        ];
+        q.options_hi.forEach((opt, i) => {
+          list.push({
+            qId: q.id,
+            field: "option-" + i,
+            label: "Option " + String.fromCharCode(65 + i),
+            text: opt
+          });
+        });
+        return list;
+      }
+
+      function startPlayFromCurrent() {
+        const list = filtered();
+        if (!list.length) return;
+        if (idx >= list.length) idx = 0;
+        const queue = [];
+        for (let i = idx; i < list.length; i++) {
+          const q = list[i];
+          if (mode === "TEST") {
+            queue.push(...buildTestSpeechItems(q));
+          } else {
+            queue.push(...buildRevisionSpeechItems(q, false));
+          }
+        }
+        render();
+        speakSequence(queue, () => {
+          statusLabel.textContent = "Finished (" + filter + ")";
+        });
+      }
+
+      function applyKeywordHighlights(text, pyqKws, impKws) {
+        let out = text;
+        const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const tokens = [];
+        (pyqKws || []).forEach(kw => {
+          if (kw && kw.trim()) tokens.push({ kw: kw.trim(), cls: "kw-pyq" });
+        });
+        (impKws || []).forEach(kw => {
+          if (kw && kw.trim()) tokens.push({ kw: kw.trim(), cls: "kw-imp" });
+        });
+        tokens.sort((a, b) => b.kw.length - a.kw.length);
+        tokens.forEach((t, i) => {
+          const placeholder = "@@KW" + i + "@@";
+          const re = new RegExp(escapeRe(t.kw), "g");
+          if (re.test(out)) {
+            out = out.replace(re, placeholder);
+          }
+        });
+        tokens.forEach((t, i) => {
+          const placeholder = "@@KW" + i + "@@";
+          out = out.split(placeholder).join('<span class="' + t.cls + '">' + t.kw + "</span>");
+        });
+        return out;
+      }
+
+      function highlightText(text, pyqKws, impKws, isActive) {
+        const marked = applyKeywordHighlights(text, pyqKws, impKws);
+        return isActive ? '<span class="live-hi live-line-active">' + marked + "</span>" : marked;
+      }
+
+      
+      function renderDiagramSvg(q) {
+        if (q.diagram_id !== "FIG_POMEGRANATE_LS") return "";
+        return (
+          '<div class="q-box" style="border-left-color: var(--gold); margin-top: 10px;">' +
+          '<div style="font-size:12.5px;font-weight:800;color:var(--gold-deep);margin-bottom:6px;">Diagram: FIG_POMEGRANATE_LS (A-D)</div>' +
+          '<svg viewBox="0 0 360 190" width="100%" style="max-width:360px;display:block;background:#fffdf9;border:1px solid var(--line);border-radius:12px;" role="img" aria-label="Pomegranate LS diagram">' +
+          '<ellipse cx="140" cy="95" rx="86" ry="76" fill="#faf4e8" stroke="#c26d0a" stroke-width="2.5"/>' +
+          '<rect x="122" y="10" width="36" height="16" rx="4" fill="#fff0f0" stroke="#f04a4c" stroke-width="2"/>' +
+          '<path d="M68 88 Q105 42 136 88 Z" fill="#fff0f0" stroke="#f04a4c" stroke-width="1.8"/>' +
+          '<path d="M144 88 Q175 42 212 88 Z" fill="#faf4e8" stroke="#c26d0a" stroke-width="1.8"/>' +
+          '<path d="M68 104 Q105 150 136 104 Z" fill="#faf4e8" stroke="#c26d0a" stroke-width="1.8"/>' +
+          '<path d="M144 104 Q175 150 212 104 Z" fill="#fff0f0" stroke="#f04a4c" stroke-width="1.8"/>' +
+          '<circle cx="96" cy="76" r="4" fill="#f04a4c"/><circle cx="108" cy="72" r="4" fill="#f04a4c"/><circle cx="120" cy="76" r="4" fill="#f04a4c"/>' +
+          '<circle cx="164" cy="116" r="4" fill="#f04a4c"/><circle cx="176" cy="120" r="4" fill="#f04a4c"/><circle cx="188" cy="116" r="4" fill="#f04a4c"/>' +
+          '<line x1="210" y1="45" x2="252" y2="45" stroke="#8a4405" stroke-width="1.6"/>' +
+          '<text x="258" y="50" font-size="13" font-weight="800" fill="#8a4405">A</text>' +
+          '<line x1="216" y1="88" x2="252" y2="88" stroke="#8a4405" stroke-width="1.6"/>' +
+          '<text x="258" y="93" font-size="13" font-weight="800" fill="#8a4405">B</text>' +
+          '<line x1="186" y1="118" x2="252" y2="128" stroke="#8a4405" stroke-width="1.6"/>' +
+          '<text x="258" y="133" font-size="13" font-weight="800" fill="#8a4405">C</text>' +
+          '<line x1="140" y1="158" x2="252" y2="164" stroke="#8a4405" stroke-width="1.6"/>' +
+          '<text x="258" y="169" font-size="13" font-weight="800" fill="#8a4405">D</text>' +
+          '</svg></div>'
+        );
+      }
+
+      function calcScore() {
+        let score = 0;
+        data.forEach(q => {
+          if (!(q.id in answers)) return;
+          score += answers[q.id] === q.answer_index ? 4 : -1;
+        });
+        return score;
+      }
+
+      function render() {
+        const list = filtered();
+        if (!list.length) {
+          qCard.innerHTML = "<p>इस फ़िल्टर (" + filter + ") के लिए कोई प्रश्न नहीं है।</p>";
+          counterLabel.textContent = "Q 0/0";
+          if (progressFill) progressFill.style.width = "0%";
+          return;
+        }
+        if (idx < 0 || idx >= list.length) idx = 0;
+        const q = list[idx];
+        const chosen = answers[q.id];
+        const isActiveQ = activeQuestionId === q.id;
+
+        if (progressFill) {
+          progressFill.style.width = (((idx + 1) / list.length) * 100).toFixed(1) + "%";
+        }
+
+        const optsHtml = q.options_hi.map((opt, i) => {
+          let cls = "opt";
+          if (mode === "TEST") {
+            if (chosen === i) cls += " selected";
+            if (isActiveQ && activeSpeechField === "option-" + i) cls += " live-hi live-line-active";
+            if (submitted) {
+              if (i === q.answer_index) cls += " correct";
+              else if (chosen === i) cls += " wrong";
+            }
+          } else {
+            if (chosen !== undefined && chosen === i && i !== q.answer_index) cls += " wrong";
+            const answerRevealed = showAnswerBox || step >= 1 || (chosen !== undefined && chosen === q.answer_index);
+            if (answerRevealed && i === q.answer_index) {
+              cls += " correct";
+            }
+            if (isActiveQ && activeSpeechField === "answer" && i === q.answer_index) {
+              cls += " live-hi live-line-active";
+            }
+          }
+          return (
+            '<button type="button" class="' + cls + '" data-opt="' + i + '">' +
+            '<span class="opt-key">' + String.fromCharCode(65 + i) + '</span>' +
+            '<span class="opt-label">' + opt + '</span>' +
+            '</button>'
+          );
+        }).join("");
+
+        const showAnsNow = mode === "REVISION" ? (showAnswerBox || step >= 1) : submitted;
+        const showNcertNow = mode === "REVISION" ? (showAnswerBox || step >= 2) : (submitted && ncertOn);
+
+        let revealHtml = "";
+        if (mode === "REVISION" && (showAnsNow || showNcertNow)) {
+          revealHtml =
+            '<div class="reveal-box">' +
+            '<div class="step step-ans clickable-line ' + (showAnsNow ? "show" : "") + '" data-speak-field="answer">' +
+            (isActiveQ && activeSpeechField === "answer"
+              ? '<span class="live-hi live-line-active"><strong>उत्तर:</strong> ' + q.answer_hi + "</span>"
+              : "<strong>उत्तर:</strong> " + q.answer_hi) +
+            "</div>" +
+            '<div class="step step-ncert clickable-line ' + (showNcertNow ? "show" : "") + '" data-speak-field="ncert">' +
+            (isActiveQ && activeSpeechField === "ncert"
+              ? '<span class="live-hi live-line-active"><strong>NCERT संदर्भ:</strong> ' + q.ncert_line_hi + "</span>"
+              : "<strong>NCERT संदर्भ:</strong> " + q.ncert_line_hi) +
+            "</div>" +
+            "</div>";
+        } else if (mode === "TEST" && submitted) {
+          revealHtml =
+            '<div class="reveal-box">' +
+            '<div class="step step-ans show"><strong>सही उत्तर:</strong> ' + q.answer_hi + '</div>' +
+            (ncertOn ? '<div class="step step-ncert show"><strong>NCERT संदर्भ:</strong> ' + q.ncert_line_hi + '</div>' : "") +
+            "</div>";
+        }
+
+        const qHtml = highlightText(q.question_hi, q.pyq_kw, q.imp_kw, isActiveQ && activeSpeechField === "question");
+
+        const actionRowHtml = mode === "REVISION"
+          ? '<div class="action-row"><button type="button" id="showAnswerBtn">Answer</button><button type="button" id="speakLiveBtn">Speak Live Line</button></div>'
+          : "";
+
+        qCard.innerHTML =
+          '<div class="meta">' +
+          '<span class="pill">' + q.id + "</span>" +
+          '<span class="pill ' + (q.type === "PYQ" ? "pill-pyq" : "") + '">' + (q.imp_2027 ? "PYQ+IMP" : q.type) + "</span>" +
+          '<span class="pill pill-year">PYQ ' + q.pyq_year + "</span>" +
+          "</div>" +
+          '<div class="q-box clickable-line" data-speak-field="question"><p class="q-text">' + qHtml + "</p></div>" +
+          renderDiagramSvg(q) +
+          '<div class="options">' + optsHtml + "</div>" +
+          actionRowHtml +
+          revealHtml;
+
+        const showAnswerBtn = document.getElementById("showAnswerBtn");
+        if (showAnswerBtn) {
+          showAnswerBtn.addEventListener("click", () => {
+            showAnswerBox = true;
+            step = 2;
+            render();
+            speakSingleLine(q, "answer", q.answer_hi, "Answer");
+          });
+        }
+
+        const speakLiveBtn = document.getElementById("speakLiveBtn");
+        if (speakLiveBtn) {
+          speakLiveBtn.addEventListener("click", () => {
+            if (activeQuestionId === q.id && activeSpeechField === "ncert" && ncertOn) {
+              speakSingleLine(q, "ncert", q.ncert_line_hi, "NCERT");
+            } else if (activeQuestionId === q.id && activeSpeechField === "answer") {
+              if (ncertOn) speakSingleLine(q, "ncert", q.ncert_line_hi, "NCERT");
+              else speakSingleLine(q, "question", q.question_hi, "Question");
+            } else {
+              speakSingleLine(q, "question", q.question_hi, "Question");
+            }
+          });
+        }
+
+        qCard.querySelectorAll("[data-speak-field]").forEach(el => {
+          el.addEventListener("click", (ev) => {
+            if (ev.target.closest("button")) return;
+            const fld = el.getAttribute("data-speak-field");
+            if (fld === "question") speakSingleLine(q, "question", q.question_hi, "Question");
+            else if (fld === "answer") speakSingleLine(q, "answer", q.answer_hi, "Answer");
+            else if (fld === "ncert" && ncertOn) speakSingleLine(q, "ncert", q.ncert_line_hi, "NCERT");
+          });
+        });
+
+        qCard.querySelectorAll("[data-opt]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const optIdx = parseInt(btn.getAttribute("data-opt"), 10);
+            answers[q.id] = optIdx;
+            if (mode === "REVISION") {
+              showAnswerBox = true;
+              step = 2;
+              if (optIdx !== q.answer_index) {
+                speakSequence(buildRevisionSpeechItems(q, true));
+              } else {
+                speakSingleLine(q, "answer", q.answer_hi, "Answer");
+              }
+            }
+            scoreLabel.textContent = "Score: " + calcScore() + " (+4/-1)";
+            render();
+          });
+        });
+
+        counterLabel.textContent = "Q " + (idx + 1) + "/" + list.length;
+        scoreLabel.textContent = "Score: " + calcScore() + " (+4/-1)";
+      }
+
+      function startTimer() {
+        clearInterval(timerId);
+        timerId = setInterval(() => {
+          if (submitted) return;
+          secondsLeft = Math.max(0, secondsLeft - 1);
+          const m = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+          const s = String(secondsLeft % 60).padStart(2, "0");
+          timerLabel.textContent = "Timer: " + m + ":" + s;
+          if (secondsLeft === 0) {
+            submitted = true;
+            clearInterval(timerId);
+            statusLabel.textContent = "Auto-submitted";
+            render();
+          }
+        }, 1000);
+      }
+
+      function hideTopBar() {
+        document.body.classList.add("bar-hidden");
+      }
+
+      function showTopBar() {
+        document.body.classList.remove("bar-hidden");
+      }
+
+      document.getElementById("toggleBarBtn").addEventListener("click", hideTopBar);
+      floatingShowBtn.addEventListener("click", showTopBar);
+
+      ncertToggleBtn.addEventListener("click", () => {
+        ncertOn = !ncertOn;
+        ncertToggleBtn.classList.toggle("active", ncertOn);
+        ncertToggleBtn.textContent = ncertOn ? "NCERT Line: ON" : "NCERT Line: OFF";
+        render();
+      });
+
+      document.querySelectorAll("#filterGroup button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          stopSpeech();
+          document.querySelectorAll("#filterGroup button").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          filter = btn.getAttribute("data-filter");
+          idx = 0;
+          step = 0;
+          showAnswerBox = false;
+          resumeFromStop = false;
+          const cnt = filtered().length;
+          statusLabel.textContent = "Filter: " + filter + " (" + cnt + " Q)";
+          render();
+        });
+      });
+
+      document.getElementById("modeRevBtn").addEventListener("click", () => {
+        stopSpeech();
+        mode = "REVISION";
+        submitted = false;
+        clearInterval(timerId);
+        submitTestBtn.style.display = "none";
+        document.getElementById("modeRevBtn").classList.add("active");
+        document.getElementById("modeTestBtn").classList.remove("active");
+        step = 0;
+        showAnswerBox = false;
+        render();
+      });
+
+      document.getElementById("modeTestBtn").addEventListener("click", () => {
+        stopSpeech();
+        mode = "TEST";
+        submitted = false;
+        secondsLeft = 25 * 60;
+        submitTestBtn.style.display = "inline-block";
+        document.getElementById("modeTestBtn").classList.add("active");
+        document.getElementById("modeRevBtn").classList.remove("active");
+        startTimer();
+        render();
+      });
+
+      submitTestBtn.addEventListener("click", () => {
+        stopSpeech();
+        submitted = true;
+        clearInterval(timerId);
+        statusLabel.textContent = "Submitted";
+        render();
+      });
+
+      function restartFromFirst() {
+        stopSpeech();
+        idx = 0;
+        step = 0;
+        showAnswerBox = false;
+        resumeFromStop = false;
+        render();
+        startPlayFromCurrent();
+      }
+
+      document.getElementById("playBtn").addEventListener("click", startPlayFromCurrent);
+      document.getElementById("stopSpeakBtn").addEventListener("click", stopSpeech);
+      document.getElementById("restartBtn").addEventListener("click", restartFromFirst);
+
+      document.getElementById("prevBtn").addEventListener("click", () => {
+        const list = filtered();
+        if (!list.length) return;
+        stopSpeech();
+        idx = (idx - 1 + list.length) % list.length;
+        step = 0;
+        showAnswerBox = false;
+        resumeFromStop = false;
+        render();
+      });
+
+      document.getElementById("nextBtn").addEventListener("click", () => {
+        const list = filtered();
+        if (!list.length) return;
+        stopSpeech();
+        idx = (idx + 1) % list.length;
+        step = 0;
+        showAnswerBox = false;
+        resumeFromStop = false;
+        render();
+      });
+
+      window.addEventListener("beforeunload", () => {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+      });
+      render();
+    })();
+  </script>
+  <script src="../../chapter_runtime.js?v=15" defer data-hub-chapter="bio12_ch01" data-hub-tool="pyq_vault" data-hub-chapter-title="पुष्पी पादपों में लैंगिक जनन"></script>
+</body>
+</html>
