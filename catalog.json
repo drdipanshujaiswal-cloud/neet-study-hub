@@ -1,5 +1,5 @@
 {
-  "version": 15,
+  "version": 16,
   "appName": "MedSutra Core",
   "defaultNeetSection": "bio12",
   "neetSections": [
@@ -14,14 +14,14 @@
     "neet": {
       "id": "neet",
       "title": "जीव विज्ञान 12",
-      "subtitle": "कक्षा 12 • 13 अध्याय • 17 आइटम",
+      "subtitle": "कक्षा 12 • 13 अध्याय • 18 आइटम",
       "chapters": [
         {
           "id": "neet-bio-20",
           "section": "bio12",
           "code": "CH20",
           "title": "पुष्पी पादपों में लैंगिक जनन",
-          "subtitle": "BIO12_CH01 • अध्याय 1 • क्लास नोट्स (PDF + 4 HTML)",
+          "subtitle": "BIO12_CH01 • अध्याय 1 • क्लास नोट्स (PDF + 5 HTML)",
           "items": [
             {
               "id": "neet-bio-20-pdf",
@@ -29,6 +29,13 @@
               "subtitle": "BIO12_CH01 • पुष्पी पादपों में लैंगिक जनन (/preview)",
               "type": "pdf",
               "url": "https://drive.google.com/file/d/1fEev1_bPQ-G_iXjDugKDaJITW1o3tsyf/preview"
+            },
+            {
+              "id": "neet-bio-20-booktrack",
+              "title": "BookTrack",
+              "subtitle": "BIO12_CH01 • Master Edition (HTML)",
+              "type": "html",
+              "url": "./Chapters/bio12_ch01/book_track.html"
             },
             {
               "id": "neet-bio-20-revisiontrack",
@@ -54,7 +61,7 @@
             {
               "id": "neet-bio-20-biocode",
               "title": "BIOCODE",
-              "subtitle": "BIO12_CH01 • Concept & Qs (HTML)",
+              "subtitle": "BIO12_CH01 • Concept & Qs (source: BIO12_CH02_BIOCODE.html)",
               "type": "html",
               "url": "./Chapters/bio12_ch01/biocode.html"
             }

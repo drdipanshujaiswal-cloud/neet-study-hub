@@ -1,19 +1,20 @@
-/* MedSutra Core — Offline-First Service Worker v15 (evicts all legacy caches) */
-const CACHE_NAME = 'medsutra-core-v15';
+/* MedSutra Core — Offline-First Service Worker v16 (evicts all legacy caches) */
+const CACHE_NAME = 'medsutra-core-v16';
 
 const PRECACHE_URLS = [
   './',
   './index.html',
-  './hub.css?v=15',
-  './pdf_viewer.js?v=15',
-  './hub.js?v=15',
-  './chapter_runtime.js?v=15',
-  './catalog.json?v=15',
+  './hub.css?v=16',
+  './pdf_viewer.js?v=16',
+  './hub.js?v=16',
+  './chapter_runtime.js?v=16',
+  './catalog.json?v=16',
   './manifest.json',
   './assets/favicon.svg',
   './assets/icon_192.png',
   './assets/icon_512.png',
 
+  './Chapters/bio12_ch01/book_track.html',
   './Chapters/bio12_ch01/revision_track.html',
   './Chapters/bio12_ch01/exam_arena.html',
   './Chapters/bio12_ch01/pyq_vault.html',

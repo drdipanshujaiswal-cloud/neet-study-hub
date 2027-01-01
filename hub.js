@@ -423,7 +423,7 @@
   async function init() {
     bindGlobal();
     try {
-      const res = await fetch('./catalog.json?v=15', { cache: 'no-cache' });
+      const res = await fetch('./catalog.json?v=16', { cache: 'no-cache' });
       catalog = await res.json();
       evictStaleLocalEntries();
       state.view = 'bio12';
